@@ -28,7 +28,7 @@ namespace NBTExplorer
 
         public static void StaticInitFailure (Exception e)
         {
-            Console.WriteLine("Static Initialization Failure:");
+            //Console.WriteLine("Static Initialization Failure:");
 
             Exception original = e;
             while (e != null) {
@@ -37,7 +37,7 @@ namespace NBTExplorer
                 e = e.InnerException;
             }
 
-            MessageBox.Show("Application failed during static initialization: " + original.Message);
+            MessageBox.Show(Properties.Resources.ErrorStaticInit + original.Message);
             Application.Exit();
         }
 
@@ -51,8 +51,8 @@ namespace NBTExplorer
             if (e.ExceptionObject is Exception)
                 ProcessException(e.ExceptionObject as Exception);
             else if (e.IsTerminating) {
-                MessageBox.Show("NBTExplorer encountered an unknown exception object: " + e.ExceptionObject.GetType().FullName,
-                    "NBTExplorer failed to run", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show(Properties.Resources.ErrorUnhandledException + e.ExceptionObject.GetType().FullName,
+                    Properties.Resources.ErrorTitle, MessageBoxButtons.OK, MessageBoxIcon.Error);
                 Application.Exit();
             }
         }
@@ -60,29 +60,29 @@ namespace NBTExplorer
         private static void ProcessException (Exception ex)
         {
             if (IsMissingSubstrate(ex)) {
-                MessageBox.Show("NBTExplorer could not find required assembly \"Substrate.dll\".\n\nIf you obtained NBTExplorer from a ZIP distribution, make sure you've extracted NBTExplorer and all of its supporting files into another directory before running it.", 
-                    "NBTExplorer failed to run", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show(string.Format(Properties.Resources.ErrorMissingDependency,"Substrate"), 
+                    Properties.Resources.ErrorTitle, MessageBoxButtons.OK, MessageBoxIcon.Error);
                 Application.Exit();
                 return;
             }
 
             if (IsMissingNBTModel(ex)) {
-                MessageBox.Show("NBTExplorer could not find required assembly \"NBTModel.dll\".\n\nIf you obtained NBTExplorer from a ZIP distribution, make sure you've extracted NBTExplorer and all of its supporting files into another directory before running it.",
-                    "NBTExplorer failed to run", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show(string.Format(Properties.Resources.ErrorMissingDependency,"NBTModel"),
+                    Properties.Resources.ErrorTitle, MessageBoxButtons.OK, MessageBoxIcon.Error);
                 Application.Exit();
                 return;
             }
 
             StringBuilder errorText = new StringBuilder();
-            errorText.AppendLine("NBTExplorer encountered the following exception while trying to run: " + ex.GetType().Name);
-            errorText.AppendLine("Message: " + ex.Message);
+            errorText.AppendLine(Properties.Resources.ProcessExceptionMsg + ex.GetType().Name);
+            errorText.AppendLine(Properties.Resources.MsgHead + ex.Message);
 
             Exception ix = ex;
             while (ix.InnerException != null) {
                 ix = ix.InnerException;
                 errorText.AppendLine();
-                errorText.AppendLine("Caused by Inner Exception: " + ix.GetType().Name);
-                errorText.AppendLine("Message: " + ix.Message);
+                errorText.AppendLine(Properties.Resources.ProcessExceptionDetail + ix.GetType().Name);
+                errorText.AppendLine(Properties.Resources.MsgHead + ix.Message);
             }
 
             try {
@@ -92,7 +92,7 @@ namespace NBTExplorer
 
                 string logPath = Path.Combine(logDir, "error.log");
                 using (var writer = new StreamWriter(logPath, true)) {
-                    writer.WriteLine("NBTExplorer Error Report");
+                    writer.WriteLine(Properties.Resources.ErrorLogTitle);
                     writer.WriteLine(DateTime.Now);
                     writer.WriteLine("-------");
                     writer.WriteLine(errorText);
@@ -109,11 +109,11 @@ namespace NBTExplorer
                 }
 
                 errorText.AppendLine();
-                errorText.AppendLine("Additional error detail has been written to:\n" + logPath);
+                errorText.AppendLine(string.Format(Properties.Resources.MsgWriteErrorLog,logPath));
             }
             catch { }
 
-            MessageBox.Show(errorText.ToString(), "NBTExplorer failed to run", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            MessageBox.Show(errorText.ToString(), Properties.Resources.ErrorTitle, MessageBoxButtons.OK, MessageBoxIcon.Error);
             Application.Exit();
         }
 

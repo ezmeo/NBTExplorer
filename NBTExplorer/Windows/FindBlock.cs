@@ -152,7 +152,7 @@ namespace NBTExplorer.Windows
             int start = chunk * 16;
             int end = (chunk + 1) * 16 - 1;
 
-            return string.Format("({0} to {1})", start, end);
+            return string.Format(Properties.Resources.FindBlockInputHint, start, end);
         }
 
         private string BlockFromChunk (int chunk, int localBlock)
@@ -167,7 +167,7 @@ namespace NBTExplorer.Windows
 
         private string LocalBlockFromChunk (int chunk)
         {
-            return "(0 to 15)";
+            return string.Format(Properties.Resources.FindBlockInputHint, 0, 15);
         }
         
         // Region Set
@@ -177,7 +177,7 @@ namespace NBTExplorer.Windows
             int start = region * 32;
             int end = (region + 1) * 32 - 1;
 
-            return string.Format("({0} to {1})", start, end);
+            return string.Format(Properties.Resources.FindBlockInputHint, start, end);
         }
 
         private string BlockFromRegion (int region)
@@ -185,29 +185,29 @@ namespace NBTExplorer.Windows
             int start = region * 32 * 16;
             int end = (region + 1) * 32 * 16 - 1;
 
-            return string.Format("({0} to {1})", start, end);
+            return string.Format(Properties.Resources.FindBlockInputHint, start, end);
         }
 
         private string LocalChunkFromRegion (int region)
         {
-            return "(0 to 31)";
+            return string.Format(Properties.Resources.FindBlockInputHint, 0, 31);
         }
 
         private string LocalBlockFromRegion (int region)
         {
-            return "(0 to 15)";
+            return string.Format(Properties.Resources.FindBlockInputHint, 0, 15);
         }
 
         // Local Chunk Set
 
         private string RegionFromLocalChunk (int localChunk)
         {
-            return "(ANY)";
+            return Properties.Resources.FindBlockInputHintAny;
         }
 
         private string ChunkFromLocalChunk (int localChunk)
         {
-            return "(ANY)";
+            return Properties.Resources.FindBlockInputHintAny;
         }
 
         private string ChunkFromLocalChunk (int region, int localChunk)
@@ -217,7 +217,7 @@ namespace NBTExplorer.Windows
 
         private string BlockFromLocalChunk (int localChunk)
         {
-            return "(ANY)";
+            return Properties.Resources.FindBlockInputHintAny;
         }
 
         private string BlockFromLocalChunk (int region, int localChunk)
@@ -227,24 +227,24 @@ namespace NBTExplorer.Windows
 
         private string LocalBlockFromLocalChunk (int localChunk)
         {
-            return "(0 to 15)";
+            return string.Format(Properties.Resources.FindBlockInputHint, 0, 15);
         }
 
         private string LocalBlockFromLocalChunk (int region, int localChunk)
         {
-            return "(0 to 15)";
+            return string.Format(Properties.Resources.FindBlockInputHint, 0, 15);
         }
 
         // Local Block Set
 
         private string RegionFromLocalBlock (int localBlock)
         {
-            return "(ANY)";
+            return Properties.Resources.FindBlockInputHintAny;
         }
 
         private string ChunkFromLocalBlock (int localBlock)
         {
-            return "(ANY)";
+            return Properties.Resources.FindBlockInputHintAny;
         }
 
         private string ChunkFromLocalBlock (int region, int localChunk, int localBlock)
@@ -254,7 +254,7 @@ namespace NBTExplorer.Windows
 
         private string BlockFromLocalBlock (int localBlock)
         {
-            return "(ANY)";
+            return Properties.Resources.FindBlockInputHintAny;
         }
 
         private string BlockFromLocalBlock (int region, int localChunk, int localBlock)
@@ -375,7 +375,7 @@ namespace NBTExplorer.Windows
             }
         }
 
-        private void Validate ()
+        private new void Validate ()
         {
             if (_groupX.LocalChunk.HasValue && _groupZ.LocalChunk.HasValue)
                 _findButton.Enabled = true;

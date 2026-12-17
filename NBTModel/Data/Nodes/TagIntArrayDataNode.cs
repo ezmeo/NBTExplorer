@@ -30,7 +30,7 @@ namespace NBTExplorer.Model
 
         public override string NodeDisplay
         {
-            get { return NodeDisplayPrefix + Tag.Data.Length + " integers"; }
+            get { return NodeDisplayPrefix + Tag.Data.Length + " " + Properties.Resources.SuffixIntegerOther; }
         }
     }
 }

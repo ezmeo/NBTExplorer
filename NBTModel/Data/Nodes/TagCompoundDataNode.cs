@@ -158,7 +158,7 @@ namespace NBTExplorer.Model
 
         private string MakeCandidateName (string name, int index)
         {
-            return name + " (Copy " + index + ")";
+            return name + string.Format(Properties.Resources.SuffixCopy, index);
         }
     }
 }

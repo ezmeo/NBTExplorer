@@ -1,0 +1,304 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="ErrorLogTitle" xml:space="preserve">
+    <value>NBTExplorer 错误报告</value>
+  </data>
+  <data name="ErrorTitle" xml:space="preserve">
+    <value>NBTExplorer 出错了</value>
+  </data>
+  <data name="ErrorMissingDependency" xml:space="preserve">
+    <value>NBTExplorer 找不到需要的依赖库“{0}.dll”。
+
+如果你是下载的 zip 文件，请确保把所有文件都解压出来再运行。</value>
+  </data>
+  <data name="MsgHead" xml:space="preserve">
+    <value>消息：</value>
+  </data>
+  <data name="NodeTreeCollapse" xml:space="preserve">
+    <value>收起(&amp;C)</value>
+  </data>
+  <data name="NodeTreeExpand" xml:space="preserve">
+    <value>展开(&amp;E)</value>
+  </data>
+  <data name="NodeTreeExpandChildren" xml:space="preserve">
+    <value>展开子项目(&amp;H)</value>
+  </data>
+  <data name="NodeTreeExpandTree" xml:space="preserve">
+    <value>展开树(&amp;T)</value>
+  </data>
+  <data name="NodeTreeMoveDown" xml:space="preserve">
+    <value>向下移动(&amp;D)</value>
+  </data>
+  <data name="NodeTreeMoveUp" xml:space="preserve">
+    <value>向上移动(&amp;U)</value>
+  </data>
+  <data name="NodeTreeOpenExplorer" xml:space="preserve">
+    <value>在文件管理器中打开(&amp;X)</value>
+  </data>
+  <data name="NodeTreeOpenExplorerError" xml:space="preserve">
+    <value>无法打开目录</value>
+  </data>
+  <data name="ProcessExceptionDetail" xml:space="preserve">
+    <value>由以下内部异常导致：</value>
+  </data>
+  <data name="ProcessExceptionMsg" xml:space="preserve">
+    <value>NBTExplorer 在运行时出错：</value>
+  </data>
+  <data name="RuleTreeEditRule" xml:space="preserve">
+    <value>编辑 {0} 型规则</value>
+  </data>
+  <data name="RuleTreeEditTagRule" xml:space="preserve">
+    <value>编辑 {0} 型标签规则</value>
+  </data>
+  <data name="ErrorStaticInit" xml:space="preserve">
+    <value>应用程序在静态初始化时出错：</value>
+  </data>
+  <data name="ErrorUnhandledException" xml:space="preserve">
+    <value>NBTExplorer 发生了未知错误：</value>
+  </data>
+  <data name="MsgWriteErrorLog" xml:space="preserve">
+    <value>额外的错误详细信息已写入：
+{0}</value>
+  </data>
+  <data name="WatermarkTextBoxDefaultHint" xml:space="preserve">
+    <value>在这里输入...</value>
+  </data>
+  <data name="CreateNodeErrorDuplicateName" xml:space="preserve">
+    <value>错误：输入的名称与现有的重复。</value>
+  </data>
+  <data name="CreateNodeErrorEmptyName" xml:space="preserve">
+    <value>你必须输入一个非空的名称。</value>
+  </data>
+  <data name="CreateNodeErrorInvalidSize" xml:space="preserve">
+    <value>大小必须是有效的整数值。</value>
+  </data>
+  <data name="EditHexErrorExport" xml:space="preserve">
+    <value>导出数据到“{0}”失败
+
+异常：{1}</value>
+  </data>
+  <data name="EditHexErrorImport" xml:space="preserve">
+    <value>从“{0}”导入数据失败
+
+异常：{1}</value>
+  </data>
+  <data name="EditHexExportFileFilter" xml:space="preserve">
+    <value>二进制数据|*|文本数据 (*.txt)|*.txt</value>
+  </data>
+  <data name="EditHexImportFileFilter" xml:space="preserve">
+    <value>二进制数据|*|文本数据 (*.txt)|*.txt</value>
+  </data>
+  <data name="EditHexStatusBarElement" xml:space="preserve">
+    <value>元素 {0}</value>
+  </data>
+  <data name="EditHexStatusBarInsert" xml:space="preserve">
+    <value>插入</value>
+  </data>
+  <data name="EditHexStatusBarOverwrite" xml:space="preserve">
+    <value>覆盖</value>
+  </data>
+  <data name="EditHexTabHexView" xml:space="preserve">
+    <value>十六进制视图</value>
+  </data>
+  <data name="EditHexTabTextView" xml:space="preserve">
+    <value>文本视图</value>
+  </data>
+  <data name="EditHexWindowTitle" xml:space="preserve">
+    <value>正在编辑：{0}</value>
+  </data>
+  <data name="EditNameErrorDuplicateName" xml:space="preserve">
+    <value>错误：输入的名称与现有的重复。</value>
+  </data>
+  <data name="EditNameErrorEmptyName" xml:space="preserve">
+    <value>你必须输入一个非空的名称。</value>
+  </data>
+  <data name="EditValueErrorFormat" xml:space="preserve">
+    <value>对于给定的类型，输入的值格式错误。</value>
+  </data>
+  <data name="EditValueErrorOverflow" xml:space="preserve">
+    <value>对于给定的类型，输入的值超过了可以接受的范围。</value>
+  </data>
+  <data name="FindBlockInputHint" xml:space="preserve">
+    <value>({0} 至 {1})</value>
+  </data>
+  <data name="FindBlockInputHintAny" xml:space="preserve">
+    <value>(任意)</value>
+  </data>
+  <data name="FindReplaceMsgSearchEnd" xml:space="preserve">
+    <value>搜索完毕</value>
+  </data>
+  <data name="FindReplaceReplacementRoot" xml:space="preserve">
+    <value>更换的标签</value>
+  </data>
+  <data name="StringRuleFormErrorEmptyName" xml:space="preserve">
+    <value>规则缺少名称</value>
+  </data>
+  <data name="ValueRuleFormErrorEmpty" xml:space="preserve">
+    <value>规则缺少名称或值</value>
+  </data>
+  <data name="WildcardRuleFormErrorEmptyName" xml:space="preserve">
+    <value>规则缺少名称</value>
+  </data>
+  <data name="MainFormErrorOpenCurrentDirectory" xml:space="preserve">
+    <value>无法打开当前工作目录，本工具可能不兼容当前系统平台。</value>
+  </data>
+  <data name="MainFormErrorOpenFile" xml:space="preserve">
+    <value>一个或多个选中的文件打开失败。</value>
+  </data>
+  <data name="MainFormErrorOpenFolder" xml:space="preserve">
+    <value>无法打开文件夹</value>
+  </data>
+  <data name="MainFormErrorOpenMCFolder" xml:space="preserve">
+    <value>无法打开官启我的世界存档文件夹</value>
+  </data>
+  <data name="MainFormExitConfirmationMsg" xml:space="preserve">
+    <value>你目前有未保存的更改。{0}</value>
+  </data>
+  <data name="MainFormExitConfirmationMsg1" xml:space="preserve">
+    <value>你目前有未保存的更改。仍然要关闭吗？</value>
+  </data>
+  <data name="MainFormExitConfirmationTitle" xml:space="preserve">
+    <value>未保存的更改</value>
+  </data>
+  <data name="MainFormMsgChunkNotFound" xml:space="preserve">
+    <value>未找到区块。</value>
+  </data>
+  <data name="MainFormMsgSearchEnd" xml:space="preserve">
+    <value>搜索完毕。</value>
+  </data>
+  <data name="MainFormOpenFileConfirmation" xml:space="preserve">
+    <value>仍然打开新文件吗？</value>
+  </data>
+  <data name="MainFormOpenFileFilter" xml:space="preserve">
+    <value>所有文件|*|NBT 文件 (*.dat, *.schematic)|*.dat;*.nbt;*.schematic|区域文件 (*.mca, *.mcr)|*.mca;*.mcr</value>
+  </data>
+  <data name="MainFormOpenFolderConfirmation" xml:space="preserve">
+    <value>仍然打开新文件夹吗？</value>
+  </data>
+  <data name="MainFormOpenFolderFileFilter" xml:space="preserve">
+    <value>所有文件 (*.*)|*.*</value>
+  </data>
+  <data name="MainFormOpenFolderWindowTitle" xml:space="preserve">
+    <value>选择文件夹中的任意一个文件来打开文件夹</value>
+  </data>
+  <data name="MainFormOpenMCFolderConfirmation" xml:space="preserve">
+    <value>仍然打开官启我的世界存档文件夹吗？</value>
+  </data>
+</root>

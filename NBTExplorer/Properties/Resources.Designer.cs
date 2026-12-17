@@ -79,5 +79,543 @@ namespace NBTExplorer.Properties {
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
+        
+        /// <summary>
+        ///   查找类似 Duplicate name provided. 的本地化字符串。
+        /// </summary>
+        internal static string CreateNodeErrorDuplicateName {
+            get {
+                return ResourceManager.GetString("CreateNodeErrorDuplicateName", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 You must provide a nonempty name. 的本地化字符串。
+        /// </summary>
+        internal static string CreateNodeErrorEmptyName {
+            get {
+                return ResourceManager.GetString("CreateNodeErrorEmptyName", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Size must be a valid integer value. 的本地化字符串。
+        /// </summary>
+        internal static string CreateNodeErrorInvalidSize {
+            get {
+                return ResourceManager.GetString("CreateNodeErrorInvalidSize", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Failed to export data to &quot;{0}&quot;
+        ///
+        ///Exception: {1} 的本地化字符串。
+        /// </summary>
+        internal static string EditHexErrorExport {
+            get {
+                return ResourceManager.GetString("EditHexErrorExport", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Failed to import data from &quot;{0}&quot;
+        ///
+        ///Exception: {1} 的本地化字符串。
+        /// </summary>
+        internal static string EditHexErrorImport {
+            get {
+                return ResourceManager.GetString("EditHexErrorImport", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Binary Data|*|Text Data (*.txt)|*.txt 的本地化字符串。
+        /// </summary>
+        internal static string EditHexExportFileFilter {
+            get {
+                return ResourceManager.GetString("EditHexExportFileFilter", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Binary Data|*|Text Data (*.txt)|*.txt 的本地化字符串。
+        /// </summary>
+        internal static string EditHexImportFileFilter {
+            get {
+                return ResourceManager.GetString("EditHexImportFileFilter", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Element {0} 的本地化字符串。
+        /// </summary>
+        internal static string EditHexStatusBarElement {
+            get {
+                return ResourceManager.GetString("EditHexStatusBarElement", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Insert 的本地化字符串。
+        /// </summary>
+        internal static string EditHexStatusBarInsert {
+            get {
+                return ResourceManager.GetString("EditHexStatusBarInsert", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Overwrite 的本地化字符串。
+        /// </summary>
+        internal static string EditHexStatusBarOverwrite {
+            get {
+                return ResourceManager.GetString("EditHexStatusBarOverwrite", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Hex View 的本地化字符串。
+        /// </summary>
+        internal static string EditHexTabHexView {
+            get {
+                return ResourceManager.GetString("EditHexTabHexView", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Text View 的本地化字符串。
+        /// </summary>
+        internal static string EditHexTabTextView {
+            get {
+                return ResourceManager.GetString("EditHexTabTextView", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Editing: {0} 的本地化字符串。
+        /// </summary>
+        internal static string EditHexWindowTitle {
+            get {
+                return ResourceManager.GetString("EditHexWindowTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Duplicate name provided. 的本地化字符串。
+        /// </summary>
+        internal static string EditNameErrorDuplicateName {
+            get {
+                return ResourceManager.GetString("EditNameErrorDuplicateName", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 You must provide a nonempty name. 的本地化字符串。
+        /// </summary>
+        internal static string EditNameErrorEmptyName {
+            get {
+                return ResourceManager.GetString("EditNameErrorEmptyName", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 The value is formatted incorrectly for the given type. 的本地化字符串。
+        /// </summary>
+        internal static string EditValueErrorFormat {
+            get {
+                return ResourceManager.GetString("EditValueErrorFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 The value is outside the acceptable range for the given type. 的本地化字符串。
+        /// </summary>
+        internal static string EditValueErrorOverflow {
+            get {
+                return ResourceManager.GetString("EditValueErrorOverflow", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 NBTExplorer Error Report 的本地化字符串。
+        /// </summary>
+        internal static string ErrorLogTitle {
+            get {
+                return ResourceManager.GetString("ErrorLogTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 NBTExplorer could not find required assembly &quot;{0}.dll&quot;.
+        ///
+        ///If you obtained NBTExplorer from a ZIP distribution, make sure you&apos;ve extracted NBTExplorer and all of its supporting files into another directory before running it. 的本地化字符串。
+        /// </summary>
+        internal static string ErrorMissingDependency {
+            get {
+                return ResourceManager.GetString("ErrorMissingDependency", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Application failed during static initialization:  的本地化字符串。
+        /// </summary>
+        internal static string ErrorStaticInit {
+            get {
+                return ResourceManager.GetString("ErrorStaticInit", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 NBTExplorer failed to run 的本地化字符串。
+        /// </summary>
+        internal static string ErrorTitle {
+            get {
+                return ResourceManager.GetString("ErrorTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 NBTExplorer encountered an unknown exception object:  的本地化字符串。
+        /// </summary>
+        internal static string ErrorUnhandledException {
+            get {
+                return ResourceManager.GetString("ErrorUnhandledException", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 ({0} to {1}) 的本地化字符串。
+        /// </summary>
+        internal static string FindBlockInputHint {
+            get {
+                return ResourceManager.GetString("FindBlockInputHint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 (ANY) 的本地化字符串。
+        /// </summary>
+        internal static string FindBlockInputHintAny {
+            get {
+                return ResourceManager.GetString("FindBlockInputHintAny", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 End of Results 的本地化字符串。
+        /// </summary>
+        internal static string FindReplaceMsgSearchEnd {
+            get {
+                return ResourceManager.GetString("FindReplaceMsgSearchEnd", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Replacement Tags 的本地化字符串。
+        /// </summary>
+        internal static string FindReplaceReplacementRoot {
+            get {
+                return ResourceManager.GetString("FindReplaceReplacementRoot", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Could not open current directory, this tool is probably not compatible with your platform. 的本地化字符串。
+        /// </summary>
+        internal static string MainFormErrorOpenCurrentDirectory {
+            get {
+                return ResourceManager.GetString("MainFormErrorOpenCurrentDirectory", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 One or more selected files failed to open. 的本地化字符串。
+        /// </summary>
+        internal static string MainFormErrorOpenFile {
+            get {
+                return ResourceManager.GetString("MainFormErrorOpenFile", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Can&apos;t open directory 的本地化字符串。
+        /// </summary>
+        internal static string MainFormErrorOpenFolder {
+            get {
+                return ResourceManager.GetString("MainFormErrorOpenFolder", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Could not open default Minecraft save directory 的本地化字符串。
+        /// </summary>
+        internal static string MainFormErrorOpenMCFolder {
+            get {
+                return ResourceManager.GetString("MainFormErrorOpenMCFolder", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 You currently have unsaved changes.  {0} 的本地化字符串。
+        /// </summary>
+        internal static string MainFormExitConfirmationMsg {
+            get {
+                return ResourceManager.GetString("MainFormExitConfirmationMsg", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 You currently have unsaved changes.  Close anyway? 的本地化字符串。
+        /// </summary>
+        internal static string MainFormExitConfirmationMsg1 {
+            get {
+                return ResourceManager.GetString("MainFormExitConfirmationMsg1", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Unsaved Changes 的本地化字符串。
+        /// </summary>
+        internal static string MainFormExitConfirmationTitle {
+            get {
+                return ResourceManager.GetString("MainFormExitConfirmationTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Chunk not found. 的本地化字符串。
+        /// </summary>
+        internal static string MainFormMsgChunkNotFound {
+            get {
+                return ResourceManager.GetString("MainFormMsgChunkNotFound", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 End of Results 的本地化字符串。
+        /// </summary>
+        internal static string MainFormMsgSearchEnd {
+            get {
+                return ResourceManager.GetString("MainFormMsgSearchEnd", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Open new file anyway? 的本地化字符串。
+        /// </summary>
+        internal static string MainFormOpenFileConfirmation {
+            get {
+                return ResourceManager.GetString("MainFormOpenFileConfirmation", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 All Files|*|NBT Files (*.dat, *.schematic)|*.dat;*.nbt;*.schematic|Region Files (*.mca, *.mcr)|*.mca;*.mcr 的本地化字符串。
+        /// </summary>
+        internal static string MainFormOpenFileFilter {
+            get {
+                return ResourceManager.GetString("MainFormOpenFileFilter", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Open new folder anyway? 的本地化字符串。
+        /// </summary>
+        internal static string MainFormOpenFolderConfirmation {
+            get {
+                return ResourceManager.GetString("MainFormOpenFolderConfirmation", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 All files (*.*)|*.* 的本地化字符串。
+        /// </summary>
+        internal static string MainFormOpenFolderFileFilter {
+            get {
+                return ResourceManager.GetString("MainFormOpenFolderFileFilter", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Select any file in the directory to open 的本地化字符串。
+        /// </summary>
+        internal static string MainFormOpenFolderWindowTitle {
+            get {
+                return ResourceManager.GetString("MainFormOpenFolderWindowTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Open Minecraft save folder anyway? 的本地化字符串。
+        /// </summary>
+        internal static string MainFormOpenMCFolderConfirmation {
+            get {
+                return ResourceManager.GetString("MainFormOpenMCFolderConfirmation", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Message:  的本地化字符串。
+        /// </summary>
+        internal static string MsgHead {
+            get {
+                return ResourceManager.GetString("MsgHead", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Additional error detail has been written to:
+        ///{0} 的本地化字符串。
+        /// </summary>
+        internal static string MsgWriteErrorLog {
+            get {
+                return ResourceManager.GetString("MsgWriteErrorLog", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 &amp;Collapse 的本地化字符串。
+        /// </summary>
+        internal static string NodeTreeCollapse {
+            get {
+                return ResourceManager.GetString("NodeTreeCollapse", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 &amp;Expand 的本地化字符串。
+        /// </summary>
+        internal static string NodeTreeExpand {
+            get {
+                return ResourceManager.GetString("NodeTreeExpand", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Expand C&amp;hildren 的本地化字符串。
+        /// </summary>
+        internal static string NodeTreeExpandChildren {
+            get {
+                return ResourceManager.GetString("NodeTreeExpandChildren", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Expand &amp;Tree 的本地化字符串。
+        /// </summary>
+        internal static string NodeTreeExpandTree {
+            get {
+                return ResourceManager.GetString("NodeTreeExpandTree", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Move &amp;Down 的本地化字符串。
+        /// </summary>
+        internal static string NodeTreeMoveDown {
+            get {
+                return ResourceManager.GetString("NodeTreeMoveDown", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Move &amp;Up 的本地化字符串。
+        /// </summary>
+        internal static string NodeTreeMoveUp {
+            get {
+                return ResourceManager.GetString("NodeTreeMoveUp", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Open in E&amp;xplorer 的本地化字符串。
+        /// </summary>
+        internal static string NodeTreeOpenExplorer {
+            get {
+                return ResourceManager.GetString("NodeTreeOpenExplorer", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Can&apos;t open directory 的本地化字符串。
+        /// </summary>
+        internal static string NodeTreeOpenExplorerError {
+            get {
+                return ResourceManager.GetString("NodeTreeOpenExplorerError", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Caused by Inner Exception:  的本地化字符串。
+        /// </summary>
+        internal static string ProcessExceptionDetail {
+            get {
+                return ResourceManager.GetString("ProcessExceptionDetail", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 NBTExplorer encountered the following exception while trying to run:  的本地化字符串。
+        /// </summary>
+        internal static string ProcessExceptionMsg {
+            get {
+                return ResourceManager.GetString("ProcessExceptionMsg", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Edit {0} Rule 的本地化字符串。
+        /// </summary>
+        internal static string RuleTreeEditRule {
+            get {
+                return ResourceManager.GetString("RuleTreeEditRule", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Edit {0} Tag Rule 的本地化字符串。
+        /// </summary>
+        internal static string RuleTreeEditTagRule {
+            get {
+                return ResourceManager.GetString("RuleTreeEditTagRule", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Rule missing name 的本地化字符串。
+        /// </summary>
+        internal static string StringRuleFormErrorEmptyName {
+            get {
+                return ResourceManager.GetString("StringRuleFormErrorEmptyName", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Rule missing name or value 的本地化字符串。
+        /// </summary>
+        internal static string ValueRuleFormErrorEmpty {
+            get {
+                return ResourceManager.GetString("ValueRuleFormErrorEmpty", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Type here... 的本地化字符串。
+        /// </summary>
+        internal static string WatermarkTextBoxDefaultHint {
+            get {
+                return ResourceManager.GetString("WatermarkTextBoxDefaultHint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Rule missing name 的本地化字符串。
+        /// </summary>
+        internal static string WildcardRuleFormErrorEmptyName {
+            get {
+                return ResourceManager.GetString("WildcardRuleFormErrorEmptyName", resourceCulture);
+            }
+        }
     }
 }

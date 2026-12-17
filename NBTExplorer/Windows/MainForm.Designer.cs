@@ -87,6 +87,7 @@
             this._buttonAddTagDouble = new System.Windows.Forms.ToolStripButton();
             this._buttonAddTagByteArray = new System.Windows.Forms.ToolStripButton();
             this._buttonAddTagIntArray = new System.Windows.Forms.ToolStripButton();
+            this._buttonAddTagLongArray = new System.Windows.Forms.ToolStripButton();
             this._buttonAddTagString = new System.Windows.Forms.ToolStripButton();
             this._buttonAddTagList = new System.Windows.Forms.ToolStripButton();
             this._buttonAddTagCompound = new System.Windows.Forms.ToolStripButton();
@@ -100,7 +101,6 @@
             this.contextMenuStrip1 = new System.Windows.Forms.ContextMenuStrip(this.components);
             this.testToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this._nodeTree = new NBTExplorer.Vendor.MultiSelectTreeView.MultiSelectTreeView();
-            this._buttonAddTagLongArray = new System.Windows.Forms.ToolStripButton();
             this.menuStrip1.SuspendLayout();
             this.toolStrip1.SuspendLayout();
             this.contextMenuStrip1.SuspendLayout();
@@ -108,19 +108,18 @@
             // 
             // menuStrip1
             // 
+            resources.ApplyResources(this.menuStrip1, "menuStrip1");
+            this.menuStrip1.ImageScalingSize = new System.Drawing.Size(24, 24);
             this.menuStrip1.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.fileToolStripMenuItem,
             this.editToolStripMenuItem,
             this.searchToolStripMenuItem,
             this.helpToolStripMenuItem});
-            this.menuStrip1.Location = new System.Drawing.Point(0, 0);
             this.menuStrip1.Name = "menuStrip1";
-            this.menuStrip1.Size = new System.Drawing.Size(619, 24);
-            this.menuStrip1.TabIndex = 0;
-            this.menuStrip1.Text = "menuStrip1";
             // 
             // fileToolStripMenuItem
             // 
+            resources.ApplyResources(this.fileToolStripMenuItem, "fileToolStripMenuItem");
             this.fileToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this._menuItemOpen,
             this._menuItemOpenFolder,
@@ -136,100 +135,76 @@
             this.toolStripSeparator8,
             this._menuItemExit});
             this.fileToolStripMenuItem.Name = "fileToolStripMenuItem";
-            this.fileToolStripMenuItem.Size = new System.Drawing.Size(37, 20);
-            this.fileToolStripMenuItem.Text = "&File";
             // 
             // _menuItemOpen
             // 
-            this._menuItemOpen.Image = ((System.Drawing.Image)(resources.GetObject("_menuItemOpen.Image")));
+            resources.ApplyResources(this._menuItemOpen, "_menuItemOpen");
             this._menuItemOpen.Name = "_menuItemOpen";
-            this._menuItemOpen.ShortcutKeys = ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.O)));
-            this._menuItemOpen.Size = new System.Drawing.Size(233, 22);
-            this._menuItemOpen.Text = "&Open...";
             // 
             // _menuItemOpenFolder
             // 
-            this._menuItemOpenFolder.Image = ((System.Drawing.Image)(resources.GetObject("_menuItemOpenFolder.Image")));
+            resources.ApplyResources(this._menuItemOpenFolder, "_menuItemOpenFolder");
             this._menuItemOpenFolder.Name = "_menuItemOpenFolder";
-            this._menuItemOpenFolder.ShortcutKeys = ((System.Windows.Forms.Keys)(((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.Shift) 
-            | System.Windows.Forms.Keys.O)));
-            this._menuItemOpenFolder.Size = new System.Drawing.Size(233, 22);
-            this._menuItemOpenFolder.Text = "Open &Folder...";
             // 
             // _menuItemOpenMinecraftSaveFolder
             // 
+            resources.ApplyResources(this._menuItemOpenMinecraftSaveFolder, "_menuItemOpenMinecraftSaveFolder");
             this._menuItemOpenMinecraftSaveFolder.Name = "_menuItemOpenMinecraftSaveFolder";
-            this._menuItemOpenMinecraftSaveFolder.Size = new System.Drawing.Size(233, 22);
-            this._menuItemOpenMinecraftSaveFolder.Text = "Open &Minecraft Save Folder";
             // 
             // toolStripSeparator12
             // 
+            resources.ApplyResources(this.toolStripSeparator12, "toolStripSeparator12");
             this.toolStripSeparator12.Name = "toolStripSeparator12";
-            this.toolStripSeparator12.Size = new System.Drawing.Size(230, 6);
             // 
             // _menuItemOpenInExplorer
             // 
-            this._menuItemOpenInExplorer.Enabled = false;
+            resources.ApplyResources(this._menuItemOpenInExplorer, "_menuItemOpenInExplorer");
             this._menuItemOpenInExplorer.Name = "_menuItemOpenInExplorer";
-            this._menuItemOpenInExplorer.ShortcutKeys = ((System.Windows.Forms.Keys)(((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.Shift) 
-            | System.Windows.Forms.Keys.E)));
-            this._menuItemOpenInExplorer.Size = new System.Drawing.Size(233, 22);
-            this._menuItemOpenInExplorer.Text = "Open in &Explorer";
             // 
             // toolStripSeparator3
             // 
+            resources.ApplyResources(this.toolStripSeparator3, "toolStripSeparator3");
             this.toolStripSeparator3.Name = "toolStripSeparator3";
-            this.toolStripSeparator3.Size = new System.Drawing.Size(230, 6);
             // 
             // _menuItemSave
             // 
-            this._menuItemSave.Image = ((System.Drawing.Image)(resources.GetObject("_menuItemSave.Image")));
+            resources.ApplyResources(this._menuItemSave, "_menuItemSave");
             this._menuItemSave.Name = "_menuItemSave";
-            this._menuItemSave.ShortcutKeys = ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.S)));
-            this._menuItemSave.Size = new System.Drawing.Size(233, 22);
-            this._menuItemSave.Text = "&Save";
             // 
             // _menuItemRefresh
             // 
-            this._menuItemRefresh.Image = ((System.Drawing.Image)(resources.GetObject("_menuItemRefresh.Image")));
+            resources.ApplyResources(this._menuItemRefresh, "_menuItemRefresh");
             this._menuItemRefresh.Name = "_menuItemRefresh";
-            this._menuItemRefresh.ShortcutKeys = System.Windows.Forms.Keys.F5;
-            this._menuItemRefresh.Size = new System.Drawing.Size(233, 22);
-            this._menuItemRefresh.Text = "Refresh";
             this._menuItemRefresh.Click += new System.EventHandler(this.refreshToolStripMenuItem_Click);
             // 
             // toolStripSeparator4
             // 
+            resources.ApplyResources(this.toolStripSeparator4, "toolStripSeparator4");
             this.toolStripSeparator4.Name = "toolStripSeparator4";
-            this.toolStripSeparator4.Size = new System.Drawing.Size(230, 6);
             // 
             // _menuItemRecentFiles
             // 
+            resources.ApplyResources(this._menuItemRecentFiles, "_menuItemRecentFiles");
             this._menuItemRecentFiles.Name = "_menuItemRecentFiles";
-            this._menuItemRecentFiles.Size = new System.Drawing.Size(233, 22);
-            this._menuItemRecentFiles.Text = "Recent Files";
             // 
             // _menuItemRecentFolders
             // 
+            resources.ApplyResources(this._menuItemRecentFolders, "_menuItemRecentFolders");
             this._menuItemRecentFolders.Name = "_menuItemRecentFolders";
-            this._menuItemRecentFolders.Size = new System.Drawing.Size(233, 22);
-            this._menuItemRecentFolders.Text = "Recent Folders";
             // 
             // toolStripSeparator8
             // 
+            resources.ApplyResources(this.toolStripSeparator8, "toolStripSeparator8");
             this.toolStripSeparator8.Name = "toolStripSeparator8";
-            this.toolStripSeparator8.Size = new System.Drawing.Size(230, 6);
             // 
             // _menuItemExit
             // 
-            this._menuItemExit.Image = ((System.Drawing.Image)(resources.GetObject("_menuItemExit.Image")));
+            resources.ApplyResources(this._menuItemExit, "_menuItemExit");
             this._menuItemExit.Name = "_menuItemExit";
-            this._menuItemExit.ShortcutKeys = ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Alt | System.Windows.Forms.Keys.F4)));
-            this._menuItemExit.Size = new System.Drawing.Size(233, 22);
-            this._menuItemExit.Text = "E&xit";
             // 
             // editToolStripMenuItem
             // 
+            resources.ApplyResources(this.editToolStripMenuItem, "editToolStripMenuItem");
             this.editToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this._menuItemCut,
             this._menuItemCopy,
@@ -242,88 +217,62 @@
             this._menuItemMoveUp,
             this._menuItemMoveDown});
             this.editToolStripMenuItem.Name = "editToolStripMenuItem";
-            this.editToolStripMenuItem.ShortcutKeys = ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.Up)));
-            this.editToolStripMenuItem.Size = new System.Drawing.Size(39, 20);
-            this.editToolStripMenuItem.Text = "&Edit";
             // 
             // _menuItemCut
             // 
-            this._menuItemCut.Image = ((System.Drawing.Image)(resources.GetObject("_menuItemCut.Image")));
+            resources.ApplyResources(this._menuItemCut, "_menuItemCut");
             this._menuItemCut.Name = "_menuItemCut";
-            this._menuItemCut.ShortcutKeys = ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.X)));
-            this._menuItemCut.Size = new System.Drawing.Size(203, 22);
-            this._menuItemCut.Text = "Cu&t";
             // 
             // _menuItemCopy
             // 
-            this._menuItemCopy.Image = ((System.Drawing.Image)(resources.GetObject("_menuItemCopy.Image")));
+            resources.ApplyResources(this._menuItemCopy, "_menuItemCopy");
             this._menuItemCopy.Name = "_menuItemCopy";
-            this._menuItemCopy.ShortcutKeys = ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.C)));
-            this._menuItemCopy.Size = new System.Drawing.Size(203, 22);
-            this._menuItemCopy.Text = "&Copy";
             // 
             // _menuItemPaste
             // 
-            this._menuItemPaste.Image = ((System.Drawing.Image)(resources.GetObject("_menuItemPaste.Image")));
+            resources.ApplyResources(this._menuItemPaste, "_menuItemPaste");
             this._menuItemPaste.Name = "_menuItemPaste";
-            this._menuItemPaste.ShortcutKeys = ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.V)));
-            this._menuItemPaste.Size = new System.Drawing.Size(203, 22);
-            this._menuItemPaste.Text = "&Paste";
             // 
             // toolStripSeparator7
             // 
+            resources.ApplyResources(this.toolStripSeparator7, "toolStripSeparator7");
             this.toolStripSeparator7.Name = "toolStripSeparator7";
-            this.toolStripSeparator7.Size = new System.Drawing.Size(200, 6);
             // 
             // _menuItemRename
             // 
-            this._menuItemRename.Image = ((System.Drawing.Image)(resources.GetObject("_menuItemRename.Image")));
+            resources.ApplyResources(this._menuItemRename, "_menuItemRename");
             this._menuItemRename.Name = "_menuItemRename";
-            this._menuItemRename.ShortcutKeys = ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.R)));
-            this._menuItemRename.Size = new System.Drawing.Size(203, 22);
-            this._menuItemRename.Text = "&Rename";
             // 
             // _menuItemEditValue
             // 
-            this._menuItemEditValue.Image = ((System.Drawing.Image)(resources.GetObject("_menuItemEditValue.Image")));
+            resources.ApplyResources(this._menuItemEditValue, "_menuItemEditValue");
             this._menuItemEditValue.Name = "_menuItemEditValue";
-            this._menuItemEditValue.ShortcutKeys = ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.E)));
-            this._menuItemEditValue.Size = new System.Drawing.Size(203, 22);
-            this._menuItemEditValue.Text = "&Edit Value";
             // 
             // _menuItemDelete
             // 
-            this._menuItemDelete.Image = ((System.Drawing.Image)(resources.GetObject("_menuItemDelete.Image")));
+            resources.ApplyResources(this._menuItemDelete, "_menuItemDelete");
             this._menuItemDelete.Name = "_menuItemDelete";
-            this._menuItemDelete.ShortcutKeys = System.Windows.Forms.Keys.Delete;
-            this._menuItemDelete.Size = new System.Drawing.Size(203, 22);
-            this._menuItemDelete.Text = "&Delete";
             // 
             // toolStripSeparator10
             // 
+            resources.ApplyResources(this.toolStripSeparator10, "toolStripSeparator10");
             this.toolStripSeparator10.Name = "toolStripSeparator10";
-            this.toolStripSeparator10.Size = new System.Drawing.Size(200, 6);
             // 
             // _menuItemMoveUp
             // 
-            this._menuItemMoveUp.Image = ((System.Drawing.Image)(resources.GetObject("_menuItemMoveUp.Image")));
+            resources.ApplyResources(this._menuItemMoveUp, "_menuItemMoveUp");
             this._menuItemMoveUp.Name = "_menuItemMoveUp";
-            this._menuItemMoveUp.ShortcutKeys = ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.Up)));
-            this._menuItemMoveUp.Size = new System.Drawing.Size(203, 22);
-            this._menuItemMoveUp.Text = "Move &Up";
             this._menuItemMoveUp.Click += new System.EventHandler(this._menuItemMoveUp_Click);
             // 
             // _menuItemMoveDown
             // 
-            this._menuItemMoveDown.Image = ((System.Drawing.Image)(resources.GetObject("_menuItemMoveDown.Image")));
+            resources.ApplyResources(this._menuItemMoveDown, "_menuItemMoveDown");
             this._menuItemMoveDown.Name = "_menuItemMoveDown";
-            this._menuItemMoveDown.ShortcutKeys = ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.Down)));
-            this._menuItemMoveDown.Size = new System.Drawing.Size(203, 22);
-            this._menuItemMoveDown.Text = "Move Do&wn";
             this._menuItemMoveDown.Click += new System.EventHandler(this._menuItemMoveDown_Click);
             // 
             // searchToolStripMenuItem
             // 
+            resources.ApplyResources(this.searchToolStripMenuItem, "searchToolStripMenuItem");
             this.searchToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this._menuItemFind,
             this._menuItemFindNext,
@@ -332,65 +281,50 @@
             this.toolStripSeparator11,
             this.findBlockToolStripMenuItem});
             this.searchToolStripMenuItem.Name = "searchToolStripMenuItem";
-            this.searchToolStripMenuItem.Size = new System.Drawing.Size(54, 20);
-            this.searchToolStripMenuItem.Text = "&Search";
             // 
             // _menuItemFind
             // 
-            this._menuItemFind.Image = ((System.Drawing.Image)(resources.GetObject("_menuItemFind.Image")));
+            resources.ApplyResources(this._menuItemFind, "_menuItemFind");
             this._menuItemFind.Name = "_menuItemFind";
-            this._menuItemFind.ShortcutKeys = ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.F)));
-            this._menuItemFind.Size = new System.Drawing.Size(167, 22);
-            this._menuItemFind.Text = "&Find...";
             // 
             // _menuItemFindNext
             // 
-            this._menuItemFindNext.Image = ((System.Drawing.Image)(resources.GetObject("_menuItemFindNext.Image")));
+            resources.ApplyResources(this._menuItemFindNext, "_menuItemFindNext");
             this._menuItemFindNext.Name = "_menuItemFindNext";
-            this._menuItemFindNext.ShortcutKeys = System.Windows.Forms.Keys.F3;
-            this._menuItemFindNext.Size = new System.Drawing.Size(167, 22);
-            this._menuItemFindNext.Text = "Find &Next";
             // 
             // toolStripSeparator9
             // 
+            resources.ApplyResources(this.toolStripSeparator9, "toolStripSeparator9");
             this.toolStripSeparator9.Name = "toolStripSeparator9";
-            this.toolStripSeparator9.Size = new System.Drawing.Size(164, 6);
             // 
             // replaceToolStripMenuItem
             // 
+            resources.ApplyResources(this.replaceToolStripMenuItem, "replaceToolStripMenuItem");
             this.replaceToolStripMenuItem.Name = "replaceToolStripMenuItem";
-            this.replaceToolStripMenuItem.ShortcutKeys = ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.H)));
-            this.replaceToolStripMenuItem.Size = new System.Drawing.Size(167, 22);
-            this.replaceToolStripMenuItem.Text = "&Replace...";
             this.replaceToolStripMenuItem.Click += new System.EventHandler(this.replaceToolStripMenuItem_Click);
             // 
             // toolStripSeparator11
             // 
+            resources.ApplyResources(this.toolStripSeparator11, "toolStripSeparator11");
             this.toolStripSeparator11.Name = "toolStripSeparator11";
-            this.toolStripSeparator11.Size = new System.Drawing.Size(164, 6);
             // 
             // findBlockToolStripMenuItem
             // 
+            resources.ApplyResources(this.findBlockToolStripMenuItem, "findBlockToolStripMenuItem");
             this.findBlockToolStripMenuItem.Name = "findBlockToolStripMenuItem";
-            this.findBlockToolStripMenuItem.Size = new System.Drawing.Size(167, 22);
-            this.findBlockToolStripMenuItem.Text = "&Chunk Finder...";
             this.findBlockToolStripMenuItem.Click += new System.EventHandler(this.findBlockToolStripMenuItem_Click);
             // 
             // helpToolStripMenuItem
             // 
+            resources.ApplyResources(this.helpToolStripMenuItem, "helpToolStripMenuItem");
             this.helpToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this._menuItemAbout});
             this.helpToolStripMenuItem.Name = "helpToolStripMenuItem";
-            this.helpToolStripMenuItem.Size = new System.Drawing.Size(44, 20);
-            this.helpToolStripMenuItem.Text = "&Help";
             // 
             // _menuItemAbout
             // 
-            this._menuItemAbout.Image = ((System.Drawing.Image)(resources.GetObject("_menuItemAbout.Image")));
+            resources.ApplyResources(this._menuItemAbout, "_menuItemAbout");
             this._menuItemAbout.Name = "_menuItemAbout";
-            this._menuItemAbout.ShortcutKeys = System.Windows.Forms.Keys.F1;
-            this._menuItemAbout.Size = new System.Drawing.Size(126, 22);
-            this._menuItemAbout.Text = "&About";
             // 
             // imageList1
             // 
@@ -417,6 +351,8 @@
             // 
             // toolStrip1
             // 
+            resources.ApplyResources(this.toolStrip1, "toolStrip1");
+            this.toolStrip1.ImageScalingSize = new System.Drawing.Size(24, 24);
             this.toolStrip1.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this._buttonOpen,
             this._buttonOpenFolder,
@@ -445,321 +381,232 @@
             this._buttonAddTagCompound,
             this.toolStripSeparator5,
             this._buttonFindNext});
-            this.toolStrip1.Location = new System.Drawing.Point(0, 24);
             this.toolStrip1.Name = "toolStrip1";
-            this.toolStrip1.Size = new System.Drawing.Size(619, 25);
             this.toolStrip1.Stretch = true;
-            this.toolStrip1.TabIndex = 0;
             // 
             // _buttonOpen
             // 
+            resources.ApplyResources(this._buttonOpen, "_buttonOpen");
             this._buttonOpen.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
-            this._buttonOpen.Image = ((System.Drawing.Image)(resources.GetObject("_buttonOpen.Image")));
-            this._buttonOpen.ImageTransparentColor = System.Drawing.Color.Magenta;
             this._buttonOpen.Name = "_buttonOpen";
-            this._buttonOpen.Size = new System.Drawing.Size(23, 22);
-            this._buttonOpen.Text = "Open NBT Data Source";
             // 
             // _buttonOpenFolder
             // 
+            resources.ApplyResources(this._buttonOpenFolder, "_buttonOpenFolder");
             this._buttonOpenFolder.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
-            this._buttonOpenFolder.Image = ((System.Drawing.Image)(resources.GetObject("_buttonOpenFolder.Image")));
-            this._buttonOpenFolder.ImageTransparentColor = System.Drawing.Color.Magenta;
             this._buttonOpenFolder.Name = "_buttonOpenFolder";
-            this._buttonOpenFolder.Size = new System.Drawing.Size(23, 22);
-            this._buttonOpenFolder.Text = "Open Folder";
             // 
             // _buttonSave
             // 
+            resources.ApplyResources(this._buttonSave, "_buttonSave");
             this._buttonSave.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
-            this._buttonSave.Image = ((System.Drawing.Image)(resources.GetObject("_buttonSave.Image")));
-            this._buttonSave.ImageTransparentColor = System.Drawing.Color.Magenta;
             this._buttonSave.Name = "_buttonSave";
-            this._buttonSave.Size = new System.Drawing.Size(23, 22);
-            this._buttonSave.Text = "Save All Modified Tags";
             // 
             // _buttonRefresh
             // 
+            resources.ApplyResources(this._buttonRefresh, "_buttonRefresh");
             this._buttonRefresh.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
-            this._buttonRefresh.Image = ((System.Drawing.Image)(resources.GetObject("_buttonRefresh.Image")));
-            this._buttonRefresh.ImageTransparentColor = System.Drawing.Color.Magenta;
             this._buttonRefresh.Name = "_buttonRefresh";
-            this._buttonRefresh.Size = new System.Drawing.Size(23, 22);
-            this._buttonRefresh.Text = "Refresh Content From Disk";
             this._buttonRefresh.Click += new System.EventHandler(this._buttonRefresh_Click);
             // 
             // toolStripSeparator1
             // 
+            resources.ApplyResources(this.toolStripSeparator1, "toolStripSeparator1");
             this.toolStripSeparator1.Name = "toolStripSeparator1";
-            this.toolStripSeparator1.Size = new System.Drawing.Size(6, 25);
             // 
             // _buttonCut
             // 
+            resources.ApplyResources(this._buttonCut, "_buttonCut");
             this._buttonCut.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
-            this._buttonCut.Image = ((System.Drawing.Image)(resources.GetObject("_buttonCut.Image")));
-            this._buttonCut.ImageTransparentColor = System.Drawing.Color.Magenta;
             this._buttonCut.Name = "_buttonCut";
-            this._buttonCut.Size = new System.Drawing.Size(23, 22);
-            this._buttonCut.Text = "Cut";
             // 
             // _buttonCopy
             // 
+            resources.ApplyResources(this._buttonCopy, "_buttonCopy");
             this._buttonCopy.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
-            this._buttonCopy.Image = ((System.Drawing.Image)(resources.GetObject("_buttonCopy.Image")));
-            this._buttonCopy.ImageTransparentColor = System.Drawing.Color.Magenta;
             this._buttonCopy.Name = "_buttonCopy";
-            this._buttonCopy.Size = new System.Drawing.Size(23, 22);
-            this._buttonCopy.Text = "Copy";
             // 
             // _buttonPaste
             // 
+            resources.ApplyResources(this._buttonPaste, "_buttonPaste");
             this._buttonPaste.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
-            this._buttonPaste.Image = ((System.Drawing.Image)(resources.GetObject("_buttonPaste.Image")));
-            this._buttonPaste.ImageTransparentColor = System.Drawing.Color.Magenta;
             this._buttonPaste.Name = "_buttonPaste";
-            this._buttonPaste.Size = new System.Drawing.Size(23, 22);
-            this._buttonPaste.Text = "Paste";
             // 
             // toolStripSeparator6
             // 
+            resources.ApplyResources(this.toolStripSeparator6, "toolStripSeparator6");
             this.toolStripSeparator6.Name = "toolStripSeparator6";
-            this.toolStripSeparator6.Size = new System.Drawing.Size(6, 25);
             // 
             // _buttonRename
             // 
+            resources.ApplyResources(this._buttonRename, "_buttonRename");
             this._buttonRename.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
-            this._buttonRename.Image = ((System.Drawing.Image)(resources.GetObject("_buttonRename.Image")));
-            this._buttonRename.ImageTransparentColor = System.Drawing.Color.Magenta;
             this._buttonRename.Name = "_buttonRename";
-            this._buttonRename.Size = new System.Drawing.Size(23, 22);
-            this._buttonRename.Text = "Rename Tag";
             // 
             // _buttonEdit
             // 
+            resources.ApplyResources(this._buttonEdit, "_buttonEdit");
             this._buttonEdit.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
-            this._buttonEdit.Image = ((System.Drawing.Image)(resources.GetObject("_buttonEdit.Image")));
-            this._buttonEdit.ImageTransparentColor = System.Drawing.Color.Magenta;
             this._buttonEdit.Name = "_buttonEdit";
-            this._buttonEdit.Size = new System.Drawing.Size(23, 22);
-            this._buttonEdit.Text = "Edit Tag Value";
             // 
             // _buttonDelete
             // 
+            resources.ApplyResources(this._buttonDelete, "_buttonDelete");
             this._buttonDelete.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
-            this._buttonDelete.Image = ((System.Drawing.Image)(resources.GetObject("_buttonDelete.Image")));
-            this._buttonDelete.ImageTransparentColor = System.Drawing.Color.Magenta;
             this._buttonDelete.Name = "_buttonDelete";
-            this._buttonDelete.Size = new System.Drawing.Size(23, 22);
-            this._buttonDelete.Text = "Delete Tag";
             // 
             // toolStripSeparator2
             // 
+            resources.ApplyResources(this.toolStripSeparator2, "toolStripSeparator2");
             this.toolStripSeparator2.Name = "toolStripSeparator2";
-            this.toolStripSeparator2.Size = new System.Drawing.Size(6, 25);
             // 
             // _buttonAddTagByte
             // 
+            resources.ApplyResources(this._buttonAddTagByte, "_buttonAddTagByte");
             this._buttonAddTagByte.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
-            this._buttonAddTagByte.Image = ((System.Drawing.Image)(resources.GetObject("_buttonAddTagByte.Image")));
-            this._buttonAddTagByte.ImageTransparentColor = System.Drawing.Color.Magenta;
             this._buttonAddTagByte.Name = "_buttonAddTagByte";
-            this._buttonAddTagByte.Size = new System.Drawing.Size(23, 22);
-            this._buttonAddTagByte.Text = "Add Byte Tag";
             // 
             // _buttonAddTagShort
             // 
+            resources.ApplyResources(this._buttonAddTagShort, "_buttonAddTagShort");
             this._buttonAddTagShort.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
-            this._buttonAddTagShort.Image = ((System.Drawing.Image)(resources.GetObject("_buttonAddTagShort.Image")));
-            this._buttonAddTagShort.ImageTransparentColor = System.Drawing.Color.Magenta;
             this._buttonAddTagShort.Name = "_buttonAddTagShort";
-            this._buttonAddTagShort.Size = new System.Drawing.Size(23, 22);
-            this._buttonAddTagShort.Text = "Add Short Tag";
             // 
             // _buttonAddTagInt
             // 
+            resources.ApplyResources(this._buttonAddTagInt, "_buttonAddTagInt");
             this._buttonAddTagInt.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
-            this._buttonAddTagInt.Image = ((System.Drawing.Image)(resources.GetObject("_buttonAddTagInt.Image")));
-            this._buttonAddTagInt.ImageTransparentColor = System.Drawing.Color.Magenta;
             this._buttonAddTagInt.Name = "_buttonAddTagInt";
-            this._buttonAddTagInt.Size = new System.Drawing.Size(23, 22);
-            this._buttonAddTagInt.Text = "Add Int Tag";
             // 
             // _buttonAddTagLong
             // 
+            resources.ApplyResources(this._buttonAddTagLong, "_buttonAddTagLong");
             this._buttonAddTagLong.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
-            this._buttonAddTagLong.Image = ((System.Drawing.Image)(resources.GetObject("_buttonAddTagLong.Image")));
-            this._buttonAddTagLong.ImageTransparentColor = System.Drawing.Color.Magenta;
             this._buttonAddTagLong.Name = "_buttonAddTagLong";
-            this._buttonAddTagLong.Size = new System.Drawing.Size(23, 22);
-            this._buttonAddTagLong.Text = "Add Long Tag";
             // 
             // _buttonAddTagFloat
             // 
+            resources.ApplyResources(this._buttonAddTagFloat, "_buttonAddTagFloat");
             this._buttonAddTagFloat.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
-            this._buttonAddTagFloat.Image = ((System.Drawing.Image)(resources.GetObject("_buttonAddTagFloat.Image")));
-            this._buttonAddTagFloat.ImageTransparentColor = System.Drawing.Color.Magenta;
             this._buttonAddTagFloat.Name = "_buttonAddTagFloat";
-            this._buttonAddTagFloat.Size = new System.Drawing.Size(23, 22);
-            this._buttonAddTagFloat.Text = "Add Float Tag";
             // 
             // _buttonAddTagDouble
             // 
+            resources.ApplyResources(this._buttonAddTagDouble, "_buttonAddTagDouble");
             this._buttonAddTagDouble.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
-            this._buttonAddTagDouble.Image = ((System.Drawing.Image)(resources.GetObject("_buttonAddTagDouble.Image")));
-            this._buttonAddTagDouble.ImageTransparentColor = System.Drawing.Color.Magenta;
             this._buttonAddTagDouble.Name = "_buttonAddTagDouble";
-            this._buttonAddTagDouble.Size = new System.Drawing.Size(23, 22);
-            this._buttonAddTagDouble.Text = "Add Double Tag";
             // 
             // _buttonAddTagByteArray
             // 
+            resources.ApplyResources(this._buttonAddTagByteArray, "_buttonAddTagByteArray");
             this._buttonAddTagByteArray.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
-            this._buttonAddTagByteArray.Image = ((System.Drawing.Image)(resources.GetObject("_buttonAddTagByteArray.Image")));
-            this._buttonAddTagByteArray.ImageTransparentColor = System.Drawing.Color.Magenta;
             this._buttonAddTagByteArray.Name = "_buttonAddTagByteArray";
-            this._buttonAddTagByteArray.Size = new System.Drawing.Size(23, 22);
-            this._buttonAddTagByteArray.Text = "Add Byte Array Tag";
             // 
             // _buttonAddTagIntArray
             // 
+            resources.ApplyResources(this._buttonAddTagIntArray, "_buttonAddTagIntArray");
             this._buttonAddTagIntArray.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
-            this._buttonAddTagIntArray.Image = ((System.Drawing.Image)(resources.GetObject("_buttonAddTagIntArray.Image")));
-            this._buttonAddTagIntArray.ImageScaling = System.Windows.Forms.ToolStripItemImageScaling.None;
-            this._buttonAddTagIntArray.ImageTransparentColor = System.Drawing.Color.Magenta;
             this._buttonAddTagIntArray.Name = "_buttonAddTagIntArray";
-            this._buttonAddTagIntArray.Size = new System.Drawing.Size(23, 22);
-            this._buttonAddTagIntArray.Text = "Add Int Array Tag";
-            // 
-            // _buttonAddTagString
-            // 
-            this._buttonAddTagString.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
-            this._buttonAddTagString.Image = ((System.Drawing.Image)(resources.GetObject("_buttonAddTagString.Image")));
-            this._buttonAddTagString.ImageTransparentColor = System.Drawing.Color.Magenta;
-            this._buttonAddTagString.Name = "_buttonAddTagString";
-            this._buttonAddTagString.Size = new System.Drawing.Size(23, 22);
-            this._buttonAddTagString.Text = "Add String Tag";
-            // 
-            // _buttonAddTagList
-            // 
-            this._buttonAddTagList.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
-            this._buttonAddTagList.Image = ((System.Drawing.Image)(resources.GetObject("_buttonAddTagList.Image")));
-            this._buttonAddTagList.ImageTransparentColor = System.Drawing.Color.Magenta;
-            this._buttonAddTagList.Name = "_buttonAddTagList";
-            this._buttonAddTagList.Size = new System.Drawing.Size(23, 22);
-            this._buttonAddTagList.Text = "Add List Tag";
-            // 
-            // _buttonAddTagCompound
-            // 
-            this._buttonAddTagCompound.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
-            this._buttonAddTagCompound.Image = ((System.Drawing.Image)(resources.GetObject("_buttonAddTagCompound.Image")));
-            this._buttonAddTagCompound.ImageTransparentColor = System.Drawing.Color.Magenta;
-            this._buttonAddTagCompound.Name = "_buttonAddTagCompound";
-            this._buttonAddTagCompound.Size = new System.Drawing.Size(23, 22);
-            this._buttonAddTagCompound.Text = "Add Compound Tag";
-            // 
-            // toolStripSeparator5
-            // 
-            this.toolStripSeparator5.Name = "toolStripSeparator5";
-            this.toolStripSeparator5.Size = new System.Drawing.Size(6, 25);
-            // 
-            // _buttonFindNext
-            // 
-            this._buttonFindNext.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
-            this._buttonFindNext.Image = ((System.Drawing.Image)(resources.GetObject("_buttonFindNext.Image")));
-            this._buttonFindNext.ImageTransparentColor = System.Drawing.Color.Magenta;
-            this._buttonFindNext.Name = "_buttonFindNext";
-            this._buttonFindNext.Size = new System.Drawing.Size(23, 22);
-            this._buttonFindNext.Text = "Find / Find Next";
-            // 
-            // BottomToolStripPanel
-            // 
-            this.BottomToolStripPanel.Location = new System.Drawing.Point(0, 0);
-            this.BottomToolStripPanel.Name = "BottomToolStripPanel";
-            this.BottomToolStripPanel.Orientation = System.Windows.Forms.Orientation.Horizontal;
-            this.BottomToolStripPanel.RowMargin = new System.Windows.Forms.Padding(3, 0, 0, 0);
-            this.BottomToolStripPanel.Size = new System.Drawing.Size(0, 0);
-            // 
-            // TopToolStripPanel
-            // 
-            this.TopToolStripPanel.Location = new System.Drawing.Point(0, 0);
-            this.TopToolStripPanel.Name = "TopToolStripPanel";
-            this.TopToolStripPanel.Orientation = System.Windows.Forms.Orientation.Horizontal;
-            this.TopToolStripPanel.RowMargin = new System.Windows.Forms.Padding(3, 0, 0, 0);
-            this.TopToolStripPanel.Size = new System.Drawing.Size(0, 0);
-            // 
-            // RightToolStripPanel
-            // 
-            this.RightToolStripPanel.Location = new System.Drawing.Point(0, 0);
-            this.RightToolStripPanel.Name = "RightToolStripPanel";
-            this.RightToolStripPanel.Orientation = System.Windows.Forms.Orientation.Horizontal;
-            this.RightToolStripPanel.RowMargin = new System.Windows.Forms.Padding(3, 0, 0, 0);
-            this.RightToolStripPanel.Size = new System.Drawing.Size(0, 0);
-            // 
-            // LeftToolStripPanel
-            // 
-            this.LeftToolStripPanel.Location = new System.Drawing.Point(0, 0);
-            this.LeftToolStripPanel.Name = "LeftToolStripPanel";
-            this.LeftToolStripPanel.Orientation = System.Windows.Forms.Orientation.Horizontal;
-            this.LeftToolStripPanel.RowMargin = new System.Windows.Forms.Padding(3, 0, 0, 0);
-            this.LeftToolStripPanel.Size = new System.Drawing.Size(0, 0);
-            // 
-            // ContentPanel
-            // 
-            this.ContentPanel.Size = new System.Drawing.Size(562, 376);
-            // 
-            // contextMenuStrip1
-            // 
-            this.contextMenuStrip1.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
-            this.testToolStripMenuItem});
-            this.contextMenuStrip1.Name = "contextMenuStrip1";
-            this.contextMenuStrip1.Size = new System.Drawing.Size(96, 26);
-            // 
-            // testToolStripMenuItem
-            // 
-            this.testToolStripMenuItem.Name = "testToolStripMenuItem";
-            this.testToolStripMenuItem.Size = new System.Drawing.Size(95, 22);
-            this.testToolStripMenuItem.Text = "Test";
-            // 
-            // _nodeTree
-            // 
-            this._nodeTree.AllowDrop = true;
-            this._nodeTree.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
-            this._nodeTree.ImageIndex = 0;
-            this._nodeTree.ImageList = this.imageList1;
-            this._nodeTree.ItemHeight = 18;
-            this._nodeTree.Location = new System.Drawing.Point(0, 49);
-            this._nodeTree.Margin = new System.Windows.Forms.Padding(0);
-            this._nodeTree.Name = "_nodeTree";
-            this._nodeTree.SelectedImageIndex = 0;
-            this._nodeTree.SelectedNodes = ((System.Collections.Generic.List<System.Windows.Forms.TreeNode>)(resources.GetObject("_nodeTree.SelectedNodes")));
-            this._nodeTree.Size = new System.Drawing.Size(619, 374);
-            this._nodeTree.TabIndex = 0;
             // 
             // _buttonAddTagLongArray
             // 
+            resources.ApplyResources(this._buttonAddTagLongArray, "_buttonAddTagLongArray");
             this._buttonAddTagLongArray.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
-            this._buttonAddTagLongArray.Image = ((System.Drawing.Image)(resources.GetObject("_buttonAddTagLongArray.Image")));
-            this._buttonAddTagLongArray.ImageScaling = System.Windows.Forms.ToolStripItemImageScaling.None;
-            this._buttonAddTagLongArray.ImageTransparentColor = System.Drawing.Color.Magenta;
             this._buttonAddTagLongArray.Name = "_buttonAddTagLongArray";
-            this._buttonAddTagLongArray.Size = new System.Drawing.Size(23, 22);
-            this._buttonAddTagLongArray.Text = "Add Long Array Tag";
+            // 
+            // _buttonAddTagString
+            // 
+            resources.ApplyResources(this._buttonAddTagString, "_buttonAddTagString");
+            this._buttonAddTagString.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
+            this._buttonAddTagString.Name = "_buttonAddTagString";
+            // 
+            // _buttonAddTagList
+            // 
+            resources.ApplyResources(this._buttonAddTagList, "_buttonAddTagList");
+            this._buttonAddTagList.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
+            this._buttonAddTagList.Name = "_buttonAddTagList";
+            // 
+            // _buttonAddTagCompound
+            // 
+            resources.ApplyResources(this._buttonAddTagCompound, "_buttonAddTagCompound");
+            this._buttonAddTagCompound.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
+            this._buttonAddTagCompound.Name = "_buttonAddTagCompound";
+            // 
+            // toolStripSeparator5
+            // 
+            resources.ApplyResources(this.toolStripSeparator5, "toolStripSeparator5");
+            this.toolStripSeparator5.Name = "toolStripSeparator5";
+            // 
+            // _buttonFindNext
+            // 
+            resources.ApplyResources(this._buttonFindNext, "_buttonFindNext");
+            this._buttonFindNext.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
+            this._buttonFindNext.Name = "_buttonFindNext";
+            // 
+            // BottomToolStripPanel
+            // 
+            resources.ApplyResources(this.BottomToolStripPanel, "BottomToolStripPanel");
+            this.BottomToolStripPanel.Name = "BottomToolStripPanel";
+            this.BottomToolStripPanel.Orientation = System.Windows.Forms.Orientation.Horizontal;
+            this.BottomToolStripPanel.RowMargin = new System.Windows.Forms.Padding(3, 0, 0, 0);
+            // 
+            // TopToolStripPanel
+            // 
+            resources.ApplyResources(this.TopToolStripPanel, "TopToolStripPanel");
+            this.TopToolStripPanel.Name = "TopToolStripPanel";
+            this.TopToolStripPanel.Orientation = System.Windows.Forms.Orientation.Horizontal;
+            this.TopToolStripPanel.RowMargin = new System.Windows.Forms.Padding(3, 0, 0, 0);
+            // 
+            // RightToolStripPanel
+            // 
+            resources.ApplyResources(this.RightToolStripPanel, "RightToolStripPanel");
+            this.RightToolStripPanel.Name = "RightToolStripPanel";
+            this.RightToolStripPanel.Orientation = System.Windows.Forms.Orientation.Horizontal;
+            this.RightToolStripPanel.RowMargin = new System.Windows.Forms.Padding(3, 0, 0, 0);
+            // 
+            // LeftToolStripPanel
+            // 
+            resources.ApplyResources(this.LeftToolStripPanel, "LeftToolStripPanel");
+            this.LeftToolStripPanel.Name = "LeftToolStripPanel";
+            this.LeftToolStripPanel.Orientation = System.Windows.Forms.Orientation.Horizontal;
+            this.LeftToolStripPanel.RowMargin = new System.Windows.Forms.Padding(3, 0, 0, 0);
+            // 
+            // ContentPanel
+            // 
+            resources.ApplyResources(this.ContentPanel, "ContentPanel");
+            // 
+            // contextMenuStrip1
+            // 
+            resources.ApplyResources(this.contextMenuStrip1, "contextMenuStrip1");
+            this.contextMenuStrip1.ImageScalingSize = new System.Drawing.Size(24, 24);
+            this.contextMenuStrip1.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.testToolStripMenuItem});
+            this.contextMenuStrip1.Name = "contextMenuStrip1";
+            // 
+            // testToolStripMenuItem
+            // 
+            resources.ApplyResources(this.testToolStripMenuItem, "testToolStripMenuItem");
+            this.testToolStripMenuItem.Name = "testToolStripMenuItem";
+            // 
+            // _nodeTree
+            // 
+            resources.ApplyResources(this._nodeTree, "_nodeTree");
+            this._nodeTree.AllowDrop = true;
+            this._nodeTree.ImageList = this.imageList1;
+            this._nodeTree.ItemHeight = 30;
+            this._nodeTree.Name = "_nodeTree";
+            this._nodeTree.SelectedNodes = ((System.Collections.Generic.List<System.Windows.Forms.TreeNode>)(resources.GetObject("_nodeTree.SelectedNodes")));
             // 
             // MainForm
             // 
+            resources.ApplyResources(this, "$this");
             this.AllowDrop = true;
-            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(619, 423);
             this.Controls.Add(this.toolStrip1);
             this.Controls.Add(this._nodeTree);
             this.Controls.Add(this.menuStrip1);
-            this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
             this.MainMenuStrip = this.menuStrip1;
             this.Name = "MainForm";
-            this.Text = "NBTExplorer";
             this.menuStrip1.ResumeLayout(false);
             this.menuStrip1.PerformLayout();
             this.toolStrip1.ResumeLayout(false);

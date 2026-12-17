@@ -55,12 +55,12 @@ namespace NBTExplorer.Windows
         {
             string text = _nameField.Text.Trim();
             if (String.IsNullOrEmpty(text) && !AllowEmpty) {
-                MessageBox.Show("You must provide a nonempty name.");
+                MessageBox.Show(Properties.Resources.EditNameErrorEmptyName);
                 return false;
             }
 
             if (text != _originalName && _invalidNames.Contains(text)) {
-                MessageBox.Show("Duplicate name provided.");
+                MessageBox.Show(Properties.Resources.EditNameErrorDuplicateName);
                 return false;
             }
 

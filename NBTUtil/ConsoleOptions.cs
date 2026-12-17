@@ -35,27 +35,27 @@ namespace NBTUtil
             Values = new List<string>();
 
             _options = new OptionSet() {
-                { "path=", "Path to NBT tag from current directory", v => Path = v },
-                { "print", "Print the value(s) of a tag", v => Command = ConsoleCommand.Print },
-                { "printtree", "Print the NBT tree rooted at a tag", v => Command = ConsoleCommand.PrintTree },
-                { "types", "Show data types when printing tags", v => ShowTypes = true },
-                { "json=", "Export the NBT tree rooted at a tag as JSON", v => {
+                { "path=", Properties.Resources.optionsPathDesc, v => Path = v },
+                { "print", Properties.Resources.optionsPrintDesc, v => Command = ConsoleCommand.Print },
+                { "printtree", Properties.Resources.optionsPrintTreeDesc, v => Command = ConsoleCommand.PrintTree },
+                { "types", Properties.Resources.optionsTypesDesc, v => ShowTypes = true },
+                { "json=", Properties.Resources.optionsJsonDesc, v => {
                     Command = ConsoleCommand.Json;
                     Values.Add(v);
                 }},
-                { "setvalue=", "Set a single tag value", v => { 
+                { "setvalue=", Properties.Resources.optionsSetValueDesc, v => { 
                     Command = ConsoleCommand.SetValue;
                     _currentKey = "setvalue";
                     if (!string.IsNullOrEmpty(v))
                         Values.Add(v);
                 }},
-                { "setlist=", "Replace a list tag's contents with one or more values.", v => {
+                { "setlist=", Properties.Resources.optionsSetListDesc, v => {
                     Command = ConsoleCommand.SetList;
                     _currentKey = "setlist";
                     if (!string.IsNullOrEmpty(v))
                         Values.Add(v);
                 }},
-                { "help", "Print this help message", v => Command = ConsoleCommand.Help },
+                { "help", Properties.Resources.optionsHelpDesc, v => Command = ConsoleCommand.Help },
                 { "<>", v => {
                     switch (_currentKey) {
                         case "setvalue":
@@ -74,7 +74,7 @@ namespace NBTUtil
 
         public void PrintUsage ()
         {
-            Console.WriteLine("Program Options:");
+            Console.WriteLine(Properties.Resources.HelpTitle);
             _options.WriteOptionDescriptions(Console.Out);
         }
     }

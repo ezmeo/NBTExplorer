@@ -72,7 +72,7 @@ namespace NBTExplorer.Windows
                     Padding = new Padding(3),
                     Size = new Size(500, 263),
                     TabIndex = 1,
-                    Text = "Text View",
+                    Text = Properties.Resources.EditHexTabTextView,
                     UseVisualStyleBackColor = true,
                 };
 
@@ -90,7 +90,7 @@ namespace NBTExplorer.Windows
             {
                 _elementLabel = new ToolStripStatusLabel() {
                     Size = new Size(100, 17),
-                    Text = "Element 0",
+                    Text = string.Format(Properties.Resources.EditHexStatusBarElement, 0),
                     TextAlign = ContentAlignment.MiddleLeft,
                 };
 
@@ -152,7 +152,7 @@ namespace NBTExplorer.Windows
                 while (index >= 0 && !_elemIndex.TryGetValue(index, out element))
                     index--;
 
-                _elementLabel.Text = "Element " + element;
+                _elementLabel.Text = string.Format(Properties.Resources.EditHexStatusBarElement, element);
             }
         }
 
@@ -195,7 +195,7 @@ namespace NBTExplorer.Windows
                     Padding = new Padding(3),
                     Size = new Size(500, 263),
                     TabIndex = 0,
-                    Text = "Hex View",
+                    Text = Properties.Resources.EditHexTabHexView,
                     UseVisualStyleBackColor = true,
                 };
 
@@ -205,7 +205,7 @@ namespace NBTExplorer.Windows
                 _hexBox.CurrentLineChanged += (s, e) => { UpdatePosition(); };
                 _hexBox.CurrentPositionInLineChanged += (s, e) => { UpdatePosition(); };
 
-                _hexBox.InsertActiveChanged += (s, e) => { _insertLabel.Text = (_hexBox.InsertActive) ? "Insert" : "Overwrite"; };
+                _hexBox.InsertActiveChanged += (s, e) => { _insertLabel.Text = (_hexBox.InsertActive) ? Properties.Resources.EditHexStatusBarInsert : Properties.Resources.EditHexStatusBarOverwrite; };
 
                 InitializeStatusBar();
             }
@@ -220,7 +220,7 @@ namespace NBTExplorer.Windows
 
                 _elementLabel = new ToolStripStatusLabel() {
                     Size = new Size(59, 17),
-                    Text = "Element 0",
+                    Text = string.Format(Properties.Resources.EditHexStatusBarElement, 0),
                     TextAlign = ContentAlignment.MiddleLeft,
                 };
 
@@ -231,7 +231,7 @@ namespace NBTExplorer.Windows
 
                 _insertLabel = new ToolStripStatusLabel() {
                     Size = new Size(58, 17),
-                    Text = (_hexBox.InsertActive) ? "Insert" : "Overwrite",
+                    Text = (_hexBox.InsertActive) ? Properties.Resources.EditHexStatusBarInsert : Properties.Resources.EditHexStatusBarOverwrite,
                 };
             }
 
@@ -273,7 +273,7 @@ namespace NBTExplorer.Windows
                 long pos = (_hexBox.CurrentLine - 1) * _hexBox.HorizontalByteCount + _hexBox.CurrentPositionInLine - 1;
 
                 _positionLabel.Text = "0x" + pos.ToString("X4");
-                _elementLabel.Text = "Element " + pos / BytesPerElem;
+                _elementLabel.Text = string.Format(Properties.Resources.EditHexStatusBarElement, pos / BytesPerElem);
             }
         }
 
@@ -332,7 +332,7 @@ namespace NBTExplorer.Windows
             viewTabs.Deselected += (o, e) => { _previousPage = e.TabPage; };
             viewTabs.Selecting += HandleTabChanged;
 
-            this.Text = "Editing: " + tagName;
+            this.Text = string.Format(Properties.Resources.EditHexWindowTitle, tagName);
 
             _bytesPerElem = bytesPerElem;
 
@@ -516,7 +516,7 @@ namespace NBTExplorer.Windows
                 }
             }
             catch (Exception e) {
-                MessageBox.Show("Failed to import data from \"" + path + "\"\n\nException: " + e.Message);
+                MessageBox.Show(string.Format(Properties.Resources.EditHexErrorImport, path, e.Message));
             }
         }
 
@@ -531,7 +531,7 @@ namespace NBTExplorer.Windows
                 }
             }
             catch (Exception e) {
-                MessageBox.Show("Failed to export data to \"" + path + "\"\n\nException: " + e.Message);
+                MessageBox.Show(string.Format(Properties.Resources.EditHexErrorExport, path, e.Message));
             }
         }
 
@@ -547,7 +547,7 @@ namespace NBTExplorer.Windows
                 }
             }
             catch (Exception e) {
-                MessageBox.Show("Failed to export data to \"" + path + "\"\n\nException: " + e.Message);
+                MessageBox.Show(string.Format(Properties.Resources.EditHexErrorExport, path, e.Message));
             }
         }
 
@@ -561,7 +561,7 @@ namespace NBTExplorer.Windows
             using (OpenFileDialog ofd = new OpenFileDialog()) {
                 ofd.RestoreDirectory = true;
                 ofd.Multiselect = false;
-                ofd.Filter = "Binary Data|*|Text Data (*.txt)|*.txt";
+                ofd.Filter = Properties.Resources.EditHexImportFileFilter;
                 ofd.FilterIndex = 0;
 
                 if (ofd.ShowDialog() == DialogResult.OK) {
@@ -577,7 +577,7 @@ namespace NBTExplorer.Windows
         {
             using (SaveFileDialog sfd = new SaveFileDialog()) {
                 sfd.RestoreDirectory = true;
-                sfd.Filter = "Binary Data|*|Text Data (*.txt)|*.txt";
+                sfd.Filter = Properties.Resources.EditHexExportFileFilter;
                 sfd.FilterIndex = 0;
                 sfd.OverwritePrompt = true;
 

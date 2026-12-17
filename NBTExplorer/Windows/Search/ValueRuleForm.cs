@@ -76,7 +76,7 @@ namespace NBTExplorer.Windows.Search
         private void _buttonOK_Click (object sender, EventArgs e)
         {
             if (string.IsNullOrEmpty(TagName) || !TryParseValue()) {
-                MessageBox.Show(this, "Rule missing name or value");
+                MessageBox.Show(this, Properties.Resources.ValueRuleFormErrorEmpty);
                 return;
             }
 

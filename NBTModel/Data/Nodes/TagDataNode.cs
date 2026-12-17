@@ -77,7 +77,14 @@ namespace NBTExplorer.Model
 
             public override string NodeDisplay
             {
-                get { return NodeDisplayPrefix + TagCount + ((TagCount == 1) ? " entry" : " entries"); }
+                get { return NodeDisplayPrefix + TagCount + " " + (
+                        (TagCount == 0) ? Properties.Resources.SuffixEntryZero :
+                        (TagCount == 1) ? Properties.Resources.SuffixEntryOne : 
+                        (TagCount == 2) ? Properties.Resources.SuffixEntryTwo : 
+                        (TagCount >= 3 && TagCount <= 9) ? Properties.Resources.SuffixEntryFew :
+                            Properties.Resources.SuffixEntryMany
+                        
+                    ); }
             }
         }
 

@@ -131,12 +131,12 @@ namespace NBTExplorer.Windows
 
             string text = _nameField.Text.Trim();
             if (String.IsNullOrEmpty(text)) {
-                MessageBox.Show("You must provide a nonempty name.");
+                MessageBox.Show(Properties.Resources.CreateNodeErrorEmptyName);
                 return false;
             }
 
             if (_invalidNames.Contains(text)) {
-                MessageBox.Show("Duplicate name provided.");
+                MessageBox.Show(Properties.Resources.CreateNodeErrorDuplicateName);
                 return false;
             }
 
@@ -150,7 +150,7 @@ namespace NBTExplorer.Windows
                 return true;
 
             if (!Int32.TryParse(_sizeField.Text.Trim(), out _size)) {
-                MessageBox.Show("Size must be a valid integer value.");
+                MessageBox.Show(Properties.Resources.CreateNodeErrorInvalidSize);
                 return false;
             }
 

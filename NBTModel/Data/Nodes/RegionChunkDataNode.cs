@@ -64,9 +64,9 @@ namespace NBTExplorer.Model
                 RegionKey key = _regionFile.parseCoordinatesFromName();
                 string absChunk = "";
                 if (key != RegionKey.InvalidRegion)
-                    absChunk = "        in world at (" + (key.X * 32 + _x) + ", " + (key.Z * 32 + _z) + ")";
+                    absChunk = string.Format(Properties.Resources.RegionChunkInfoInWorld, (key.X * 32 + _x), (key.Z * 32 + _z));
 
-                return "Chunk [" + _x + ", " + _z + "]" + absChunk; 
+                return string.Format(Properties.Resources.RegionChunkInfo, _x, _z, absChunk); 
             }
         }
 

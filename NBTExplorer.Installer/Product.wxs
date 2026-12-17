@@ -2,13 +2,13 @@
 <Wix xmlns="http://schemas.microsoft.com/wix/2006/wi">
 	<Product Id="*" 
            Name="NBTExplorer" 
-           Language="1033" 
+           Language="!(loc.LANGID)" 
            Version="2.8.0.0" 
            Manufacturer="Justin Aquadro" 
            UpgradeCode="0bfb1026-21f2-4552-ad71-ca90aae10a25">
 		<Package InstallerVersion="200" Compressed="yes" InstallScope="perMachine" />
 
-		<MajorUpgrade DowngradeErrorMessage="A newer version of [ProductName] is already installed." />
+		<MajorUpgrade DowngradeErrorMessage="!(loc.ErrorDowngrade)" />
 		<MediaTemplate EmbedCab="yes" />
 
     <Property Id="WIXUI_INSTALLDIR" Value="INSTALLDIR"/>
@@ -26,7 +26,7 @@
     <WixVariable Id="WixUIBannerBmp" Value="Bitmaps/Banner.png" />
     <WixVariable Id="WixUIDialogBmp" Value="Bitmaps/Dialog.png" />
 
-    <Property Id="WIXUI_EXITDIALOGOPTIONALCHECKBOXTEXT" Value="Launch NBTExplorer" />
+    <Property Id="WIXUI_EXITDIALOGOPTIONALCHECKBOXTEXT" Value="!(loc.ActionLaunch)" />
     <Property Id="WixShellExecTarget" Value="[#NBTExplorer.exe]" />
     <CustomAction Id="CA.LaunchApplication" BinaryKey="WixCA" DllEntry="WixShellExec" Impersonate="yes" />
 
@@ -38,6 +38,7 @@
 		<Feature Id="F.MainApplication" Title="NBTExplorer" Level="1">
       <ComponentGroupRef Id="CG.StartMenu" />
 			<ComponentGroupRef Id="CG.ProductComponents" />
+      <ComponentGroupRef Id="CG.LanguageFeature.zh_CN"/>
 		</Feature>
 	</Product>
 
@@ -47,7 +48,9 @@
         <Directory Id="D.StartFolder" Name="NBTExplorer" />
       </Directory>
 			<Directory Id="ProgramFilesFolder">
-				<Directory Id="INSTALLDIR" Name="NBTExplorer" />
+        <Directory Id="INSTALLDIR" Name="NBTExplorer">
+          <Directory Id="INSTALLDIR.zh_CN" Name="zh-CN" />
+        </Directory>
 			</Directory>
 		</Directory>
 
@@ -92,6 +95,18 @@
       </Component>
       <Component Id="C.Substrate.dll" Guid="*">
         <File Source="../Staging/Substrate.dll" KeyPath="yes" />
+      </Component>
+    </ComponentGroup>
+
+    <ComponentGroup Id="CG.LanguageFeature.zh_CN" Directory="INSTALLDIR.zh_CN">
+      <Component Id="C.zh_CN.NBTExplorer.resources.dll" Guid="*">
+        <File Source="../Staging/zh-CN/NBTExplorer.resources.dll" KeyPath="yes" />
+      </Component>
+      <Component Id="C.zh_CN.NBTModel.resources.dll" Guid="*">
+        <File Source="../Staging/zh-CN/NBTModel.resources.dll" KeyPath="yes" />
+      </Component>
+      <Component Id="C.zh_CN.NBTUtil.resources.dll" Guid="*">
+        <File Source="../Staging/zh-CN/NBTutil.resources.dll" KeyPath="yes" />
       </Component>
     </ComponentGroup>
 	</Fragment>

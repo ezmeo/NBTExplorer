@@ -1,4 +1,5 @@
-﻿using System.Reflection;
+﻿using System.Resources;
+using System.Reflection;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 
@@ -6,7 +7,7 @@ using System.Runtime.InteropServices;
 // set of attributes. Change these attribute values to modify the information
 // associated with an assembly.
 [assembly: AssemblyTitle("NBTExplorer")]
-[assembly: AssemblyDescription("Graphical editor for most NBT data sources.  NBT is used by Minecraft.")]
+[assembly: AssemblyDescription("Graphical editor for most Minecraft NBT data sources")]
 [assembly: AssemblyConfiguration("")]
 [assembly: AssemblyCompany("")]
 [assembly: AssemblyProduct("NBTExplorer")]
@@ -34,3 +35,5 @@ using System.Runtime.InteropServices;
 // [assembly: AssemblyVersion("1.0.*")]
 [assembly: AssemblyVersion("2.8.0.0")]
 [assembly: AssemblyFileVersion("2.8.0.0")]
+[assembly: NeutralResourcesLanguage("en-US")]
+

@@ -27,20 +27,22 @@ namespace NBTExplorer.Windows
         static MainForm ()
         {
             try {
-                _tagIconIndex = new Dictionary<TagType, int>();
-                _tagIconIndex[TagType.TAG_BYTE] = 0;
-                _tagIconIndex[TagType.TAG_SHORT] = 1;
-                _tagIconIndex[TagType.TAG_INT] = 2;
-                _tagIconIndex[TagType.TAG_LONG] = 3;
-                _tagIconIndex[TagType.TAG_FLOAT] = 4;
-                _tagIconIndex[TagType.TAG_DOUBLE] = 5;
-                _tagIconIndex[TagType.TAG_BYTE_ARRAY] = 6;
-                _tagIconIndex[TagType.TAG_STRING] = 7;
-                _tagIconIndex[TagType.TAG_LIST] = 8;
-                _tagIconIndex[TagType.TAG_COMPOUND] = 9;
-                _tagIconIndex[TagType.TAG_INT_ARRAY] = 14;
-                _tagIconIndex[TagType.TAG_SHORT_ARRAY] = 16;
-                _tagIconIndex[TagType.TAG_LONG_ARRAY] = 17;
+                _tagIconIndex = new Dictionary<TagType, int>
+                {
+                    [TagType.TAG_BYTE] = 0,
+                    [TagType.TAG_SHORT] = 1,
+                    [TagType.TAG_INT] = 2,
+                    [TagType.TAG_LONG] = 3,
+                    [TagType.TAG_FLOAT] = 4,
+                    [TagType.TAG_DOUBLE] = 5,
+                    [TagType.TAG_BYTE_ARRAY] = 6,
+                    [TagType.TAG_STRING] = 7,
+                    [TagType.TAG_LIST] = 8,
+                    [TagType.TAG_COMPOUND] = 9,
+                    [TagType.TAG_INT_ARRAY] = 14,
+                    [TagType.TAG_SHORT_ARRAY] = 16,
+                    [TagType.TAG_LONG_ARRAY] = 17
+                };
             }
             catch (Exception e) {
                 Program.StaticInitFailure(e);
@@ -128,7 +130,7 @@ namespace NBTExplorer.Windows
                     string path = (!Interop.IsWindows ? "file://" : "") + ddNode.NodeDirPath;
                     System.Diagnostics.Process.Start(path);
                 } catch (Win32Exception ex) {
-                    MessageBox.Show(ex.Message, "Can't open directory", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    MessageBox.Show(ex.Message, Properties.Resources.MainFormErrorOpenFolder, MessageBoxButtons.OK, MessageBoxIcon.Error);
                 }
             }
         }
@@ -159,13 +161,13 @@ namespace NBTExplorer.Windows
 
         private void OpenFile ()
         {
-            if (!ConfirmAction("Open new file anyway?"))
+            if (!ConfirmAction(Properties.Resources.MainFormOpenFileConfirmation))
                 return;
 
             using (OpenFileDialog ofd = new OpenFileDialog() {
                 RestoreDirectory = true,
                 Multiselect = true,
-                Filter = "All Files|*|NBT Files (*.dat, *.schematic)|*.dat;*.nbt;*.schematic|Region Files (*.mca, *.mcr)|*.mca;*.mcr",
+                Filter = Properties.Resources.MainFormOpenFileFilter,
                 FilterIndex = 0,
             }) {
                 if (ofd.ShowDialog() == DialogResult.OK) {
@@ -178,15 +180,15 @@ namespace NBTExplorer.Windows
 
         private void OpenFolder ()
         {
-            if (!ConfirmAction("Open new folder anyway?"))
+            if (!ConfirmAction(Properties.Resources.MainFormOpenFolderConfirmation))
                 return;
 
             if ((ModifierKeys & Keys.Control) > 0 && (ModifierKeys & Keys.Shift) == 0) {
                 // If the user is holding Control, use a file open dialog and open whichever directory has the selected file.
                 // But not if the user is also holding Shift, as Ctrl+Shift+O is the keyboard shortcut for this menu item.
                 using (OpenFileDialog ofd = new OpenFileDialog()) {
-                    ofd.Title = "Select any file in the directory to open";
-                    ofd.Filter = "All files (*.*)|*.*";
+                    ofd.Title = Properties.Resources.MainFormOpenFolderWindowTitle;
+                    ofd.Filter = Properties.Resources.MainFormOpenFolderFileFilter;
 
                     if (_openFolderPath != null)
                         ofd.InitialDirectory = _openFolderPath;
@@ -227,7 +229,7 @@ namespace NBTExplorer.Windows
             UpdateOpenMenu();
 
             if (failCount > 0) {
-                MessageBox.Show("One or more selected files failed to open.");
+                MessageBox.Show(Properties.Resources.MainFormErrorOpenFile);
             }
         }
 
@@ -253,7 +255,7 @@ namespace NBTExplorer.Windows
 
         private void OpenMinecraftDirectory ()
         {
-            if (!ConfirmAction("Open Minecraft save folder anyway?"))
+            if (!ConfirmAction(Properties.Resources.MainFormOpenMCFolderConfirmation))
                 return;
 
             try {
@@ -272,14 +274,14 @@ namespace NBTExplorer.Windows
                 OpenPaths(new string[] { path });
             }
             catch (Exception e) {
-                MessageBox.Show("Could not open default Minecraft save directory");
+                MessageBox.Show(Properties.Resources.MainFormErrorOpenMCFolder);
                 Console.WriteLine(e.Message);
 
                 try {
                     OpenPaths(new string[] { Directory.GetCurrentDirectory() });
                 }
                 catch (Exception) {
-                    MessageBox.Show("Could not open current directory, this tool is probably not compatible with your platform.");
+                    MessageBox.Show(Properties.Resources.MainFormErrorOpenCurrentDirectory);
                     Console.WriteLine(e.Message);
                     Application.Exit();
                 }
@@ -317,7 +319,7 @@ namespace NBTExplorer.Windows
         private bool ConfirmExit ()
         {
             if (_controller.CheckModifications()) {
-                if (MessageBox.Show("You currently have unsaved changes.  Close anyway?", "Unsaved Changes", MessageBoxButtons.OKCancel) != DialogResult.OK)
+                if (MessageBox.Show(Properties.Resources.MainFormExitConfirmationMsg1, Properties.Resources.MainFormExitConfirmationTitle, MessageBoxButtons.OKCancel) != DialogResult.OK)
                     return false;
             }
 
@@ -327,7 +329,7 @@ namespace NBTExplorer.Windows
         private bool ConfirmAction (string actionMessage)
         {
             if (_controller.CheckModifications()) {
-                if (MessageBox.Show("You currently have unsaved changes.  " + actionMessage, "Unsaved Changes", MessageBoxButtons.OKCancel) != DialogResult.OK)
+                if (MessageBox.Show(string.Format(Properties.Resources.MainFormExitConfirmationMsg, actionMessage), Properties.Resources.MainFormExitConfirmationTitle, MessageBoxButtons.OKCancel) != DialogResult.OK)
                     return false;
             }
 
@@ -337,7 +339,7 @@ namespace NBTExplorer.Windows
         private void _controller_ConfirmAction (object sender, MessageBoxEventArgs e)
         {
             if (_controller.CheckModifications()) {
-                if (MessageBox.Show("You currently have unsaved changes.  " + e.Message, "Unsaved Changes", MessageBoxButtons.OKCancel) != DialogResult.OK)
+                if (MessageBox.Show(string.Format(Properties.Resources.MainFormExitConfirmationMsg, e.Message), Properties.Resources.MainFormExitConfirmationTitle, MessageBoxButtons.OKCancel) != DialogResult.OK)
                     e.Cancel = true;
             }
         }
@@ -417,7 +419,7 @@ namespace NBTExplorer.Windows
             _searchState = null;
             UpdateUI();
 
-            MessageBox.Show("End of results");
+            MessageBox.Show(Properties.Resources.MainFormMsgSearchEnd);
         }
 
         private void UpdateUI ()
@@ -901,7 +903,7 @@ namespace NBTExplorer.Windows
                     _controller.ScrollNode(form.Result);
                 }
                 else
-                    MessageBox.Show("Chunk not found.");
+                    MessageBox.Show(Properties.Resources.MainFormMsgChunkNotFound);
             }
         }
 

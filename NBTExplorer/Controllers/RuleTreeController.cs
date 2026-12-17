@@ -120,7 +120,7 @@ namespace NBTExplorer.Controllers
             where T : IntegralTagRule<K>
         {
             using (ValueRuleForm form = new ValueRuleForm(SearchRule.NumericOpStrings) {
-                Text = "Edit " + typeName + " Tag Rule",
+                Text = string.Format(Properties.Resources.RuleTreeEditTagRule, typeName),
                 TagName = rule.Name,
                 TagValue = rule.Value.ToString(),
                 Operator = rule.Operator,
@@ -142,7 +142,7 @@ namespace NBTExplorer.Controllers
             T rule = new T();
 
             using (ValueRuleForm form = new ValueRuleForm(SearchRule.NumericOpStrings) {
-                Text = "Edit " + typeName + " Tag Rule",
+                Text = string.Format(Properties.Resources.RuleTreeEditTagRule, typeName),
             }) {
                 if (form.ShowDialog() == DialogResult.OK) {
                     rule.Name = form.TagName;
@@ -164,7 +164,7 @@ namespace NBTExplorer.Controllers
             where T : FloatTagRule<K>
         {
             using (ValueRuleForm form = new ValueRuleForm(SearchRule.NumericOpStrings) {
-                Text = "Edit " + typeName + " Tag Rule",
+                Text = string.Format(Properties.Resources.RuleTreeEditTagRule, typeName),
                 TagName = rule.Name,
                 TagValue = rule.Value.ToString(),
                 Operator = rule.Operator,
@@ -184,7 +184,7 @@ namespace NBTExplorer.Controllers
             StringTagRule rule = new StringTagRule();
 
             using (StringRuleForm form = new StringRuleForm(SearchRule.StringOpStrings) {
-                Text = "Edit " + typeName + " Tag Rule",
+                Text = string.Format(Properties.Resources.RuleTreeEditTagRule, typeName),
             }) {
                 if (form.ShowDialog() == DialogResult.OK) {
                     rule.Name = form.TagName;
@@ -204,7 +204,7 @@ namespace NBTExplorer.Controllers
         private void EditStringNode (TreeNode node, StringTagRule rule, string typeName)
         {
             using (StringRuleForm form = new StringRuleForm(SearchRule.StringOpStrings) {
-                Text = "Edit " + typeName + " Tag Rule",
+                Text = string.Format(Properties.Resources.RuleTreeEditTagRule, typeName),
                 TagName = rule.Name,
                 TagValue = rule.Value,
                 Operator = rule.Operator,
@@ -224,7 +224,7 @@ namespace NBTExplorer.Controllers
             WildcardRule rule = new WildcardRule();
 
             using (WildcardRuleForm form = new WildcardRuleForm(SearchRule.WildcardOpStrings) {
-                Text = "Edit " + typeName + " Rule",
+                Text = string.Format(Properties.Resources.RuleTreeEditRule, typeName),
             }) {
                 if (form.ShowDialog() == DialogResult.OK) {
                     rule.Name = form.TagName;
@@ -244,7 +244,7 @@ namespace NBTExplorer.Controllers
         private void EditWildcardNode (TreeNode node, WildcardRule rule, string typeName)
         {
             using (WildcardRuleForm form = new WildcardRuleForm(SearchRule.WildcardOpStrings) {
-                Text = "Edit " + typeName + " Rule",
+                Text = string.Format(Properties.Resources.RuleTreeEditRule, typeName),
                 TagName = rule.Name,
                 TagValue = rule.Value,
                 Operator = rule.Operator,

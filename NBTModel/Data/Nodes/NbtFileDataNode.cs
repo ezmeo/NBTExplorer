@@ -82,9 +82,9 @@ namespace NBTExplorer.Model
             {
                 if (_tree != null && _tree.Root != null) {
                     if (!string.IsNullOrEmpty(_tree.Name))
-                        return NodeName + " [" + _tree.Name + ": " + _tree.Root.Count + " entries]";
+                        return NodeName + " [" + _tree.Name + ": " + _tree.Root.Count + " " + Properties.Resources.SuffixEntryOther + "]";
                     else
-                        return NodeName + " [" + _tree.Root.Count + " entries]";
+                        return NodeName + " [" + _tree.Root.Count + " " + Properties.Resources.SuffixEntryOther + "]";
                 }
                 else
                     return NodeName;
@@ -277,7 +277,7 @@ namespace NBTExplorer.Model
 
         private string MakeCandidateName (string name, int index)
         {
-            return name + " (Copy " + index + ")";
+            return name + " " + string.Format(Properties.Resources.SuffixCopy, index);
         }
     }
 }

@@ -44,7 +44,7 @@ namespace NBTExplorer.Windows
                 _replaceController.EditSelection();
             };
 
-            _replaceController.VirtualRootDisplay = "Replacement Tags";
+            _replaceController.VirtualRootDisplay = Properties.Resources.FindReplaceReplacementRoot;
 
             _explorerStrip.Renderer = new ToolStripExplorerRenderer();
             _explorerStrip.ImageList = _mainController.IconList;
@@ -315,7 +315,7 @@ namespace NBTExplorer.Windows
                 _searchForm = null;
             }
 
-            MessageBox.Show("End of Results");
+            MessageBox.Show(Properties.Resources.FindReplaceMsgSearchEnd);
         }
 
         private DataNode _currentFindNode;

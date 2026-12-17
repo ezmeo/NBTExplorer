@@ -112,16 +112,200 @@
     <value>2.0</value>
   </resheader>
   <resheader name="reader">
-    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <resheader name="writer">
-    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
-  <assembly alias="System.Windows.Forms" name="System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" />
+  <assembly alias="System.Windows.Forms" name="System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" />
   <data name="ArrowDown" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\arrow-270.png;System.Drawing.Bitmap, System.Drawing, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
   <data name="ArrowUp" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\arrow-090.png;System.Drawing.Bitmap, System.Drawing, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="ErrorLogTitle" xml:space="preserve">
+    <value>NBTExplorer Error Report</value>
+  </data>
+  <data name="ErrorTitle" xml:space="preserve">
+    <value>NBTExplorer failed to run</value>
+  </data>
+  <data name="ErrorMissingDependency" xml:space="preserve">
+    <value>NBTExplorer could not find required assembly "{0}.dll".
+
+If you obtained NBTExplorer from a ZIP distribution, make sure you've extracted NBTExplorer and all of its supporting files into another directory before running it.</value>
+  </data>
+  <data name="MsgHead" xml:space="preserve">
+    <value>Message: </value>
+  </data>
+  <data name="NodeTreeCollapse" xml:space="preserve">
+    <value>&amp;Collapse</value>
+  </data>
+  <data name="NodeTreeExpand" xml:space="preserve">
+    <value>&amp;Expand</value>
+  </data>
+  <data name="NodeTreeExpandChildren" xml:space="preserve">
+    <value>Expand C&amp;hildren</value>
+  </data>
+  <data name="NodeTreeExpandTree" xml:space="preserve">
+    <value>Expand &amp;Tree</value>
+  </data>
+  <data name="NodeTreeMoveDown" xml:space="preserve">
+    <value>Move &amp;Down</value>
+  </data>
+  <data name="NodeTreeMoveUp" xml:space="preserve">
+    <value>Move &amp;Up</value>
+  </data>
+  <data name="NodeTreeOpenExplorer" xml:space="preserve">
+    <value>Open in E&amp;xplorer</value>
+  </data>
+  <data name="NodeTreeOpenExplorerError" xml:space="preserve">
+    <value>Can't open directory</value>
+  </data>
+  <data name="ProcessExceptionDetail" xml:space="preserve">
+    <value>Caused by Inner Exception: </value>
+  </data>
+  <data name="ProcessExceptionMsg" xml:space="preserve">
+    <value>NBTExplorer encountered the following exception while trying to run: </value>
+  </data>
+  <data name="RuleTreeEditRule" xml:space="preserve">
+    <value>Edit {0} Rule</value>
+  </data>
+  <data name="RuleTreeEditTagRule" xml:space="preserve">
+    <value>Edit {0} Tag Rule</value>
+  </data>
+  <data name="ErrorStaticInit" xml:space="preserve">
+    <value>Application failed during static initialization: </value>
+  </data>
+  <data name="ErrorUnhandledException" xml:space="preserve">
+    <value>NBTExplorer encountered an unknown exception object: </value>
+  </data>
+  <data name="MsgWriteErrorLog" xml:space="preserve">
+    <value>Additional error detail has been written to:
+{0}</value>
+  </data>
+  <data name="WatermarkTextBoxDefaultHint" xml:space="preserve">
+    <value>Type here...</value>
+  </data>
+  <data name="CreateNodeErrorDuplicateName" xml:space="preserve">
+    <value>Duplicate name provided.</value>
+  </data>
+  <data name="CreateNodeErrorEmptyName" xml:space="preserve">
+    <value>You must provide a nonempty name.</value>
+  </data>
+  <data name="CreateNodeErrorInvalidSize" xml:space="preserve">
+    <value>Size must be a valid integer value.</value>
+  </data>
+  <data name="EditHexErrorExport" xml:space="preserve">
+    <value>Failed to export data to "{0}"
+
+Exception: {1}</value>
+  </data>
+  <data name="EditHexErrorImport" xml:space="preserve">
+    <value>Failed to import data from "{0}"
+
+Exception: {1}</value>
+  </data>
+  <data name="EditHexExportFileFilter" xml:space="preserve">
+    <value>Binary Data|*|Text Data (*.txt)|*.txt</value>
+  </data>
+  <data name="EditHexImportFileFilter" xml:space="preserve">
+    <value>Binary Data|*|Text Data (*.txt)|*.txt</value>
+  </data>
+  <data name="EditHexStatusBarElement" xml:space="preserve">
+    <value>Element {0}</value>
+  </data>
+  <data name="EditHexStatusBarInsert" xml:space="preserve">
+    <value>Insert</value>
+  </data>
+  <data name="EditHexStatusBarOverwrite" xml:space="preserve">
+    <value>Overwrite</value>
+  </data>
+  <data name="EditHexTabHexView" xml:space="preserve">
+    <value>Hex View</value>
+  </data>
+  <data name="EditHexTabTextView" xml:space="preserve">
+    <value>Text View</value>
+  </data>
+  <data name="EditHexWindowTitle" xml:space="preserve">
+    <value>Editing: {0}</value>
+  </data>
+  <data name="EditNameErrorDuplicateName" xml:space="preserve">
+    <value>Duplicate name provided.</value>
+  </data>
+  <data name="EditNameErrorEmptyName" xml:space="preserve">
+    <value>You must provide a nonempty name.</value>
+  </data>
+  <data name="EditValueErrorFormat" xml:space="preserve">
+    <value>The value is formatted incorrectly for the given type.</value>
+  </data>
+  <data name="EditValueErrorOverflow" xml:space="preserve">
+    <value>The value is outside the acceptable range for the given type.</value>
+  </data>
+  <data name="FindBlockInputHint" xml:space="preserve">
+    <value>({0} to {1})</value>
+  </data>
+  <data name="FindBlockInputHintAny" xml:space="preserve">
+    <value>(ANY)</value>
+  </data>
+  <data name="FindReplaceMsgSearchEnd" xml:space="preserve">
+    <value>End of Results</value>
+  </data>
+  <data name="FindReplaceReplacementRoot" xml:space="preserve">
+    <value>Replacement Tags</value>
+  </data>
+  <data name="StringRuleFormErrorEmptyName" xml:space="preserve">
+    <value>Rule missing name</value>
+  </data>
+  <data name="ValueRuleFormErrorEmpty" xml:space="preserve">
+    <value>Rule missing name or value</value>
+  </data>
+  <data name="WildcardRuleFormErrorEmptyName" xml:space="preserve">
+    <value>Rule missing name</value>
+  </data>
+  <data name="MainFormErrorOpenCurrentDirectory" xml:space="preserve">
+    <value>Could not open current directory, this tool is probably not compatible with your platform.</value>
+  </data>
+  <data name="MainFormErrorOpenFile" xml:space="preserve">
+    <value>One or more selected files failed to open.</value>
+  </data>
+  <data name="MainFormErrorOpenFolder" xml:space="preserve">
+    <value>Can't open directory</value>
+  </data>
+  <data name="MainFormErrorOpenMCFolder" xml:space="preserve">
+    <value>Could not open default Minecraft save directory</value>
+  </data>
+  <data name="MainFormExitConfirmationMsg" xml:space="preserve">
+    <value>You currently have unsaved changes.  {0}</value>
+  </data>
+  <data name="MainFormExitConfirmationMsg1" xml:space="preserve">
+    <value>You currently have unsaved changes.  Close anyway?</value>
+  </data>
+  <data name="MainFormExitConfirmationTitle" xml:space="preserve">
+    <value>Unsaved Changes</value>
+  </data>
+  <data name="MainFormMsgChunkNotFound" xml:space="preserve">
+    <value>Chunk not found.</value>
+  </data>
+  <data name="MainFormMsgSearchEnd" xml:space="preserve">
+    <value>End of Results</value>
+  </data>
+  <data name="MainFormOpenFileConfirmation" xml:space="preserve">
+    <value>Open new file anyway?</value>
+  </data>
+  <data name="MainFormOpenFileFilter" xml:space="preserve">
+    <value>All Files|*|NBT Files (*.dat, *.schematic)|*.dat;*.nbt;*.schematic|Region Files (*.mca, *.mcr)|*.mca;*.mcr</value>
+  </data>
+  <data name="MainFormOpenFolderConfirmation" xml:space="preserve">
+    <value>Open new folder anyway?</value>
+  </data>
+  <data name="MainFormOpenFolderFileFilter" xml:space="preserve">
+    <value>All files (*.*)|*.*</value>
+  </data>
+  <data name="MainFormOpenFolderWindowTitle" xml:space="preserve">
+    <value>Select any file in the directory to open</value>
+  </data>
+  <data name="MainFormOpenMCFolderConfirmation" xml:space="preserve">
+    <value>Open Minecraft save folder anyway?</value>
   </data>
 </root>

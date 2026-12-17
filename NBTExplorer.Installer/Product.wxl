@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<WixLocalization Culture="en-US" Codepage="1252" xmlns="http://schemas.microsoft.com/wix/2006/localization">
+  <String Id="LANGID">1033</String>
+  <String Id="ErrorDowngrade">A newer version of [ProductName] is already installed.</String>
+  <String Id="ActionLaunch">Launch NBTExplorer</String>
+</WixLocalization>

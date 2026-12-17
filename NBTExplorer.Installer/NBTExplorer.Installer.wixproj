@@ -15,10 +15,14 @@
     <OutputPath>bin\$(Configuration)\</OutputPath>
     <IntermediateOutputPath>obj\$(Configuration)\</IntermediateOutputPath>
     <DefineConstants>Debug</DefineConstants>
+    <Cultures>
+    </Cultures>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|x86' ">
     <OutputPath>bin\$(Configuration)\</OutputPath>
     <IntermediateOutputPath>obj\$(Configuration)\</IntermediateOutputPath>
+    <Cultures>
+    </Cultures>
   </PropertyGroup>
   <ItemGroup>
     <Compile Include="Product.wxs" />
@@ -42,7 +46,17 @@
   <ItemGroup>
     <Folder Include="Bitmaps" />
   </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Product.wxl" />
+    <EmbeddedResource Include="Product.zh-CN.wxl" />
+  </ItemGroup>
   <Import Project="$(WixTargetsPath)" />
+  <PropertyGroup>
+    <PostBuildEvent>"$(WixInstallPath)torch" -t language "$(TargetDir)en-US\NBTExplorer.msi" "$(TargetDir)zh-CN\NBTExplorer.msi" -out "$(TargetDir)transforms\zh-CN.mst"
+copy "$(TargetDir)en-US\NBTExplorer.msi" "$(TargetDir)NBTExplorer.msi"
+cscript "$(ProjectPath)\..\Tools\wisubstg.vbs" "$(TargetDir)NBTExplorer.msi" "$(TargetDir)transforms\zh-CN.mst" 2052
+cscript "$(ProjectPath)\..\Tools\wilangid.vbs" "$(TargetDir)NBTExplorer.msi" Package 1033,2052</PostBuildEvent>
+  </PropertyGroup>
   <!--
 	To modify your build process, add your task inside one of the targets below and uncomment it.
 	Other similar extension points exist, see Wix.targets.

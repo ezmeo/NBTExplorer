@@ -75,11 +75,11 @@ namespace NBTExplorer.Windows
                 }
             }
             catch (FormatException) {
-                MessageBox.Show("The value is formatted incorrectly for the given type.");
+                MessageBox.Show(Properties.Resources.EditValueErrorFormat);
                 return false;
             }
             catch (OverflowException) {
-                MessageBox.Show("The value is outside the acceptable range for the given type.");
+                MessageBox.Show(Properties.Resources.EditValueErrorOverflow);
                 return false;
             }
             catch {

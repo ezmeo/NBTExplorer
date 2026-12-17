@@ -30,7 +30,7 @@ namespace NBTExplorer.Model
 
         public override string NodeDisplay
         {
-            get { return NodeDisplayPrefix + Tag.Data.Length + " bytes"; }
+            get { return NodeDisplayPrefix + Tag.Data.Length + " " + Properties.Resources.SuffixByteOther; }
         }
     }
 }

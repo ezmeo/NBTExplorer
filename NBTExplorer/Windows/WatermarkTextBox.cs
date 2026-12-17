@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Drawing;
 using System.Text;
 using System.Windows.Forms;
+using System.ComponentModel;
 
 namespace NBTExplorer.Windows
 {
@@ -10,7 +11,7 @@ namespace NBTExplorer.Windows
     {
         public WatermarkTextBox ()
         {
-            WatermarkText = "Type here";
+            WatermarkText = Properties.Resources.WatermarkTextBoxDefaultHint;
             WatermarkActive = true;
 
             this.Text = WatermarkText;
@@ -25,6 +26,7 @@ namespace NBTExplorer.Windows
             };
         }
 
+        [Localizable(true)]
         public string WatermarkText { get; set; }
 
         public bool WatermarkActive { get; set; }
@@ -58,6 +60,13 @@ namespace NBTExplorer.Windows
         {
             RemoveWatermak();
             Text = text;
+        }
+
+        private void InitializeComponent()
+        {
+            this.SuspendLayout();
+            this.ResumeLayout(false);
+
         }
     }
 }

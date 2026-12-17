@@ -34,34 +34,34 @@ namespace NBTUtil
                 return PrintHelp();
 
             if (_options.Path == null)
-                return PrintUsage("Error: You must specify a path");
+                return PrintUsage(Properties.Resources.errorNoPath);
             if (!_commandTable.ContainsKey(_options.Command))
-                return PrintUsage("Error: No command specified");
+                return PrintUsage(Properties.Resources.errorNoCommand);
 
             ConsoleOperation op = _commandTable[_options.Command];
             if (!op.OptionsValid(_options))
-                return PrintError("Error: Invalid options specified for the given command");
+                return PrintError(Properties.Resources.errorInvalidOption);
 
             int successCount = 0;
             int failCount = 0;
 
             foreach (var targetNode in new NbtPathEnumerator(_options.Path)) {
                 if (!op.CanProcess(targetNode)) {
-                    Console.WriteLine(targetNode.NodePath + ": ERROR (invalid command)");
+                    Console.WriteLine(targetNode.NodePath + Properties.Resources.resultErrorCommand);
                     failCount++;
                 }
                 if (!op.Process(targetNode, _options)) {
-                    Console.WriteLine(targetNode.NodePath + ": ERROR (apply)");
+                    Console.WriteLine(targetNode.NodePath + Properties.Resources.resultErrorApply);
                     failCount++;
                 }
 
                 targetNode.Root.Save();
 
-                Console.WriteLine(targetNode.NodePath + ": OK");
+                Console.WriteLine(targetNode.NodePath + Properties.Resources.resultOk);
                 successCount++;
             }
 
-            Console.WriteLine("Operation complete.  Nodes succeeded: {0}  Nodes failed: {1}", successCount, failCount);
+            Console.WriteLine(Properties.Resources.msgComplete, successCount, failCount);
 
             return true;
         }
@@ -87,7 +87,7 @@ namespace NBTUtil
             foreach (var part in pathParts) {
                 TagDataNode.Container container = curTag as TagDataNode.Container;
                 if (curTag == null)
-                    throw new Exception("Invalid tag path");
+                    throw new Exception(Properties.Resources.errorInvalidTagPath);
 
                 DataNode childTag = null;
                 foreach (var child in curTag.Nodes) {
@@ -96,7 +96,7 @@ namespace NBTUtil
                 }
 
                 if (childTag == null)
-                    throw new Exception("Invalid tag path");
+                    throw new Exception(Properties.Resources.errorInvalidTagPath);
 
                 curTag.Expand();
             }
@@ -106,7 +106,7 @@ namespace NBTUtil
 
         private bool PrintHelp ()
         {
-            Console.WriteLine("NBTUtil - Copyright 2014 Justin Aquadro");
+            Console.WriteLine(Properties.Resources.Banner);
             _options.PrintUsage();
 
             return true;

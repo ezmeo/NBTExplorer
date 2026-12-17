@@ -13,7 +13,7 @@
     <TargetFrameworkVersion>v4.0</TargetFrameworkVersion>
     <FileAlignment>512</FileAlignment>
     <IsWebBootstrapper>false</IsWebBootstrapper>
-    <TargetFrameworkProfile />
+    <TargetFrameworkProfile>Client</TargetFrameworkProfile>
     <PublishUrl>publish\</PublishUrl>
     <Install>true</Install>
     <InstallFrom>Disk</InstallFrom>
@@ -230,13 +230,44 @@
     <Compile Include="Windows\WatermarkTextBox.cs">
       <SubType>Component</SubType>
     </Compile>
+    <EmbeddedResource Include="Properties\Resources.zh-CN.resx" />
+    <EmbeddedResource Include="Windows\About.zh-CN.resx">
+      <DependentUpon>About.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Windows\CancelSearchForm.resx">
       <DependentUpon>CancelSearchForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Windows\CancelSearchForm.zh-CN.resx">
+      <DependentUpon>CancelSearchForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Windows\CreateNode.zh-CN.resx">
+      <DependentUpon>CreateNode.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Windows\EditHex.zh-CN.resx">
+      <DependentUpon>EditHex.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Windows\EditName.zh-CN.resx">
+      <DependentUpon>EditName.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Windows\EditString.zh-CN.resx">
+      <DependentUpon>EditString.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Windows\EditValue.zh-CN.resx">
+      <DependentUpon>EditValue.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Windows\Find.zh-CN.resx">
+      <DependentUpon>Find.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Windows\FindBlock.resx">
       <DependentUpon>FindBlock.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="Windows\FindBlock.zh-CN.resx">
+      <DependentUpon>FindBlock.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Windows\FindReplace.resx">
+      <DependentUpon>FindReplace.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Windows\FindReplace.zh-CN.resx">
       <DependentUpon>FindReplace.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Windows\MainForm.resx">
@@ -277,6 +308,15 @@
     <EmbeddedResource Include="Vendor\Be.Windows.Forms.HexBox\HexBox.resx">
       <DependentUpon>HexBox.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="Windows\MainForm.zh-CN.resx">
+      <DependentUpon>MainForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Windows\Search\StringRuleForm.zh-CN.resx">
+      <DependentUpon>StringRuleForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Windows\Search\ValueRuleForm.zh-CN.resx">
+      <DependentUpon>ValueRuleForm.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Windows\Search\WildcardRuleForm.resx">
       <DependentUpon>WildcardRuleForm.cs</DependentUpon>
     </EmbeddedResource>
@@ -285,6 +325,12 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Windows\Search\ValueRuleForm.resx">
       <DependentUpon>ValueRuleForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Windows\Search\WildcardRuleForm.zh-CN.resx">
+      <DependentUpon>WildcardRuleForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Windows\WatermarkTextBox.resx">
+      <DependentUpon>WatermarkTextBox.cs</DependentUpon>
     </EmbeddedResource>
     <None Include="app.config">
       <SubType>Designer</SubType>

@@ -810,18 +810,18 @@ namespace NBTExplorer.Controllers
 
             if (node.HasUnexpandedChildren || node.Nodes.Count > 0) {
                 if (frontNode.IsExpanded) {
-                    ToolStripMenuItem itemCollapse = new ToolStripMenuItem("&Collapse", null, _contextCollapse_Click);
+                    ToolStripMenuItem itemCollapse = new ToolStripMenuItem(Properties.Resources.NodeTreeCollapse, null, _contextCollapse_Click);
                     itemCollapse.Font = new System.Drawing.Font(itemCollapse.Font, System.Drawing.FontStyle.Bold);
 
-                    ToolStripMenuItem itemExpandChildren = new ToolStripMenuItem("Expand C&hildren", null, _contextExpandChildren_Click);
-                    ToolStripMenuItem itemExpandTree = new ToolStripMenuItem("Expand &Tree", null, _contextExpandTree_Click);
+                    ToolStripMenuItem itemExpandChildren = new ToolStripMenuItem(Properties.Resources.NodeTreeExpandChildren, null, _contextExpandChildren_Click);
+                    ToolStripMenuItem itemExpandTree = new ToolStripMenuItem(Properties.Resources.NodeTreeExpandTree, null, _contextExpandTree_Click);
 
                     menu.Items.AddRange(new ToolStripItem[] {
                         itemCollapse, new ToolStripSeparator(), itemExpandChildren, itemExpandTree,
                     });
                 }
                 else {
-                    ToolStripMenuItem itemExpand = new ToolStripMenuItem("&Expand", null, _contextExpand_Click);
+                    ToolStripMenuItem itemExpand = new ToolStripMenuItem(Properties.Resources.NodeTreeExpand, null, _contextExpand_Click);
                     itemExpand.Font = new System.Drawing.Font(itemExpand.Font, System.Drawing.FontStyle.Bold);
 
                     menu.Items.Add(itemExpand);
@@ -829,8 +829,8 @@ namespace NBTExplorer.Controllers
             }
 
             if (node.CanReoderNode) {
-                ToolStripMenuItem itemUp = new ToolStripMenuItem("Move &Up", Properties.Resources.ArrowUp, _contextMoveUp_Click);
-                ToolStripMenuItem itemDn = new ToolStripMenuItem("Move &Down", Properties.Resources.ArrowDown, _contextMoveDown_Click);
+                ToolStripMenuItem itemUp = new ToolStripMenuItem(Properties.Resources.NodeTreeMoveUp, Properties.Resources.ArrowUp, _contextMoveUp_Click);
+                ToolStripMenuItem itemDn = new ToolStripMenuItem(Properties.Resources.NodeTreeMoveDown, Properties.Resources.ArrowDown, _contextMoveDown_Click);
 
                 itemUp.Enabled = node.CanMoveNodeUp;
                 itemDn.Enabled = node.CanMoveNodeDown;
@@ -843,7 +843,7 @@ namespace NBTExplorer.Controllers
                 if (menu.Items.Count > 0)
                     menu.Items.Add(new ToolStripSeparator());
 
-                ToolStripMenuItem itemOpenExplorer = new ToolStripMenuItem("Open in E&xplorer", null, _contextOpenInExplorer_Click);
+                ToolStripMenuItem itemOpenExplorer = new ToolStripMenuItem(Properties.Resources.NodeTreeOpenExplorer, null, _contextOpenInExplorer_Click);
                 menu.Items.Add(itemOpenExplorer);
             }
 
@@ -896,7 +896,7 @@ namespace NBTExplorer.Controllers
                     System.Diagnostics.Process.Start(path);
                 }
                 catch (Exception ex) {
-                    MessageBox.Show(ex.Message, "Can't open directory", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    MessageBox.Show(ex.Message, Properties.Resources.NodeTreeOpenExplorerError, MessageBoxButtons.OK, MessageBoxIcon.Error);
                 }
             }
         }

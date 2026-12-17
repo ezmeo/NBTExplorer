@@ -11,7 +11,7 @@
     <AssemblyName>NBTUtil</AssemblyName>
     <TargetFrameworkVersion>v4.0</TargetFrameworkVersion>
     <FileAlignment>512</FileAlignment>
-    <TargetFrameworkProfile />
+    <TargetFrameworkProfile>Client</TargetFrameworkProfile>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
     <PlatformTarget>AnyCPU</PlatformTarget>
@@ -40,7 +40,7 @@
   <ItemGroup>
     <Compile Include="ConsoleOptions.cs" />
     <Compile Include="ConsoleRunner.cs" />
-    <Compile Include="NDesk\Options.cs" />
+    <Compile Include="Vendor\NDesk\Options.cs" />
     <Compile Include="Ops\ConsoleOperation.cs" />
     <Compile Include="Ops\EditOperation.cs" />
     <Compile Include="Ops\JsonOperation.cs" />
@@ -49,6 +49,11 @@
     <Compile Include="Ops\SetListOperation.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
     <Compile Include="TypePrinter.cs" />
   </ItemGroup>
   <ItemGroup>
@@ -63,6 +68,13 @@
       <Project>{7264a1c4-ab4a-4437-b252-7379b98b5509}</Project>
       <Name>Substrate %28NET4%29</Name>
     </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Properties\Resources.zh-CN.resx" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
