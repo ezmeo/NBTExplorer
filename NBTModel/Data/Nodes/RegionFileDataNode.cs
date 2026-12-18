@@ -89,8 +89,7 @@ namespace NBTExplorer.Model
                 }
             }
             catch (Exception e) {
-                if (FormRegistry.MessageBox != null)
-                    FormRegistry.MessageBox("Not a valid region file.");
+                FormRegistry.MessageBox?.Invoke(Properties.Resources.ErrorInvalidRegionFile);
             }
         }
 

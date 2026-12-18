@@ -72,8 +72,7 @@ namespace NBTExplorer.Model
                 }
             }
             catch {
-                if (FormRegistry.MessageBox != null)
-                    FormRegistry.MessageBox("Not a valid cubic region file.");
+                FormRegistry.MessageBox?.Invoke(Properties.Resources.ErrorInvalidCubicRegionFile);
             }
         }
 

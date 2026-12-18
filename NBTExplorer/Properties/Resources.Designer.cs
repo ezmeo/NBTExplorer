@@ -547,6 +547,15 @@ namespace NBTExplorer.Properties {
         }
         
         /// <summary>
+        ///   查找类似 Refresh data anyway? 的本地化字符串。
+        /// </summary>
+        internal static string NodeTreeRefreshConfirmation {
+            get {
+                return ResourceManager.GetString("NodeTreeRefreshConfirmation", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   查找类似 Caused by Inner Exception:  的本地化字符串。
         /// </summary>
         internal static string ProcessExceptionDetail {
@@ -579,6 +588,78 @@ namespace NBTExplorer.Properties {
         internal static string RuleTreeEditTagRule {
             get {
                 return ResourceManager.GetString("RuleTreeEditTagRule", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Byte 的本地化字符串。
+        /// </summary>
+        internal static string RuleTreeTagByte {
+            get {
+                return ResourceManager.GetString("RuleTreeTagByte", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Double 的本地化字符串。
+        /// </summary>
+        internal static string RuleTreeTagDouble {
+            get {
+                return ResourceManager.GetString("RuleTreeTagDouble", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Float 的本地化字符串。
+        /// </summary>
+        internal static string RuleTreeTagFloat {
+            get {
+                return ResourceManager.GetString("RuleTreeTagFloat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Int 的本地化字符串。
+        /// </summary>
+        internal static string RuleTreeTagInt {
+            get {
+                return ResourceManager.GetString("RuleTreeTagInt", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Long 的本地化字符串。
+        /// </summary>
+        internal static string RuleTreeTagLong {
+            get {
+                return ResourceManager.GetString("RuleTreeTagLong", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Short 的本地化字符串。
+        /// </summary>
+        internal static string RuleTreeTagShort {
+            get {
+                return ResourceManager.GetString("RuleTreeTagShort", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 String 的本地化字符串。
+        /// </summary>
+        internal static string RuleTreeTagString {
+            get {
+                return ResourceManager.GetString("RuleTreeTagString", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Wildcard 的本地化字符串。
+        /// </summary>
+        internal static string RuleTreeWildcard {
+            get {
+                return ResourceManager.GetString("RuleTreeWildcard", resourceCulture);
             }
         }
         

@@ -61,6 +61,96 @@ namespace NBTExplorer.Model.Properties {
         }
         
         /// <summary>
+        ///   查找类似 The item is already assigned to another DataNode. 的本地化字符串。
+        /// </summary>
+        internal static string ErrorAssignItem {
+            get {
+                return ResourceManager.GetString("ErrorAssignItem", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Mismatched grouping 的本地化字符串。
+        /// </summary>
+        internal static string ErrorGroupMismatch {
+            get {
+                return ResourceManager.GetString("ErrorGroupMismatch", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Not a valid Cubic Chunks mod region file. 的本地化字符串。
+        /// </summary>
+        internal static string ErrorInvalidCubicRegionFile {
+            get {
+                return ResourceManager.GetString("ErrorInvalidCubicRegionFile", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Not a valid region file. 的本地化字符串。
+        /// </summary>
+        internal static string ErrorInvalidRegionFile {
+            get {
+                return ResourceManager.GetString("ErrorInvalidRegionFile", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Match All 的本地化字符串。
+        /// </summary>
+        internal static string IntersectRuleMatchAll {
+            get {
+                return ResourceManager.GetString("IntersectRuleMatchAll", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 ANY 的本地化字符串。
+        /// </summary>
+        internal static string NumericOperatorAny {
+            get {
+                return ResourceManager.GetString("NumericOperatorAny", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 = 的本地化字符串。
+        /// </summary>
+        internal static string NumericOperatorEqual {
+            get {
+                return ResourceManager.GetString("NumericOperatorEqual", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 &gt; 的本地化字符串。
+        /// </summary>
+        internal static string NumericOperatorGreaterThan {
+            get {
+                return ResourceManager.GetString("NumericOperatorGreaterThan", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 &lt; 的本地化字符串。
+        /// </summary>
+        internal static string NumericOperatorLessThan {
+            get {
+                return ResourceManager.GetString("NumericOperatorLessThan", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 != 的本地化字符串。
+        /// </summary>
+        internal static string NumericOperatorNotEqual {
+            get {
+                return ResourceManager.GetString("NumericOperatorNotEqual", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   查找类似 Chunk [{0}, {1}]{2} 的本地化字符串。
         /// </summary>
         internal static string RegionChunkInfo {
@@ -79,11 +169,128 @@ namespace NBTExplorer.Model.Properties {
         }
         
         /// <summary>
+        ///   查找类似 Search Rules 的本地化字符串。
+        /// </summary>
+        internal static string RootRuleSearch {
+            get {
+                return ResourceManager.GetString("RootRuleSearch", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 ANY 的本地化字符串。
+        /// </summary>
+        internal static string StringOperatorAny {
+            get {
+                return ResourceManager.GetString("StringOperatorAny", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Contains 的本地化字符串。
+        /// </summary>
+        internal static string StringOperatorContain {
+            get {
+                return ResourceManager.GetString("StringOperatorContain", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Ends with 的本地化字符串。
+        /// </summary>
+        internal static string StringOperatorEndWith {
+            get {
+                return ResourceManager.GetString("StringOperatorEndWith", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 = 的本地化字符串。
+        /// </summary>
+        internal static string StringOperatorEqual {
+            get {
+                return ResourceManager.GetString("StringOperatorEqual", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Does not Contain 的本地化字符串。
+        /// </summary>
+        internal static string StringOperatorNotContain {
+            get {
+                return ResourceManager.GetString("StringOperatorNotContain", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 != 的本地化字符串。
+        /// </summary>
+        internal static string StringOperatorNotEqual {
+            get {
+                return ResourceManager.GetString("StringOperatorNotEqual", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Begins with 的本地化字符串。
+        /// </summary>
+        internal static string StringOperatorStartWith {
+            get {
+                return ResourceManager.GetString("StringOperatorStartWith", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 bytes 的本地化字符串。
+        /// </summary>
+        internal static string SuffixByteFew {
+            get {
+                return ResourceManager.GetString("SuffixByteFew", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 bytes 的本地化字符串。
+        /// </summary>
+        internal static string SuffixByteMany {
+            get {
+                return ResourceManager.GetString("SuffixByteMany", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 byte 的本地化字符串。
+        /// </summary>
+        internal static string SuffixByteOne {
+            get {
+                return ResourceManager.GetString("SuffixByteOne", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   查找类似 bytes 的本地化字符串。
         /// </summary>
         internal static string SuffixByteOther {
             get {
                 return ResourceManager.GetString("SuffixByteOther", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 bytes 的本地化字符串。
+        /// </summary>
+        internal static string SuffixByteTwo {
+            get {
+                return ResourceManager.GetString("SuffixByteTwo", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 bytes 的本地化字符串。
+        /// </summary>
+        internal static string SuffixByteZero {
+            get {
+                return ResourceManager.GetString("SuffixByteZero", resourceCulture);
             }
         }
         
@@ -153,9 +360,81 @@ namespace NBTExplorer.Model.Properties {
         /// <summary>
         ///   查找类似 integers 的本地化字符串。
         /// </summary>
+        internal static string SuffixIntegerFew {
+            get {
+                return ResourceManager.GetString("SuffixIntegerFew", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 integers 的本地化字符串。
+        /// </summary>
+        internal static string SuffixIntegerMany {
+            get {
+                return ResourceManager.GetString("SuffixIntegerMany", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 integer 的本地化字符串。
+        /// </summary>
+        internal static string SuffixIntegerOne {
+            get {
+                return ResourceManager.GetString("SuffixIntegerOne", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 integers 的本地化字符串。
+        /// </summary>
         internal static string SuffixIntegerOther {
             get {
                 return ResourceManager.GetString("SuffixIntegerOther", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 integers 的本地化字符串。
+        /// </summary>
+        internal static string SuffixIntegerTwo {
+            get {
+                return ResourceManager.GetString("SuffixIntegerTwo", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 integers 的本地化字符串。
+        /// </summary>
+        internal static string SuffixIntegerZero {
+            get {
+                return ResourceManager.GetString("SuffixIntegerZero", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 long integers 的本地化字符串。
+        /// </summary>
+        internal static string SuffixLongIntegerFew {
+            get {
+                return ResourceManager.GetString("SuffixLongIntegerFew", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 long integers 的本地化字符串。
+        /// </summary>
+        internal static string SuffixLongIntegerMany {
+            get {
+                return ResourceManager.GetString("SuffixLongIntegerMany", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 long integer 的本地化字符串。
+        /// </summary>
+        internal static string SuffixLongIntegerOne {
+            get {
+                return ResourceManager.GetString("SuffixLongIntegerOne", resourceCulture);
             }
         }
         
@@ -169,11 +448,110 @@ namespace NBTExplorer.Model.Properties {
         }
         
         /// <summary>
-        ///   查找类似 short integers 的本地化字符串。
+        ///   查找类似 long integers 的本地化字符串。
+        /// </summary>
+        internal static string SuffixLongIntegerTwo {
+            get {
+                return ResourceManager.GetString("SuffixLongIntegerTwo", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 long integers 的本地化字符串。
+        /// </summary>
+        internal static string SuffixLongIntegerZero {
+            get {
+                return ResourceManager.GetString("SuffixLongIntegerZero", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 shorts 的本地化字符串。
+        /// </summary>
+        internal static string SuffixShortIntegerFew {
+            get {
+                return ResourceManager.GetString("SuffixShortIntegerFew", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 shorts 的本地化字符串。
+        /// </summary>
+        internal static string SuffixShortIntegerMany {
+            get {
+                return ResourceManager.GetString("SuffixShortIntegerMany", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 short 的本地化字符串。
+        /// </summary>
+        internal static string SuffixShortIntegerOne {
+            get {
+                return ResourceManager.GetString("SuffixShortIntegerOne", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 shorts 的本地化字符串。
         /// </summary>
         internal static string SuffixShortIntegerOther {
             get {
                 return ResourceManager.GetString("SuffixShortIntegerOther", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 shorts 的本地化字符串。
+        /// </summary>
+        internal static string SuffixShortIntegerTwo {
+            get {
+                return ResourceManager.GetString("SuffixShortIntegerTwo", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 shorts 的本地化字符串。
+        /// </summary>
+        internal static string SuffixShortIntegerZero {
+            get {
+                return ResourceManager.GetString("SuffixShortIntegerZero", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Match Any 的本地化字符串。
+        /// </summary>
+        internal static string UnionRuleMatchAny {
+            get {
+                return ResourceManager.GetString("UnionRuleMatchAny", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 ANY 的本地化字符串。
+        /// </summary>
+        internal static string WildcardOperatorAny {
+            get {
+                return ResourceManager.GetString("WildcardOperatorAny", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 = 的本地化字符串。
+        /// </summary>
+        internal static string WildcardOperatorEqual {
+            get {
+                return ResourceManager.GetString("WildcardOperatorEqual", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 != 的本地化字符串。
+        /// </summary>
+        internal static string WildcardOperatorNotEqual {
+            get {
+                return ResourceManager.GetString("WildcardOperatorNotEqual", resourceCulture);
             }
         }
     }

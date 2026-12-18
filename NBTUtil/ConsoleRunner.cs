@@ -34,34 +34,34 @@ namespace NBTUtil
                 return PrintHelp();
 
             if (_options.Path == null)
-                return PrintUsage(Properties.Resources.errorNoPath);
+                return PrintUsage(Properties.Resources.ErrorNoPath);
             if (!_commandTable.ContainsKey(_options.Command))
-                return PrintUsage(Properties.Resources.errorNoCommand);
+                return PrintUsage(Properties.Resources.ErrorNoCommand);
 
             ConsoleOperation op = _commandTable[_options.Command];
             if (!op.OptionsValid(_options))
-                return PrintError(Properties.Resources.errorInvalidOption);
+                return PrintError(Properties.Resources.ErrorInvalidOption);
 
             int successCount = 0;
             int failCount = 0;
 
             foreach (var targetNode in new NbtPathEnumerator(_options.Path)) {
                 if (!op.CanProcess(targetNode)) {
-                    Console.WriteLine(targetNode.NodePath + Properties.Resources.resultErrorCommand);
+                    Console.WriteLine(targetNode.NodePath + Properties.Resources.ResultErrorCommand);
                     failCount++;
                 }
                 if (!op.Process(targetNode, _options)) {
-                    Console.WriteLine(targetNode.NodePath + Properties.Resources.resultErrorApply);
+                    Console.WriteLine(targetNode.NodePath + Properties.Resources.ResultErrorApply);
                     failCount++;
                 }
 
                 targetNode.Root.Save();
 
-                Console.WriteLine(targetNode.NodePath + Properties.Resources.resultOk);
+                Console.WriteLine(targetNode.NodePath + Properties.Resources.ResultOk);
                 successCount++;
             }
 
-            Console.WriteLine(Properties.Resources.msgComplete, successCount, failCount);
+            Console.WriteLine(Properties.Resources.MsgComplete, successCount, failCount);
 
             return true;
         }
@@ -87,7 +87,7 @@ namespace NBTUtil
             foreach (var part in pathParts) {
                 TagDataNode.Container container = curTag as TagDataNode.Container;
                 if (curTag == null)
-                    throw new Exception(Properties.Resources.errorInvalidTagPath);
+                    throw new Exception(Properties.Resources.ErrorInvalidTagPath);
 
                 DataNode childTag = null;
                 foreach (var child in curTag.Nodes) {
@@ -96,7 +96,7 @@ namespace NBTUtil
                 }
 
                 if (childTag == null)
-                    throw new Exception(Properties.Resources.errorInvalidTagPath);
+                    throw new Exception(Properties.Resources.ErrorInvalidTagPath);
 
                 curTag.Expand();
             }

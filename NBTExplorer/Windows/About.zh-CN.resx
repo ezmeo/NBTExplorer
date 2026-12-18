@@ -119,11 +119,12 @@
   </resheader>
   <assembly alias="System.Windows.Forms" name="System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" />
   <data name="linkLabel1.LinkArea" type="System.Windows.Forms.LinkArea, System.Windows.Forms">
-    <value>129, 21</value>
+    <value>139, 21</value>
   </data>
   <data name="linkLabel1.Text" xml:space="preserve">
     <value>NBTExplorer {ver}
 版权 © 2011-2017 Justin Aquadro
+ezmeo 汉化
 
 NBTExplorer 基于 copygirl 的 NBTEdit
 Fugue icons 图标集：p.yusukekamiyamane.com

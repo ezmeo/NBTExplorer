@@ -308,4 +308,31 @@ Exception: {1}</value>
   <data name="MainFormOpenMCFolderConfirmation" xml:space="preserve">
     <value>Open Minecraft save folder anyway?</value>
   </data>
+  <data name="NodeTreeRefreshConfirmation" xml:space="preserve">
+    <value>Refresh data anyway?</value>
+  </data>
+  <data name="RuleTreeTagByte" xml:space="preserve">
+    <value>Byte</value>
+  </data>
+  <data name="RuleTreeTagDouble" xml:space="preserve">
+    <value>Double</value>
+  </data>
+  <data name="RuleTreeTagFloat" xml:space="preserve">
+    <value>Float</value>
+  </data>
+  <data name="RuleTreeTagInt" xml:space="preserve">
+    <value>Int</value>
+  </data>
+  <data name="RuleTreeTagLong" xml:space="preserve">
+    <value>Long</value>
+  </data>
+  <data name="RuleTreeTagShort" xml:space="preserve">
+    <value>Short</value>
+  </data>
+  <data name="RuleTreeTagString" xml:space="preserve">
+    <value>String</value>
+  </data>
+  <data name="RuleTreeWildcard" xml:space="preserve">
+    <value>Wildcard</value>
+  </data>
 </root>

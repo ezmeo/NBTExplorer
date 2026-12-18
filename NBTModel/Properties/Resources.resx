@@ -117,13 +117,82 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
+  <data name="ErrorAssignItem" xml:space="preserve">
+    <value>The item is already assigned to another DataNode.</value>
+  </data>
+  <data name="ErrorGroupMismatch" xml:space="preserve">
+    <value>Mismatched grouping</value>
+  </data>
+  <data name="ErrorInvalidCubicRegionFile" xml:space="preserve">
+    <value>Not a valid Cubic Chunks mod region file.</value>
+  </data>
+  <data name="ErrorInvalidRegionFile" xml:space="preserve">
+    <value>Not a valid region file.</value>
+  </data>
+  <data name="IntersectRuleMatchAll" xml:space="preserve">
+    <value>Match All</value>
+  </data>
+  <data name="NumericOperatorAny" xml:space="preserve">
+    <value>ANY</value>
+  </data>
+  <data name="NumericOperatorEqual" xml:space="preserve">
+    <value>=</value>
+  </data>
+  <data name="NumericOperatorGreaterThan" xml:space="preserve">
+    <value>&gt;</value>
+  </data>
+  <data name="NumericOperatorLessThan" xml:space="preserve">
+    <value>&lt;</value>
+  </data>
+  <data name="NumericOperatorNotEqual" xml:space="preserve">
+    <value>!=</value>
+  </data>
   <data name="RegionChunkInfo" xml:space="preserve">
     <value>Chunk [{0}, {1}]{2}</value>
   </data>
   <data name="RegionChunkInfoInWorld" xml:space="preserve">
     <value>in world at ({0}, {1})</value>
   </data>
+  <data name="RootRuleSearch" xml:space="preserve">
+    <value>Search Rules</value>
+  </data>
+  <data name="StringOperatorAny" xml:space="preserve">
+    <value>ANY</value>
+  </data>
+  <data name="StringOperatorContain" xml:space="preserve">
+    <value>Contains</value>
+  </data>
+  <data name="StringOperatorEndWith" xml:space="preserve">
+    <value>Ends with</value>
+  </data>
+  <data name="StringOperatorEqual" xml:space="preserve">
+    <value>=</value>
+  </data>
+  <data name="StringOperatorNotContain" xml:space="preserve">
+    <value>Does not Contain</value>
+  </data>
+  <data name="StringOperatorNotEqual" xml:space="preserve">
+    <value>!=</value>
+  </data>
+  <data name="StringOperatorStartWith" xml:space="preserve">
+    <value>Begins with</value>
+  </data>
+  <data name="SuffixByteFew" xml:space="preserve">
+    <value>bytes</value>
+  </data>
+  <data name="SuffixByteMany" xml:space="preserve">
+    <value>bytes</value>
+  </data>
+  <data name="SuffixByteOne" xml:space="preserve">
+    <value>byte</value>
+  </data>
   <data name="SuffixByteOther" xml:space="preserve">
+    <value>bytes</value>
+  </data>
+  <data name="SuffixByteTwo" xml:space="preserve">
+    <value>bytes</value>
+  </data>
+  <data name="SuffixByteZero" xml:space="preserve">
     <value>bytes</value>
   </data>
   <data name="SuffixCopy" xml:space="preserve">
@@ -147,13 +216,70 @@
   <data name="SuffixEntryZero" xml:space="preserve">
     <value>entries</value>
   </data>
+  <data name="SuffixIntegerFew" xml:space="preserve">
+    <value>integers</value>
+  </data>
+  <data name="SuffixIntegerMany" xml:space="preserve">
+    <value>integers</value>
+  </data>
+  <data name="SuffixIntegerOne" xml:space="preserve">
+    <value>integer</value>
+  </data>
   <data name="SuffixIntegerOther" xml:space="preserve">
     <value>integers</value>
+  </data>
+  <data name="SuffixIntegerTwo" xml:space="preserve">
+    <value>integers</value>
+  </data>
+  <data name="SuffixIntegerZero" xml:space="preserve">
+    <value>integers</value>
+  </data>
+  <data name="SuffixLongIntegerFew" xml:space="preserve">
+    <value>long integers</value>
+  </data>
+  <data name="SuffixLongIntegerMany" xml:space="preserve">
+    <value>long integers</value>
+  </data>
+  <data name="SuffixLongIntegerOne" xml:space="preserve">
+    <value>long integer</value>
   </data>
   <data name="SuffixLongIntegerOther" xml:space="preserve">
     <value>long integers</value>
   </data>
+  <data name="SuffixLongIntegerTwo" xml:space="preserve">
+    <value>long integers</value>
+  </data>
+  <data name="SuffixLongIntegerZero" xml:space="preserve">
+    <value>long integers</value>
+  </data>
+  <data name="SuffixShortIntegerFew" xml:space="preserve">
+    <value>shorts</value>
+  </data>
+  <data name="SuffixShortIntegerMany" xml:space="preserve">
+    <value>shorts</value>
+  </data>
+  <data name="SuffixShortIntegerOne" xml:space="preserve">
+    <value>short</value>
+  </data>
   <data name="SuffixShortIntegerOther" xml:space="preserve">
-    <value>short integers</value>
+    <value>shorts</value>
+  </data>
+  <data name="SuffixShortIntegerTwo" xml:space="preserve">
+    <value>shorts</value>
+  </data>
+  <data name="SuffixShortIntegerZero" xml:space="preserve">
+    <value>shorts</value>
+  </data>
+  <data name="UnionRuleMatchAny" xml:space="preserve">
+    <value>Match Any</value>
+  </data>
+  <data name="WildcardOperatorAny" xml:space="preserve">
+    <value>ANY</value>
+  </data>
+  <data name="WildcardOperatorEqual" xml:space="preserve">
+    <value>=</value>
+  </data>
+  <data name="WildcardOperatorNotEqual" xml:space="preserve">
+    <value>!=</value>
   </data>
 </root>

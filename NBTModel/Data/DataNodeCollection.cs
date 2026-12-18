@@ -36,7 +36,7 @@ namespace NBTExplorer.Model
             if (item == null)
                 throw new ArgumentNullException("item");
             if (item.Parent != null)
-                throw new ArgumentException("The item is already assigned to another DataNode.");
+                throw new ArgumentException(Properties.Resources.ErrorAssignItem);
 
             item.Parent = _parent;
 
@@ -66,7 +66,7 @@ namespace NBTExplorer.Model
                 if (value == null)
                     throw new ArgumentNullException("item");
                 if (value.Parent != null)
-                    throw new ArgumentException("The item is already assigned to another DataNode.");
+                    throw new ArgumentException(Properties.Resources.ErrorAssignItem);
 
                 _nodes[index].Parent = null;
                 _nodes[index] = value;
@@ -80,7 +80,7 @@ namespace NBTExplorer.Model
             if (item == null)
                 throw new ArgumentNullException("item");
             if (item.Parent != null)
-                throw new ArgumentException("The item is already assigned to another DataNode.");
+                throw new ArgumentException(Properties.Resources.ErrorAssignItem);
 
             item.Parent = _parent;
 

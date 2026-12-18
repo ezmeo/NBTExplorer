@@ -117,58 +117,58 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
-  <data name="resultErrorCommand" xml:space="preserve">
+  <data name="ResultErrorCommand" xml:space="preserve">
     <value>: ERROR (invalid command)</value>
   </data>
-  <data name="errorNoCommand" xml:space="preserve">
+  <data name="ErrorNoCommand" xml:space="preserve">
     <value>Error: No command specified</value>
   </data>
-  <data name="errorNoPath" xml:space="preserve">
+  <data name="ErrorNoPath" xml:space="preserve">
     <value>Error: You must specify a path</value>
   </data>
-  <data name="errorInvalidOption" xml:space="preserve">
+  <data name="ErrorInvalidOption" xml:space="preserve">
     <value>Error: Invalid options specified for the given command</value>
   </data>
   <data name="HelpTitle" xml:space="preserve">
     <value>Program Options:</value>
   </data>
-  <data name="optionsHelpDesc" xml:space="preserve">
+  <data name="HelpOptionsHelpDesc" xml:space="preserve">
     <value>Print this help message</value>
   </data>
-  <data name="optionsJsonDesc" xml:space="preserve">
+  <data name="HelpOptionsJsonDesc" xml:space="preserve">
     <value>Export the NBT tree rooted at a tag as JSON</value>
   </data>
-  <data name="optionsPathDesc" xml:space="preserve">
+  <data name="HelpOptionsPathDesc" xml:space="preserve">
     <value>Path to NBT tag from current directory</value>
   </data>
-  <data name="optionsPrintDesc" xml:space="preserve">
+  <data name="HelpOptionsPrintDesc" xml:space="preserve">
     <value>Print the value(s) of a tag</value>
   </data>
-  <data name="optionsPrintTreeDesc" xml:space="preserve">
+  <data name="HelpOptionsPrintTreeDesc" xml:space="preserve">
     <value>Print the NBT tree rooted at a tag</value>
   </data>
-  <data name="optionsSetListDesc" xml:space="preserve">
+  <data name="HelpOptionsSetListDesc" xml:space="preserve">
     <value>Replace a list tag's contents with one or more values.</value>
   </data>
-  <data name="optionsSetValueDesc" xml:space="preserve">
+  <data name="HelpOptionsSetValueDesc" xml:space="preserve">
     <value>Set a single tag value</value>
   </data>
-  <data name="optionsTypesDesc" xml:space="preserve">
+  <data name="HelpOptionsTypesDesc" xml:space="preserve">
     <value>Show data types when printing tags</value>
   </data>
-  <data name="resultErrorApply" xml:space="preserve">
+  <data name="ResultErrorApply" xml:space="preserve">
     <value>: ERROR (apply)</value>
   </data>
-  <data name="msgComplete" xml:space="preserve">
+  <data name="MsgComplete" xml:space="preserve">
     <value>Operation complete.  Nodes succeeded: {0}  Nodes failed: {1}</value>
   </data>
-  <data name="errorInvalidTagPath" xml:space="preserve">
+  <data name="ErrorInvalidTagPath" xml:space="preserve">
     <value>Invalid tag path</value>
   </data>
   <data name="Banner" xml:space="preserve">
     <value>NBTUtil - Copyright 2014 Justin Aquadro</value>
   </data>
-  <data name="resultOk" xml:space="preserve">
+  <data name="ResultOk" xml:space="preserve">
     <value>: OK</value>
   </data>
 </root>

@@ -68,7 +68,4 @@ Global
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {809195F8-7294-431B-A0C3-AA99AA0440B0}
 	EndGlobalSection
-	GlobalSection(MonoDevelopProperties) = preSolution
-		StartupItem = NBTExplorerMac.csproj
-	EndGlobalSection
 EndGlobal

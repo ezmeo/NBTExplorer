@@ -117,58 +117,58 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
-  <data name="resultErrorCommand" xml:space="preserve">
+  <data name="ResultErrorCommand" xml:space="preserve">
     <value>：错误（无效命令）</value>
   </data>
-  <data name="errorNoCommand" xml:space="preserve">
+  <data name="ErrorNoCommand" xml:space="preserve">
     <value>错误：没有指定命令</value>
   </data>
-  <data name="errorNoPath" xml:space="preserve">
+  <data name="ErrorNoPath" xml:space="preserve">
     <value>错误：必须指定一个路径</value>
   </data>
-  <data name="errorInvalidOption" xml:space="preserve">
+  <data name="ErrorInvalidOption" xml:space="preserve">
     <value>错误：对给定的命令指定的选项无效</value>
   </data>
   <data name="HelpTitle" xml:space="preserve">
     <value>程序选项：</value>
   </data>
-  <data name="optionsHelpDesc" xml:space="preserve">
+  <data name="HelpOptionsHelpDesc" xml:space="preserve">
     <value>输出这个帮助信息</value>
   </data>
-  <data name="optionsJsonDesc" xml:space="preserve">
-    <value>将Export the NBT tree rooted at a tag as JSON</value>
+  <data name="HelpOptionsJsonDesc" xml:space="preserve">
+    <value>将以一个标签为根部的 NBT 树导出为 JSON</value>
   </data>
-  <data name="optionsPathDesc" xml:space="preserve">
-    <value>Path to NBT tag from current directory</value>
+  <data name="HelpOptionsPathDesc" xml:space="preserve">
+    <value>从当前目录到 NBT 标签的路径</value>
   </data>
-  <data name="optionsPrintDesc" xml:space="preserve">
-    <value>Print the value(s) of a tag</value>
+  <data name="HelpOptionsPrintDesc" xml:space="preserve">
+    <value>输出一个标签的值</value>
   </data>
-  <data name="optionsPrintTreeDesc" xml:space="preserve">
-    <value>Print the NBT tree rooted at a tag</value>
+  <data name="HelpOptionsPrintTreeDesc" xml:space="preserve">
+    <value>输出以一个标签为根部的 NBT 树</value>
   </data>
-  <data name="optionsSetListDesc" xml:space="preserve">
-    <value>Replace a list tag's contents with one or more values.</value>
+  <data name="HelpOptionsSetListDesc" xml:space="preserve">
+    <value>将一个列表型 (List) 标签的内容替换为一个或多个值</value>
   </data>
-  <data name="optionsSetValueDesc" xml:space="preserve">
-    <value>Set a single tag value</value>
+  <data name="HelpOptionsSetValueDesc" xml:space="preserve">
+    <value>设定一个单一标签的值</value>
   </data>
-  <data name="optionsTypesDesc" xml:space="preserve">
-    <value>Show data types when printing tags</value>
+  <data name="HelpOptionsTypesDesc" xml:space="preserve">
+    <value>输出标签时显示数据类型</value>
   </data>
-  <data name="resultErrorApply" xml:space="preserve">
+  <data name="ResultErrorApply" xml:space="preserve">
     <value>: 错误（应用时）</value>
   </data>
-  <data name="msgComplete" xml:space="preserve">
+  <data name="MsgComplete" xml:space="preserve">
     <value>操作完成。成功的节点：{0}  失败的节点：{1}</value>
   </data>
-  <data name="errorInvalidTagPath" xml:space="preserve">
+  <data name="ErrorInvalidTagPath" xml:space="preserve">
     <value>无效标签目录</value>
   </data>
   <data name="Banner" xml:space="preserve">
     <value>NBTUtil - 版权 2014 Justin Aquadro</value>
   </data>
-  <data name="resultOk" xml:space="preserve">
+  <data name="ResultOk" xml:space="preserve">
     <value>：成功</value>
   </data>
 </root>

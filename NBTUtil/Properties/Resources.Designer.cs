@@ -72,36 +72,108 @@ namespace NBTUtil.Properties {
         /// <summary>
         ///   查找类似 Error: Invalid options specified for the given command 的本地化字符串。
         /// </summary>
-        internal static string errorInvalidOption {
+        internal static string ErrorInvalidOption {
             get {
-                return ResourceManager.GetString("errorInvalidOption", resourceCulture);
+                return ResourceManager.GetString("ErrorInvalidOption", resourceCulture);
             }
         }
         
         /// <summary>
         ///   查找类似 Invalid tag path 的本地化字符串。
         /// </summary>
-        internal static string errorInvalidTagPath {
+        internal static string ErrorInvalidTagPath {
             get {
-                return ResourceManager.GetString("errorInvalidTagPath", resourceCulture);
+                return ResourceManager.GetString("ErrorInvalidTagPath", resourceCulture);
             }
         }
         
         /// <summary>
         ///   查找类似 Error: No command specified 的本地化字符串。
         /// </summary>
-        internal static string errorNoCommand {
+        internal static string ErrorNoCommand {
             get {
-                return ResourceManager.GetString("errorNoCommand", resourceCulture);
+                return ResourceManager.GetString("ErrorNoCommand", resourceCulture);
             }
         }
         
         /// <summary>
         ///   查找类似 Error: You must specify a path 的本地化字符串。
         /// </summary>
-        internal static string errorNoPath {
+        internal static string ErrorNoPath {
             get {
-                return ResourceManager.GetString("errorNoPath", resourceCulture);
+                return ResourceManager.GetString("ErrorNoPath", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Print this help message 的本地化字符串。
+        /// </summary>
+        internal static string HelpOptionsHelpDesc {
+            get {
+                return ResourceManager.GetString("HelpOptionsHelpDesc", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Export the NBT tree rooted at a tag as JSON 的本地化字符串。
+        /// </summary>
+        internal static string HelpOptionsJsonDesc {
+            get {
+                return ResourceManager.GetString("HelpOptionsJsonDesc", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Path to NBT tag from current directory 的本地化字符串。
+        /// </summary>
+        internal static string HelpOptionsPathDesc {
+            get {
+                return ResourceManager.GetString("HelpOptionsPathDesc", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Print the value(s) of a tag 的本地化字符串。
+        /// </summary>
+        internal static string HelpOptionsPrintDesc {
+            get {
+                return ResourceManager.GetString("HelpOptionsPrintDesc", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Print the NBT tree rooted at a tag 的本地化字符串。
+        /// </summary>
+        internal static string HelpOptionsPrintTreeDesc {
+            get {
+                return ResourceManager.GetString("HelpOptionsPrintTreeDesc", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Replace a list tag&apos;s contents with one or more values. 的本地化字符串。
+        /// </summary>
+        internal static string HelpOptionsSetListDesc {
+            get {
+                return ResourceManager.GetString("HelpOptionsSetListDesc", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Set a single tag value 的本地化字符串。
+        /// </summary>
+        internal static string HelpOptionsSetValueDesc {
+            get {
+                return ResourceManager.GetString("HelpOptionsSetValueDesc", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Show data types when printing tags 的本地化字符串。
+        /// </summary>
+        internal static string HelpOptionsTypesDesc {
+            get {
+                return ResourceManager.GetString("HelpOptionsTypesDesc", resourceCulture);
             }
         }
         
@@ -117,108 +189,36 @@ namespace NBTUtil.Properties {
         /// <summary>
         ///   查找类似 Operation complete.  Nodes succeeded: {0}  Nodes failed: {1} 的本地化字符串。
         /// </summary>
-        internal static string msgComplete {
+        internal static string MsgComplete {
             get {
-                return ResourceManager.GetString("msgComplete", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   查找类似 Print this help message 的本地化字符串。
-        /// </summary>
-        internal static string optionsHelpDesc {
-            get {
-                return ResourceManager.GetString("optionsHelpDesc", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   查找类似 Export the NBT tree rooted at a tag as JSON 的本地化字符串。
-        /// </summary>
-        internal static string optionsJsonDesc {
-            get {
-                return ResourceManager.GetString("optionsJsonDesc", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   查找类似 Path to NBT tag from current directory 的本地化字符串。
-        /// </summary>
-        internal static string optionsPathDesc {
-            get {
-                return ResourceManager.GetString("optionsPathDesc", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   查找类似 Print the value(s) of a tag 的本地化字符串。
-        /// </summary>
-        internal static string optionsPrintDesc {
-            get {
-                return ResourceManager.GetString("optionsPrintDesc", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   查找类似 Print the NBT tree rooted at a tag 的本地化字符串。
-        /// </summary>
-        internal static string optionsPrintTreeDesc {
-            get {
-                return ResourceManager.GetString("optionsPrintTreeDesc", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   查找类似 Replace a list tag&apos;s contents with one or more values. 的本地化字符串。
-        /// </summary>
-        internal static string optionsSetListDesc {
-            get {
-                return ResourceManager.GetString("optionsSetListDesc", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   查找类似 Set a single tag value 的本地化字符串。
-        /// </summary>
-        internal static string optionsSetValueDesc {
-            get {
-                return ResourceManager.GetString("optionsSetValueDesc", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   查找类似 Show data types when printing tags 的本地化字符串。
-        /// </summary>
-        internal static string optionsTypesDesc {
-            get {
-                return ResourceManager.GetString("optionsTypesDesc", resourceCulture);
+                return ResourceManager.GetString("MsgComplete", resourceCulture);
             }
         }
         
         /// <summary>
         ///   查找类似 : ERROR (apply) 的本地化字符串。
         /// </summary>
-        internal static string resultErrorApply {
+        internal static string ResultErrorApply {
             get {
-                return ResourceManager.GetString("resultErrorApply", resourceCulture);
+                return ResourceManager.GetString("ResultErrorApply", resourceCulture);
             }
         }
         
         /// <summary>
         ///   查找类似 : ERROR (invalid command) 的本地化字符串。
         /// </summary>
-        internal static string resultErrorCommand {
+        internal static string ResultErrorCommand {
             get {
-                return ResourceManager.GetString("resultErrorCommand", resourceCulture);
+                return ResourceManager.GetString("ResultErrorCommand", resourceCulture);
             }
         }
         
         /// <summary>
         ///   查找类似 : OK 的本地化字符串。
         /// </summary>
-        internal static string resultOk {
+        internal static string ResultOk {
             get {
-                return ResourceManager.GetString("resultOk", resourceCulture);
+                return ResourceManager.GetString("ResultOk", resourceCulture);
             }
         }
     }

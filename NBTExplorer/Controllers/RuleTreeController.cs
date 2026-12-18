@@ -98,7 +98,7 @@ namespace NBTExplorer.Controllers
             T rule = new T();
 
             using (ValueRuleForm form = new ValueRuleForm(SearchRule.NumericOpStrings) {
-                Text = "Edit " + typeName + " Tag Rule",
+                Text = string.Format(Properties.Resources.RuleTreeEditTagRule, typeName),
             }) {
                 if (form.ShowDialog() == DialogResult.OK) {
                     rule.Name = form.TagName;
@@ -269,25 +269,25 @@ namespace NBTExplorer.Controllers
 
             switch (type) {
                 case TagType.TAG_BYTE:
-                    newNode = CreateIntegralNode<ByteTagRule, TagNodeByte>("Byte");
+                    newNode = CreateIntegralNode<ByteTagRule, TagNodeByte>(Properties.Resources.RuleTreeTagByte);
                     break;
                 case TagType.TAG_SHORT:
-                    newNode = CreateIntegralNode<ShortTagRule, TagNodeShort>("Short");
+                    newNode = CreateIntegralNode<ShortTagRule, TagNodeShort>(Properties.Resources.RuleTreeTagShort);
                     break;
                 case TagType.TAG_INT:
-                    newNode = CreateIntegralNode<IntTagRule, TagNodeInt>("Int");
+                    newNode = CreateIntegralNode<IntTagRule, TagNodeInt>(Properties.Resources.RuleTreeTagInt);
                     break;
                 case TagType.TAG_LONG:
-                    newNode = CreateIntegralNode<LongTagRule, TagNodeLong>("Long");
+                    newNode = CreateIntegralNode<LongTagRule, TagNodeLong>(Properties.Resources.RuleTreeTagLong);
                     break;
                 case TagType.TAG_FLOAT:
-                    newNode = CreateFloatNode<FloatTagRule, TagNodeFloat>("Float");
+                    newNode = CreateFloatNode<FloatTagRule, TagNodeFloat>(Properties.Resources.RuleTreeTagFloat);
                     break;
                 case TagType.TAG_DOUBLE:
-                    newNode = CreateFloatNode<DoubleTagRule, TagNodeDouble>("Double");
+                    newNode = CreateFloatNode<DoubleTagRule, TagNodeDouble>(Properties.Resources.RuleTreeTagDouble);
                     break;
                 case TagType.TAG_STRING:
-                    newNode = CreateStringNode("String");
+                    newNode = CreateStringNode(Properties.Resources.RuleTreeTagString);
                     break;
             }
 
@@ -307,21 +307,21 @@ namespace NBTExplorer.Controllers
             SearchRule rule = node.Tag as SearchRule;
 
             if (rule is ByteTagRule)
-                EditIntegralNode<ByteTagRule, TagNodeByte>(node, rule as ByteTagRule, "Byte");
+                EditIntegralNode<ByteTagRule, TagNodeByte>(node, rule as ByteTagRule, Properties.Resources.RuleTreeTagByte);
             else if (rule is ShortTagRule)
-                EditIntegralNode<ShortTagRule, TagNodeShort>(node, rule as ShortTagRule, "Short");
+                EditIntegralNode<ShortTagRule, TagNodeShort>(node, rule as ShortTagRule, Properties.Resources.RuleTreeTagShort);
             else if (rule is IntTagRule)
-                EditIntegralNode<IntTagRule, TagNodeInt>(node, rule as IntTagRule, "Int");
+                EditIntegralNode<IntTagRule, TagNodeInt>(node, rule as IntTagRule, Properties.Resources.RuleTreeTagInt);
             else if (rule is LongTagRule)
-                EditIntegralNode<LongTagRule, TagNodeLong>(node, rule as LongTagRule, "Long");
+                EditIntegralNode<LongTagRule, TagNodeLong>(node, rule as LongTagRule, Properties.Resources.RuleTreeTagLong);
             else if (rule is FloatTagRule)
-                EditFloatNode<FloatTagRule, TagNodeFloat>(node, rule as FloatTagRule, "Float");
+                EditFloatNode<FloatTagRule, TagNodeFloat>(node, rule as FloatTagRule, Properties.Resources.RuleTreeTagFloat);
             else if (rule is DoubleTagRule)
-                EditFloatNode<DoubleTagRule, TagNodeDouble>(node, rule as DoubleTagRule, "Double");
+                EditFloatNode<DoubleTagRule, TagNodeDouble>(node, rule as DoubleTagRule, Properties.Resources.RuleTreeTagDouble);
             else if (rule is StringTagRule)
-                EditStringNode(node, rule as StringTagRule, "String");
+                EditStringNode(node, rule as StringTagRule, Properties.Resources.RuleTreeTagString);
             else if (rule is WildcardRule)
-                EditWildcardNode(node, rule as WildcardRule, "Wildcard");
+                EditWildcardNode(node, rule as WildcardRule, Properties.Resources.RuleTreeWildcard);
         }
 
         public void EditSelection ()
@@ -339,7 +339,7 @@ namespace NBTExplorer.Controllers
 
             GroupRule dataNode = node.Tag as GroupRule;
 
-            TreeNode newNode = CreateWildcardNode("Wildcard");
+            TreeNode newNode = CreateWildcardNode(Properties.Resources.RuleTreeWildcard);
 
             if (newNode != null) {
                 node.Nodes.Add(newNode);

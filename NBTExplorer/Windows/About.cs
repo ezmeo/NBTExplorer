@@ -8,7 +8,6 @@ namespace NBTExplorer.Windows
         public About ()
         {
             InitializeComponent();
-            System.ComponentModel.ComponentResourceManager resource = new System.ComponentModel.ComponentResourceManager(typeof(About));
             Version version = typeof(About).Assembly.GetName().Version;
             linkLabel1.Text = linkLabel1.Text.Replace("{ver}", version.Major + "." + version.Minor + "." + version.Build);
         }

@@ -165,7 +165,7 @@
     <value>编辑 {0} 型规则</value>
   </data>
   <data name="RuleTreeEditTagRule" xml:space="preserve">
-    <value>编辑 {0} 型标签规则</value>
+    <value>编辑 {0} 标签规则</value>
   </data>
   <data name="ErrorStaticInit" xml:space="preserve">
     <value>应用程序在静态初始化时出错：</value>
@@ -300,5 +300,32 @@
   </data>
   <data name="MainFormOpenMCFolderConfirmation" xml:space="preserve">
     <value>仍然打开官启我的世界存档文件夹吗？</value>
+  </data>
+  <data name="NodeTreeRefreshConfirmation" xml:space="preserve">
+    <value>仍然刷新数据吗？</value>
+  </data>
+  <data name="RuleTreeTagByte" xml:space="preserve">
+    <value>字节型 (Byte)</value>
+  </data>
+  <data name="RuleTreeTagDouble" xml:space="preserve">
+    <value>双精度浮点型 (Double)</value>
+  </data>
+  <data name="RuleTreeTagFloat" xml:space="preserve">
+    <value>浮点型 (Float)</value>
+  </data>
+  <data name="RuleTreeTagInt" xml:space="preserve">
+    <value>整型 (Int)</value>
+  </data>
+  <data name="RuleTreeTagLong" xml:space="preserve">
+    <value>长整型 (Long)</value>
+  </data>
+  <data name="RuleTreeTagShort" xml:space="preserve">
+    <value>短整型 (Short)</value>
+  </data>
+  <data name="RuleTreeTagString" xml:space="preserve">
+    <value>字符串型 (String)</value>
+  </data>
+  <data name="RuleTreeWildcard" xml:space="preserve">
+    <value>通配符</value>
   </data>
 </root>

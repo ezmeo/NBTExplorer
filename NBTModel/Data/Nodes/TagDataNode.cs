@@ -82,8 +82,8 @@ namespace NBTExplorer.Model
                         (TagCount == 1) ? Properties.Resources.SuffixEntryOne : 
                         (TagCount == 2) ? Properties.Resources.SuffixEntryTwo : 
                         (TagCount >= 3 && TagCount <= 9) ? Properties.Resources.SuffixEntryFew :
-                            Properties.Resources.SuffixEntryMany
-                        
+                        (TagCount >= 10) ? Properties.Resources.SuffixEntryMany :
+                            Properties.Resources.SuffixEntryOther
                     ); }
             }
         }

@@ -164,8 +164,7 @@ namespace NBTExplorer.Controllers
 
         protected virtual void OnSelectionInvalidated (EventArgs e)
         {
-            if (SelectionInvalidated != null)
-                SelectionInvalidated(this, e);
+            SelectionInvalidated?.Invoke(this, e);
         }
 
         private void OnSelectionInvalidated ()
@@ -177,8 +176,7 @@ namespace NBTExplorer.Controllers
 
         protected virtual void OnConfirmAction (MessageBoxEventArgs e)
         {
-            if (ConfirmAction != null)
-                ConfirmAction(this, e);
+            ConfirmAction?.Invoke(this, e);
         }
 
         private bool OnConfirmAction (string message)
@@ -404,7 +402,7 @@ namespace NBTExplorer.Controllers
             if (!dataNode.CanRefreshNode)
                 return;
 
-            if (!OnConfirmAction("Refresh data anyway?"))
+            if (!OnConfirmAction(Properties.Resources.NodeTreeRefreshConfirmation))
                 return;
 
             if (dataNode.RefreshNode()) {

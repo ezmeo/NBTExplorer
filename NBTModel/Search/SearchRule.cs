@@ -35,27 +35,27 @@ namespace NBTExplorer.Model.Search
     public abstract class SearchRule
     {
         public static readonly Dictionary<NumericOperator, string> NumericOpStrings = new Dictionary<NumericOperator, string>() {
-            { NumericOperator.Equals, "=" },
-            { NumericOperator.NotEquals, "!=" },
-            { NumericOperator.GreaterThan, ">" },
-            { NumericOperator.LessThan, "<" },
-            { NumericOperator.Any, "ANY" },
+            { NumericOperator.Equals, Properties.Resources.NumericOperatorEqual },
+            { NumericOperator.NotEquals, Properties.Resources.NumericOperatorNotEqual },
+            { NumericOperator.GreaterThan, Properties.Resources.NumericOperatorGreaterThan },
+            { NumericOperator.LessThan, Properties.Resources.NumericOperatorLessThan },
+            { NumericOperator.Any, Properties.Resources.NumericOperatorAny },
         };
 
         public static readonly Dictionary<StringOperator, string> StringOpStrings = new Dictionary<StringOperator, string>() {
-            { StringOperator.Equals, "=" },
-            { StringOperator.NotEquals, "!=" },
-            { StringOperator.Contains, "Contains" },
-            { StringOperator.NotContains, "Does not Contain" },
-            { StringOperator.StartsWith, "Begins With" },
-            { StringOperator.EndsWith, "Ends With" },
-            { StringOperator.Any, "ANY" },
+            { StringOperator.Equals, Properties.Resources.StringOperatorEqual },
+            { StringOperator.NotEquals, Properties.Resources.StringOperatorNotEqual },
+            { StringOperator.Contains, Properties.Resources.StringOperatorContain },
+            { StringOperator.NotContains, Properties.Resources.StringOperatorNotContain },
+            { StringOperator.StartsWith, Properties.Resources.StringOperatorStartWith },
+            { StringOperator.EndsWith, Properties.Resources.StringOperatorEndWith },
+            { StringOperator.Any, Properties.Resources.StringOperatorAny },
         };
 
         public static readonly Dictionary<WildcardOperator, string> WildcardOpStrings = new Dictionary<WildcardOperator, string>() {
-            { WildcardOperator.Equals, "=" },
-            { WildcardOperator.NotEquals, "!=" },
-            { WildcardOperator.Any, "ANY" },
+            { WildcardOperator.Equals, Properties.Resources.WildcardOperatorEqual },
+            { WildcardOperator.NotEquals, Properties.Resources.WildcardOperatorNotEqual },
+            { WildcardOperator.Any, Properties.Resources.WildcardOperatorAny },
         };
 
         public abstract string NodeDisplay { get; }
@@ -101,7 +101,7 @@ namespace NBTExplorer.Model.Search
     {
         public override string NodeDisplay
         {
-            get { return "Match Any"; }
+            get { return Properties.Resources.UnionRuleMatchAny; }
         }
 
         public override bool Matches (TagCompoundDataNode container, List<TagDataNode> matchedNodes)
@@ -119,7 +119,7 @@ namespace NBTExplorer.Model.Search
     {
         public override string NodeDisplay
         {
-            get { return "Match All"; }
+            get { return Properties.Resources.IntersectRuleMatchAll; }
         }
 
         public override bool Matches (TagCompoundDataNode container, List<TagDataNode> matchedNodes)
@@ -137,7 +137,7 @@ namespace NBTExplorer.Model.Search
     {
         public override string NodeDisplay
         {
-            get { return "Search Rules"; }
+            get { return Properties.Resources.RootRuleSearch; }
         }
     }
 

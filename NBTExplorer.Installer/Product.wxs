@@ -1,17 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Wix xmlns="http://schemas.microsoft.com/wix/2006/wi">
-	<Product Id="*" 
-           Name="NBTExplorer" 
-           Language="!(loc.LANGID)" 
-           Version="2.8.0.0" 
-           Manufacturer="Justin Aquadro" 
+  <Product Id="*"
+           Name="NBTExplorer"
+           Language="!(loc.LANGID)"
+           Version="2.8.0.0"
+           Manufacturer="!(loc.Author)"
            UpgradeCode="0bfb1026-21f2-4552-ad71-ca90aae10a25">
-		<Package InstallerVersion="200" Compressed="yes" InstallScope="perMachine" />
 
-		<MajorUpgrade DowngradeErrorMessage="!(loc.ErrorDowngrade)" />
-		<MediaTemplate EmbedCab="yes" />
+    <Package InstallerVersion="200" Compressed="yes" InstallScope="perMachine" />
 
-    <Property Id="WIXUI_INSTALLDIR" Value="INSTALLDIR"/>
+    <MajorUpgrade DowngradeErrorMessage="!(loc.ErrorDowngrade)" />
+    <MediaTemplate EmbedCab="yes" />
+
+    <Property Id="WIXUI_INSTALLDIR" Value="INSTALLDIR" />
     <UI>
       <UIRef Id="WixUI_InstallDir" />
 
@@ -30,29 +31,27 @@
     <Property Id="WixShellExecTarget" Value="[#NBTExplorer.exe]" />
     <CustomAction Id="CA.LaunchApplication" BinaryKey="WixCA" DllEntry="WixShellExec" Impersonate="yes" />
 
-    
-
     <Icon Id="I.MainIcon" SourceFile="Icon.ico" />
     <Property Id="ARPPRODUCTICON" Value="I.MainIcon" />
 
-		<Feature Id="F.MainApplication" Title="NBTExplorer" Level="1">
+    <Feature Id="F.MainApplication" Title="NBTExplorer" Level="1">
       <ComponentGroupRef Id="CG.StartMenu" />
-			<ComponentGroupRef Id="CG.ProductComponents" />
+      <ComponentGroupRef Id="CG.ProductComponents" />
       <ComponentGroupRef Id="CG.LanguageFeature.zh_CN"/>
-		</Feature>
-	</Product>
+    </Feature>
+  </Product>
 
-	<Fragment>
-		<Directory Id="TARGETDIR" Name="SourceDir">
+  <Fragment>
+    <Directory Id="TARGETDIR" Name="SourceDir">
       <Directory Id="ProgramMenuFolder">
         <Directory Id="D.StartFolder" Name="NBTExplorer" />
       </Directory>
-			<Directory Id="ProgramFilesFolder">
+      <Directory Id="ProgramFilesFolder">
         <Directory Id="INSTALLDIR" Name="NBTExplorer">
           <Directory Id="INSTALLDIR.zh_CN" Name="zh-CN" />
         </Directory>
-			</Directory>
-		</Directory>
+      </Directory>
+    </Directory>
 
     <ComponentGroup Id="CG.StartMenu" Directory="D.StartFolder">
       <Component Id="C.NBTEShortcut" Guid="*">
@@ -65,10 +64,10 @@
       </Component>
       <Component Id="C.Uninstall" Guid="*">
         <Shortcut Id="S.Uninstall"
-                  Name="Uninstall NBTExplorer"
+                  Name="!(loc.ShortcutUninstallName)"
                   Target="[SystemFolder]msiexec.exe"
                   Arguments="/x [ProductCode]"
-                  Description="Uninstalls the NBTExplorer Application" />
+                  Description="!(loc.ShortcutUninstallDesc)" />
         <RemoveFolder Id="RF.Uninstall" On ="uninstall" />
         <RegistryValue Id="RV.Uninstall" Root="HKCU" Key="Software\NBTExplorer" Name="uninstall" Type="integer" Value="1" KeyPath="yes" />
       </Component>
@@ -82,7 +81,7 @@
         <File Source="../Staging/NBTExplorer.exe.config" KeyPath="yes" />
       </Component>
       <Component Id="C.NBTExplorer.visualelementsmanifest.xml" Guid="*">
-        <File Source="../Staging/Windows/NBTExplorer.visualelementsmanifest.xml" KeyPath="yes" />
+        <File Source="../Staging/NBTExplorer.visualelementsmanifest.xml" KeyPath="yes" />
       </Component>
       <Component Id="C.NBTUtil.exe" Guid="*">
         <File Source="../Staging/NBTUtil.exe" KeyPath="yes" />
@@ -109,5 +108,5 @@
         <File Source="../Staging/zh-CN/NBTutil.resources.dll" KeyPath="yes" />
       </Component>
     </ComponentGroup>
-	</Fragment>
+  </Fragment>
 </Wix>

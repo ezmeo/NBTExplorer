@@ -56,18 +56,18 @@
             // 
             // _selectOperator
             // 
-            resources.ApplyResources(this._selectOperator, "_selectOperator");
             this._selectOperator.FormattingEnabled = true;
+            resources.ApplyResources(this._selectOperator, "_selectOperator");
             this._selectOperator.Name = "_selectOperator";
             // 
             // _ruleGroup
             // 
-            resources.ApplyResources(this._ruleGroup, "_ruleGroup");
             this._ruleGroup.Controls.Add(this.label2);
             this._ruleGroup.Controls.Add(this._textName);
             this._ruleGroup.Controls.Add(this._selectOperator);
             this._ruleGroup.Controls.Add(this.label1);
             this._ruleGroup.Controls.Add(this._textValue);
+            resources.ApplyResources(this._ruleGroup, "_ruleGroup");
             this._ruleGroup.Name = "_ruleGroup";
             this._ruleGroup.TabStop = false;
             // 
@@ -85,8 +85,8 @@
             // 
             // _buttonCancel
             // 
-            resources.ApplyResources(this._buttonCancel, "_buttonCancel");
             this._buttonCancel.DialogResult = System.Windows.Forms.DialogResult.Cancel;
+            resources.ApplyResources(this._buttonCancel, "_buttonCancel");
             this._buttonCancel.Name = "_buttonCancel";
             this._buttonCancel.UseVisualStyleBackColor = true;
             // 
@@ -99,7 +99,7 @@
             this.Controls.Add(this._buttonCancel);
             this.Controls.Add(this._buttonOK);
             this.Controls.Add(this._ruleGroup);
-            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
+            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedDialog;
             this.MaximizeBox = false;
             this.MinimizeBox = false;
             this.Name = "WildcardRuleForm";

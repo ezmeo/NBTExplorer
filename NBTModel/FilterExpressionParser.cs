@@ -47,7 +47,7 @@ namespace NBTExplorer.Model
                     while (opStack.Count > 0 && !IsGroupStart(opStack.Peek()))
                         output.Add(opStack.Pop());
                     if (opStack.Count == 0)
-                        throw new Exception("Mismatched grouping");
+                        throw new Exception(Properties.Resources.ErrorGroupMismatch);
                     opStack.Pop();
                 }
                 else if (IsOperator(token)) {
@@ -64,7 +64,7 @@ namespace NBTExplorer.Model
 
             while (opStack.Count > 0) {
                 if (IsGroupStart(opStack.Peek()))
-                    throw new Exception("Mismatched grouping");
+                    throw new Exception(Properties.Resources.ErrorGroupMismatch);
                 output.Add(opStack.Pop());
             }
 
