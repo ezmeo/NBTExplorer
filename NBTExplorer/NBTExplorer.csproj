@@ -329,9 +329,6 @@
     <EmbeddedResource Include="Windows\Search\WildcardRuleForm.zh-CN.resx">
       <DependentUpon>WildcardRuleForm.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Windows\WatermarkTextBox.resx">
-      <DependentUpon>WatermarkTextBox.cs</DependentUpon>
-    </EmbeddedResource>
     <None Include="app.config">
       <SubType>Designer</SubType>
     </None>

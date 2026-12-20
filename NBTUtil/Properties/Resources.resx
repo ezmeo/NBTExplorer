@@ -132,28 +132,28 @@
   <data name="HelpTitle" xml:space="preserve">
     <value>Program Options:</value>
   </data>
-  <data name="HelpOptionsHelpDesc" xml:space="preserve">
+  <data name="HelpOptionHelpDesc" xml:space="preserve">
     <value>Print this help message</value>
   </data>
-  <data name="HelpOptionsJsonDesc" xml:space="preserve">
+  <data name="HelpOptionJsonDesc" xml:space="preserve">
     <value>Export the NBT tree rooted at a tag as JSON</value>
   </data>
-  <data name="HelpOptionsPathDesc" xml:space="preserve">
+  <data name="HelpOptionPathDesc" xml:space="preserve">
     <value>Path to NBT tag from current directory</value>
   </data>
-  <data name="HelpOptionsPrintDesc" xml:space="preserve">
+  <data name="HelpOptionPrintDesc" xml:space="preserve">
     <value>Print the value(s) of a tag</value>
   </data>
-  <data name="HelpOptionsPrintTreeDesc" xml:space="preserve">
+  <data name="HelpOptionPrintTreeDesc" xml:space="preserve">
     <value>Print the NBT tree rooted at a tag</value>
   </data>
-  <data name="HelpOptionsSetListDesc" xml:space="preserve">
+  <data name="HelpOptionSetListDesc" xml:space="preserve">
     <value>Replace a list tag's contents with one or more values.</value>
   </data>
-  <data name="HelpOptionsSetValueDesc" xml:space="preserve">
+  <data name="HelpOptionSetValueDesc" xml:space="preserve">
     <value>Set a single tag value</value>
   </data>
-  <data name="HelpOptionsTypesDesc" xml:space="preserve">
+  <data name="HelpOptionTypesDesc" xml:space="preserve">
     <value>Show data types when printing tags</value>
   </data>
   <data name="ResultErrorApply" xml:space="preserve">

@@ -35,27 +35,27 @@ namespace NBTUtil
             Values = new List<string>();
 
             _options = new OptionSet() {
-                { "path=", Properties.Resources.HelpOptionsPathDesc, v => Path = v },
-                { "print", Properties.Resources.HelpOptionsPrintDesc, v => Command = ConsoleCommand.Print },
-                { "printtree", Properties.Resources.HelpOptionsPrintTreeDesc, v => Command = ConsoleCommand.PrintTree },
-                { "types", Properties.Resources.HelpOptionsTypesDesc, v => ShowTypes = true },
-                { "json=", Properties.Resources.HelpOptionsJsonDesc, v => {
+                { "path=", Properties.Resources.HelpOptionPathDesc, v => Path = v },
+                { "print", Properties.Resources.HelpOptionPrintDesc, v => Command = ConsoleCommand.Print },
+                { "printtree", Properties.Resources.HelpOptionPrintTreeDesc, v => Command = ConsoleCommand.PrintTree },
+                { "types", Properties.Resources.HelpOptionTypesDesc, v => ShowTypes = true },
+                { "json=", Properties.Resources.HelpOptionJsonDesc, v => {
                     Command = ConsoleCommand.Json;
                     Values.Add(v);
                 }},
-                { "setvalue=", Properties.Resources.HelpOptionsSetValueDesc, v => { 
+                { "setvalue=", Properties.Resources.HelpOptionSetValueDesc, v => { 
                     Command = ConsoleCommand.SetValue;
                     _currentKey = "setvalue";
                     if (!string.IsNullOrEmpty(v))
                         Values.Add(v);
                 }},
-                { "setlist=", Properties.Resources.HelpOptionsSetListDesc, v => {
+                { "setlist=", Properties.Resources.HelpOptionSetListDesc, v => {
                     Command = ConsoleCommand.SetList;
                     _currentKey = "setlist";
                     if (!string.IsNullOrEmpty(v))
                         Values.Add(v);
                 }},
-                { "help", Properties.Resources.HelpOptionsHelpDesc, v => Command = ConsoleCommand.Help },
+                { "help", Properties.Resources.HelpOptionHelpDesc, v => Command = ConsoleCommand.Help },
                 { "<>", v => {
                     switch (_currentKey) {
                         case "setvalue":

@@ -52,7 +52,7 @@ git clone --recursive https://github.com/ezmeo/NBTExplorer.git
 
 或者在 VS 的开发人员命令提示符运行 `msbuild *path\to\ProjectDir*`。
 
-构建 NBTExplorer.Installer 项目的额外需求：[WiX Toolset 3.x](https://github.com/wixtoolset/wix3/releases) 和 [Windows VBScript 支持](https://techcommunity.microsoft.com/blog/windows-itpro-blog/vbscript-deprecation-timelines-and-next-steps/4148301#community-4148301-toc-hId-813145336)。
+构建 NBTExplorer.Installer 项目的额外需求：[WiX Toolset 3.x](https://github.com/wixtoolset/wix3/releases)。
 
 ## 许可证
 

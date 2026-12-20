@@ -52,7 +52,7 @@ Open NBTExplorer.sln and build `NBTExplorer` project.
 
 Or run `msbuild *path\to\ProjectDir*` in Developer Command Prompt for VS.
 
-Additional Requirements for building NBTExplorer.Installer project: [WiX Toolset 3.x](https://github.com/wixtoolset/wix3/releases) and [Windows VBScript Support](https://techcommunity.microsoft.com/blog/windows-itpro-blog/vbscript-deprecation-timelines-and-next-steps/4148301#community-4148301-toc-hId-813145336).
+Additional Requirements for building NBTExplorer.Installer project: [WiX Toolset 3.x](https://github.com/wixtoolset/wix3/releases).
 
 ## License
 

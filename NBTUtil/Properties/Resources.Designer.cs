@@ -108,72 +108,72 @@ namespace NBTUtil.Properties {
         /// <summary>
         ///   查找类似 Print this help message 的本地化字符串。
         /// </summary>
-        internal static string HelpOptionsHelpDesc {
+        internal static string HelpOptionHelpDesc {
             get {
-                return ResourceManager.GetString("HelpOptionsHelpDesc", resourceCulture);
+                return ResourceManager.GetString("HelpOptionHelpDesc", resourceCulture);
             }
         }
         
         /// <summary>
         ///   查找类似 Export the NBT tree rooted at a tag as JSON 的本地化字符串。
         /// </summary>
-        internal static string HelpOptionsJsonDesc {
+        internal static string HelpOptionJsonDesc {
             get {
-                return ResourceManager.GetString("HelpOptionsJsonDesc", resourceCulture);
+                return ResourceManager.GetString("HelpOptionJsonDesc", resourceCulture);
             }
         }
         
         /// <summary>
         ///   查找类似 Path to NBT tag from current directory 的本地化字符串。
         /// </summary>
-        internal static string HelpOptionsPathDesc {
+        internal static string HelpOptionPathDesc {
             get {
-                return ResourceManager.GetString("HelpOptionsPathDesc", resourceCulture);
+                return ResourceManager.GetString("HelpOptionPathDesc", resourceCulture);
             }
         }
         
         /// <summary>
         ///   查找类似 Print the value(s) of a tag 的本地化字符串。
         /// </summary>
-        internal static string HelpOptionsPrintDesc {
+        internal static string HelpOptionPrintDesc {
             get {
-                return ResourceManager.GetString("HelpOptionsPrintDesc", resourceCulture);
+                return ResourceManager.GetString("HelpOptionPrintDesc", resourceCulture);
             }
         }
         
         /// <summary>
         ///   查找类似 Print the NBT tree rooted at a tag 的本地化字符串。
         /// </summary>
-        internal static string HelpOptionsPrintTreeDesc {
+        internal static string HelpOptionPrintTreeDesc {
             get {
-                return ResourceManager.GetString("HelpOptionsPrintTreeDesc", resourceCulture);
+                return ResourceManager.GetString("HelpOptionPrintTreeDesc", resourceCulture);
             }
         }
         
         /// <summary>
         ///   查找类似 Replace a list tag&apos;s contents with one or more values. 的本地化字符串。
         /// </summary>
-        internal static string HelpOptionsSetListDesc {
+        internal static string HelpOptionSetListDesc {
             get {
-                return ResourceManager.GetString("HelpOptionsSetListDesc", resourceCulture);
+                return ResourceManager.GetString("HelpOptionSetListDesc", resourceCulture);
             }
         }
         
         /// <summary>
         ///   查找类似 Set a single tag value 的本地化字符串。
         /// </summary>
-        internal static string HelpOptionsSetValueDesc {
+        internal static string HelpOptionSetValueDesc {
             get {
-                return ResourceManager.GetString("HelpOptionsSetValueDesc", resourceCulture);
+                return ResourceManager.GetString("HelpOptionSetValueDesc", resourceCulture);
             }
         }
         
         /// <summary>
         ///   查找类似 Show data types when printing tags 的本地化字符串。
         /// </summary>
-        internal static string HelpOptionsTypesDesc {
+        internal static string HelpOptionTypesDesc {
             get {
-                return ResourceManager.GetString("HelpOptionsTypesDesc", resourceCulture);
+                return ResourceManager.GetString("HelpOptionTypesDesc", resourceCulture);
             }
         }
         

@@ -52,9 +52,13 @@
   </ItemGroup>
   <Import Project="$(WixTargetsPath)" />
   <PropertyGroup>
-    <PostBuildEvent>"$(WixInstallPath)torch" -t language "$(TargetDir)en-US\NBTExplorer.msi" "$(TargetDir)zh-CN\NBTExplorer.msi" -out "$(TargetDir)transforms\zh-CN.mst"
-copy "$(TargetDir)en-US\NBTExplorer.msi" "$(TargetDir)NBTExplorer.msi"
-cscript "$(ProjectDir)Tools\wisubstg.vbs" "$(TargetDir)NBTExplorer.msi" "$(TargetDir)transforms\zh-CN.mst" 2052
-cscript "$(ProjectDir)Tools\wilangid.vbs" "$(TargetDir)NBTExplorer.msi" Package 1033,2052</PostBuildEvent>
+    <PostBuildEvent>pushd "$(TargetDir)"
+"$(WixInstallPath)torch" -t language .\en-US\NBTExplorer.msi .\zh-CN\NBTExplorer.msi -out .\zh-CN.mst
+copy .\en-US\NBTExplorer.msi .\NBTExplorer.msi
+powershell -NoProfile -ExecutionPolicy Bypass -File "$(ProjectDir)Tools\Add-MsiSubStorage.ps1" -MsiPath "$(TargetDir)NBTExplorer.msi" -SubStoragePath "$(TargetDir)zh-CN.mst" -SubStorageName "2052"
+powershell -NoProfile -ExecutionPolicy Bypass -File "$(ProjectDir)Tools\Set-MsiPackageLanguageID.ps1" -MsiPath "$(TargetDir)NBTExplorer.msi" -LangID "1033,2052"
+del /q %2a.mst
+rd .\en-US /s /q
+rd .\zh-CN /s /q</PostBuildEvent>
   </PropertyGroup>
 </Project>

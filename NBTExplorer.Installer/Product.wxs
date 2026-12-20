@@ -4,7 +4,7 @@
            Name="NBTExplorer"
            Language="!(loc.LANGID)"
            Version="2.8.0.0"
-           Manufacturer="!(loc.Author)"
+           Manufacturer="Justin Aquadro"
            UpgradeCode="0bfb1026-21f2-4552-ad71-ca90aae10a25">
 
     <Package InstallerVersion="200" Compressed="yes" InstallScope="perMachine" />
@@ -110,3 +110,10 @@
     </ComponentGroup>
   </Fragment>
 </Wix>
+
+
+
+
+
+
+
