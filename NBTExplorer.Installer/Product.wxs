@@ -15,7 +15,6 @@
     <Property Id="WIXUI_INSTALLDIR" Value="INSTALLDIR" />
     <UI>
       <UIRef Id="WixUI_InstallDir" />
-
       <Publish Dialog="ExitDialog"
                Control="Finish"
                Event="DoAction"
@@ -24,8 +23,8 @@
 
     <WixVariable Id="WixUILicenseRtf" Value="License.rtf" />
 
-    <WixVariable Id="WixUIBannerBmp" Value="Bitmaps/Banner.png" />
-    <WixVariable Id="WixUIDialogBmp" Value="Bitmaps/Dialog.png" />
+    <WixVariable Id="WixUIBannerBmp" Value="Bitmaps/Banner.bmp" />
+    <WixVariable Id="WixUIDialogBmp" Value="Bitmaps/Dialog.bmp" />
 
     <Property Id="WIXUI_EXITDIALOGOPTIONALCHECKBOXTEXT" Value="!(loc.ActionLaunch)" />
     <Property Id="WixShellExecTarget" Value="[#NBTExplorer.exe]" />

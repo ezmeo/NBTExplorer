@@ -1,9 +1,5 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Text;
 using System.Windows.Forms;
 using NBTExplorer.Controllers;
 using Substrate.Nbt;
@@ -231,8 +227,10 @@ namespace NBTExplorer.Windows
 
             SearchWorker worker = new SearchWorker(_searchState);
 
-            Thread t = new Thread(new ThreadStart(worker.Run));
-            t.IsBackground = true;
+            Thread t = new Thread(new ThreadStart(worker.Run))
+            {
+                IsBackground = true
+            };
             t.Start();
 
             _searchForm = new CancelSearchForm();
@@ -249,8 +247,10 @@ namespace NBTExplorer.Windows
 
             SearchWorker worker = new SearchWorker(_searchState);
 
-            Thread t = new Thread(new ThreadStart(RunContinuousReplace));
-            t.IsBackground = true;
+            Thread t = new Thread(new ThreadStart(RunContinuousReplace))
+            {
+                IsBackground = true
+            };
             t.Start();
 
             _searchForm = new CancelSearchForm();
@@ -327,8 +327,7 @@ namespace NBTExplorer.Windows
 
         private void ReplaceCurrent ()
         {
-            TagCompoundDataNode node = _currentFindNode as TagCompoundDataNode;
-            if (node == null)
+            if (!(_currentFindNode is TagCompoundDataNode node))
                 return;
 
             List<TagDataNode> matches = new List<TagDataNode>();
@@ -396,8 +395,7 @@ namespace NBTExplorer.Windows
             if (RuleTags == null)
                 return false;
 
-            TagCompoundDataNode tagNode = node as TagCompoundDataNode;
-            if (tagNode == null)
+            if (!(node is TagCompoundDataNode tagNode))
                 return false;
 
             List<TagDataNode> matches = new List<TagDataNode>();

@@ -6,13 +6,11 @@ namespace NBTExplorer.Windows
 {
     public partial class EditValue : Form
     {
-        private TagNode _tag;
-
         public EditValue (TagNode tag)
         {
             InitializeComponent();
 
-            _tag = tag;
+            NodeTag = tag;
 
             if (tag == null) {
                 DialogResult = DialogResult.Abort;
@@ -20,13 +18,10 @@ namespace NBTExplorer.Windows
                 return;
             }
 
-            textBox1.Text = _tag.ToString();
+            textBox1.Text = NodeTag.ToString();
         }
 
-        public TagNode NodeTag
-        {
-            get { return _tag; }
-        }
+        public TagNode NodeTag { get; }
 
         private void Apply ()
         {
@@ -44,33 +39,33 @@ namespace NBTExplorer.Windows
         private bool ValidateValueInput ()
         {
             try {
-                switch (_tag.GetTagType()) {
+                switch (NodeTag.GetTagType()) {
                     case TagType.TAG_BYTE:
-                        _tag.ToTagByte().Data = unchecked((byte)sbyte.Parse(textBox1.Text));
+                        NodeTag.ToTagByte().Data = unchecked((byte)sbyte.Parse(textBox1.Text));
                         break;
 
                     case TagType.TAG_SHORT:
-                        _tag.ToTagShort().Data = short.Parse(textBox1.Text);
+                        NodeTag.ToTagShort().Data = short.Parse(textBox1.Text);
                         break;
 
                     case TagType.TAG_INT:
-                        _tag.ToTagInt().Data = int.Parse(textBox1.Text);
+                        NodeTag.ToTagInt().Data = int.Parse(textBox1.Text);
                         break;
 
                     case TagType.TAG_LONG:
-                        _tag.ToTagLong().Data = long.Parse(textBox1.Text);
+                        NodeTag.ToTagLong().Data = long.Parse(textBox1.Text);
                         break;
 
                     case TagType.TAG_FLOAT:
-                        _tag.ToTagFloat().Data = float.Parse(textBox1.Text);
+                        NodeTag.ToTagFloat().Data = float.Parse(textBox1.Text);
                         break;
 
                     case TagType.TAG_DOUBLE:
-                        _tag.ToTagDouble().Data = double.Parse(textBox1.Text);
+                        NodeTag.ToTagDouble().Data = double.Parse(textBox1.Text);
                         break;
 
                     case TagType.TAG_STRING:
-                        _tag.ToTagString().Data = textBox1.Text;
+                        NodeTag.ToTagString().Data = textBox1.Text;
                         break;
                 }
             }

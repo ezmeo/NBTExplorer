@@ -73,7 +73,7 @@ namespace NBTExplorer
     {
         private ISearchState _state;
         private bool _cancel;
-        private object _lock;
+        private readonly object _lock;
 
         private Stopwatch _progressWatch;
         private float _progressTime;
@@ -122,18 +122,20 @@ namespace NBTExplorer
                 searchExpanded = true;
             }
 
-            TagDataNode tagNode = node as TagDataNode;
-            if (tagNode != null) {
+            if (node is TagDataNode tagNode)
+            {
                 float currentSampleTime = (float)_progressWatch.Elapsed.TotalSeconds;
                 _progressTime += (currentSampleTime - _lastSampleTime);
                 _lastSampleTime = currentSampleTime;
 
-                if (_progressTime > _state.ProgressRate) {
+                if (_progressTime > _state.ProgressRate)
+                {
                     InvokeProgressCallback(node);
                     _progressTime -= _state.ProgressRate;
                 }
 
-                if (_state.TestNode(tagNode)) {
+                if (_state.TestNode(tagNode))
+                {
                     InvokeDiscoverCallback(node);
                     if (_state.TerminateOnDiscover)
                         yield return node;

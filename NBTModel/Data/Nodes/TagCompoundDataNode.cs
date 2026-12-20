@@ -28,7 +28,7 @@ namespace NBTExplorer.Model
             }
 
             foreach (var item in list) {
-                TagDataNode node = TagDataNode.CreateFromTag(item.Value);
+                TagDataNode node = CreateFromTag(item.Value);
                 if (node != null)
                     Nodes.Add(node);
             }
@@ -137,7 +137,7 @@ namespace NBTExplorer.Model
             IsDataModified = true;
 
             if (IsExpanded) {
-                TagDataNode node = TagDataNode.CreateFromTag(tag);
+                TagDataNode node = CreateFromTag(tag);
                 if (node != null)
                     Nodes.Add(node);
             }

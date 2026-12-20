@@ -9,10 +9,9 @@ namespace NBTExplorer.Windows
         {
             base.OnRenderSplitButtonBackground(e);
 
-            ToolStripSplitButton button = e.Item as ToolStripSplitButton;
             Graphics g = e.Graphics;
 
-            if (button == null)
+            if (!(e.Item is ToolStripSplitButton button))
                 return;
 
             Rectangle bounds = new Rectangle(Point.Empty, button.Size);

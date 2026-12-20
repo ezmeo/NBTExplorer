@@ -38,8 +38,8 @@
     </WixExtension>
   </ItemGroup>
   <ItemGroup>
-    <Content Include="Bitmaps\Banner.png" />
-    <Content Include="Bitmaps\Dialog.png" />
+    <Content Include="Bitmaps\Banner.bmp" />
+    <Content Include="Bitmaps\Dialog.bmp" />
     <Content Include="Icon.ico" />
     <Content Include="License.rtf" />
   </ItemGroup>

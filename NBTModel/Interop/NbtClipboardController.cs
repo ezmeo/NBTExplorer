@@ -1,6 +1,4 @@
-﻿using System;
-
-namespace NBTModel.Interop
+﻿namespace NBTModel.Interop
 {
     public static class NbtClipboardController
     {

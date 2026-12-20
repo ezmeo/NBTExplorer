@@ -8,28 +8,19 @@ namespace NBTExplorer.Model
     {
         private RegionFile _regionFile;
         private NbtTree _tree;
-        private int _x;
-        private int _z;
-
         private CompoundTagContainer _container;
 
         public RegionChunkDataNode (RegionFile regionFile, int x, int z)
         {
             _regionFile = regionFile;
-            _x = x;
-            _z = z;
+            X = x;
+            Z = z;
             _container = new CompoundTagContainer(new TagNodeCompound());
         }
 
-        public int X
-        {
-            get { return _x; }
-        }
+        public int X { get; }
 
-        public int Z
-        {
-            get { return _z; }
-        }
+        public int Z { get; }
 
         protected RegionFileDataNode RegionParent
         {
@@ -54,7 +45,7 @@ namespace NBTExplorer.Model
 
         public override string NodePathName
         {
-            get { return _x + "." + _z; }
+            get { return X + "." + Z; }
         }
 
         public override string NodeDisplay
@@ -64,9 +55,9 @@ namespace NBTExplorer.Model
                 RegionKey key = _regionFile.parseCoordinatesFromName();
                 string absChunk = "";
                 if (key != RegionKey.InvalidRegion)
-                    absChunk = string.Format(Properties.Resources.RegionChunkInfoInWorld, (key.X * 32 + _x), (key.Z * 32 + _z));
+                    absChunk = string.Format(Properties.Resources.RegionChunkInfoInWorld, (key.X * 32 + X), (key.Z * 32 + Z));
 
-                return string.Format(Properties.Resources.RegionChunkInfo, _x, _z, absChunk); 
+                return string.Format(Properties.Resources.RegionChunkInfo, X, Z, absChunk); 
             }
         }
 
@@ -74,7 +65,7 @@ namespace NBTExplorer.Model
         {
             if (_tree == null) {
                 _tree = new NbtTree();
-                _tree.ReadFrom(_regionFile.GetChunkDataInputStream(_x, _z));
+                _tree.ReadFrom(_regionFile.GetChunkDataInputStream(X, Z));
 
                 if (_tree.Root != null)
                     _container = new CompoundTagContainer(_tree.Root);
@@ -95,7 +86,7 @@ namespace NBTExplorer.Model
 
         protected override void SaveCore ()
         {
-            using (Stream str = _regionFile.GetChunkDataOutputStream(_x, _z)) {
+            using (Stream str = _regionFile.GetChunkDataOutputStream(X, Z)) {
                 _tree.WriteTo(str);
             }
         }
@@ -107,8 +98,8 @@ namespace NBTExplorer.Model
 
         public override bool DeleteNode ()
         {
-            if (CanDeleteNode && _regionFile.HasChunk(_x, _z)) {
-                RegionParent.QueueDeleteChunk(_x, _z);
+            if (CanDeleteNode && _regionFile.HasChunk(X, Z)) {
+                RegionParent.QueueDeleteChunk(X, Z);
                 IsParentModified = true;
                 return Parent.Nodes.Remove(this);
             }

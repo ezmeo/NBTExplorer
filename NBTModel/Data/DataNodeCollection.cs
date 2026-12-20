@@ -7,8 +7,7 @@ namespace NBTExplorer.Model
     public class DataNodeCollection : IList<DataNode>
     {
         private SnapshotList<DataNode> _nodes;
-        private DataNode _parent;
-        private int _changeCount;
+        private readonly DataNode _parent;
 
         internal DataNodeCollection (DataNode parent)
         {
@@ -21,10 +20,7 @@ namespace NBTExplorer.Model
             return _nodes.Snapshot();
         }
 
-        public int ChangeCount
-        {
-            get { return _changeCount; }
-        }
+        public int ChangeCount { get; private set; }
 
         public int IndexOf (DataNode item)
         {
@@ -41,7 +37,7 @@ namespace NBTExplorer.Model
             item.Parent = _parent;
 
             _nodes.Insert(index, item);
-            _changeCount++;
+            ChangeCount++;
         }
 
         public void RemoveAt (int index)
@@ -53,7 +49,7 @@ namespace NBTExplorer.Model
             node.Parent = null;
 
             _nodes.RemoveAt(index);
-            _changeCount++;
+            ChangeCount++;
         }
 
         DataNode IList<DataNode>.this[int index]
@@ -71,7 +67,7 @@ namespace NBTExplorer.Model
                 _nodes[index].Parent = null;
                 _nodes[index] = value;
                 _nodes[index].Parent = _parent;
-                _changeCount++;
+                ChangeCount++;
             }
         }
 
@@ -85,7 +81,7 @@ namespace NBTExplorer.Model
             item.Parent = _parent;
 
             _nodes.Add(item);
-            _changeCount++;
+            ChangeCount++;
         }
 
         public void Clear ()
@@ -94,7 +90,7 @@ namespace NBTExplorer.Model
                 node.Parent = null;
 
             _nodes.Clear();
-            _changeCount++;
+            ChangeCount++;
         }
 
         public bool Contains (DataNode item)
@@ -122,7 +118,7 @@ namespace NBTExplorer.Model
             if (_nodes.Contains(item))
                 item.Parent = null;
 
-            _changeCount++;
+            ChangeCount++;
 
             return _nodes.Remove(item);
         }

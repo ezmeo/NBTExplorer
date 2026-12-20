@@ -59,8 +59,7 @@ namespace NBTExplorer.Model
 
         private void SetModified ()
         {
-            if (_modifyHandler != null)
-                _modifyHandler(true);
+            _modifyHandler?.Invoke(true);
         }
     }
 }

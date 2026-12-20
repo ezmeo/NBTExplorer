@@ -15,8 +15,7 @@ namespace NBTExplorer.Model
 
         public override bool Parse (string value)
         {
-            float data;
-            if (!float.TryParse(value, out data))
+            if (!float.TryParse(value, out float data))
                 return false;
 
             Tag.Data = data;

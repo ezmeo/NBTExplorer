@@ -225,8 +225,8 @@ namespace NBTExplorer.Model
         {
             get
             {
-                if (Parent is TagDataNode.Container) {
-                    TagDataNode.Container container = Parent as TagDataNode.Container;
+                if (Parent is Container) {
+                    Container container = Parent as Container;
                     if (container.IsOrderedContainer)
                         return container.OrderedTagContainer.GetTagIndex(Tag).ToString();
                 }
@@ -240,7 +240,7 @@ namespace NBTExplorer.Model
             get
             {
                 string name = NodeName;
-                return String.IsNullOrEmpty(name) ? "" : name + ": ";
+                return string.IsNullOrEmpty(name) ? "" : name + ": ";
             }
         }
 

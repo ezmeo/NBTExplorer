@@ -23,7 +23,7 @@ namespace NBTExplorer.Model
         protected override void ExpandCore ()
         {
             foreach (TagNode tag in Tag) {
-                TagDataNode node = TagDataNode.CreateFromTag(tag);
+                TagDataNode node = CreateFromTag(tag);
                 if (node != null)
                     Nodes.Add(node);
             }
@@ -63,7 +63,7 @@ namespace NBTExplorer.Model
                 Tag.ChangeValueType(type);
             }
 
-            AppendTag(TagDataNode.DefaultTag(type));
+            AppendTag(DefaultTag(type));
             return true;
         }
 
@@ -124,7 +124,7 @@ namespace NBTExplorer.Model
             IsDataModified = true;
 
             if (IsExpanded) {
-                TagDataNode node = TagDataNode.CreateFromTag(tag);
+                TagDataNode node = CreateFromTag(tag);
                 if (node != null)
                     Nodes.Add(node);
             }

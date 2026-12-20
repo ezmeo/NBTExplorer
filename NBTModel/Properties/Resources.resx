@@ -148,7 +148,7 @@
     <value>!=</value>
   </data>
   <data name="RegionChunkInfo" xml:space="preserve">
-    <value>Chunk [{0}, {1}]{2}</value>
+    <value>Chunk [{0}, {1}] {2}</value>
   </data>
   <data name="RegionChunkInfoInWorld" xml:space="preserve">
     <value>in world at ({0}, {1})</value>

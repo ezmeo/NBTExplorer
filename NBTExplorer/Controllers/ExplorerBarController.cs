@@ -12,7 +12,7 @@ namespace NBTExplorer.Controllers
         private ToolStrip _explorerStrip;
         private DataNode _rootNode;
         private IconRegistry _registry;
-        private ImageList _iconList;
+        private readonly ImageList _iconList;
 
         public ExplorerBarController (ToolStrip toolStrip, IconRegistry registry, ImageList iconList, DataNode rootNode)
         {
@@ -43,8 +43,7 @@ namespace NBTExplorer.Controllers
                     Tag = item,
                 };
                 itemButton.ButtonClick += (s, e) => {
-                    ToolStripSplitButton button = s as ToolStripSplitButton;
-                    if (button != null)
+                    if (s is ToolStripSplitButton button)
                         SearchRoot = button.Tag as DataNode;
                 };
                 itemButton.DropDown.ImageList = _iconList;
@@ -64,8 +63,7 @@ namespace NBTExplorer.Controllers
                         Tag = subItem,
                     };
                     menuItem.Click += (s, e) => {
-                        ToolStripMenuItem mItem = s as ToolStripMenuItem;
-                        if (mItem != null)
+                        if (s is ToolStripMenuItem mItem)
                             SearchRoot = mItem.Tag as DataNode;
                     };
 
@@ -98,9 +96,7 @@ namespace NBTExplorer.Controllers
 
         protected virtual void OnSearchRootChanged ()
         {
-            var ev = SearchRootChanged;
-            if (ev != null)
-                ev(this, EventArgs.Empty);
+            SearchRootChanged?.Invoke(this, EventArgs.Empty);
         }
     }
 }

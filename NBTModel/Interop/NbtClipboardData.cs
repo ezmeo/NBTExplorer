@@ -6,25 +6,14 @@ namespace NBTModel.Interop
 {
     public class NbtClipboardData
     {
-        private string _name;
-        private TagNode _node;
+        public string Name { get; set; }
 
-        public string Name
-        {
-            get { return _name; }
-            set { _name = value; }
-        }
-
-        public TagNode Node
-        {
-            get { return _node; }
-            set { _node = value; }
-        }
+        public TagNode Node { get; set; }
 
         public NbtClipboardData (string name, TagNode node)
         {
-            _name = name;
-            _node = node;
+            Name = name;
+            Node = node;
         }
 
         public static byte[] SerializeNode (TagNode node)

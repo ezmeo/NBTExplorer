@@ -148,7 +148,7 @@
     <value>!=</value>
   </data>
   <data name="RegionChunkInfo" xml:space="preserve">
-    <value>区块 [{0}, {1}]{2}</value>
+    <value>区块 [{0}, {1}] {2}</value>
   </data>
   <data name="RegionChunkInfoInWorld" xml:space="preserve">
     <value>在世界中的 ({0}, {1})</value>

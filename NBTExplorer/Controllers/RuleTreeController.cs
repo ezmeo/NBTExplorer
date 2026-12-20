@@ -8,27 +8,26 @@ namespace NBTExplorer.Controllers
 {
     public class RuleTreeController
     {
-        private TreeView _nodeTree;
         private IconRegistry _iconRegistry;
-
-        private RootRule _rootData;
 
         public RuleTreeController (TreeView nodeTree)
         {
-            _nodeTree = nodeTree;
+            Tree = nodeTree;
 
             InitializeIconRegistry();
             ShowVirtualRoot = true;
 
-            _rootData = new RootRule();
+            Root = new RootRule();
 
             RefreshTree();
         }
 
         private void InitializeIconRegistry ()
         {
-            _iconRegistry = new IconRegistry();
-            _iconRegistry.DefaultIcon = 15;
+            _iconRegistry = new IconRegistry
+            {
+                DefaultIcon = 15
+            };
 
             _iconRegistry.Register(typeof(RootRule), 18);
             _iconRegistry.Register(typeof(UnionRule), 21);
@@ -43,21 +42,15 @@ namespace NBTExplorer.Controllers
             _iconRegistry.Register(typeof(StringTagRule), 7);
         }
 
-        public RootRule Root
-        {
-            get { return _rootData; }
-        }
+        public RootRule Root { get; }
 
-        public TreeView Tree
-        {
-            get { return _nodeTree; }
-        }
+        public TreeView Tree { get; }
 
         public bool ShowVirtualRoot { get; set; }
 
         public string VirtualRootDisplay
         {
-            get { return _rootData.NodeDisplay; }
+            get { return Root.NodeDisplay; }
         }
 
         public void DeleteSelection ()
@@ -83,12 +76,12 @@ namespace NBTExplorer.Controllers
 
         private TreeNode SelectedNode
         {
-            get { return _nodeTree.SelectedNode; }
+            get { return Tree.SelectedNode; }
         }
 
         private TreeNode SelectedOrRootNode
         {
-            get { return _nodeTree.SelectedNode ?? (_nodeTree.Nodes.Count > 0 ? _nodeTree.Nodes[0] : null); }
+            get { return Tree.SelectedNode ?? (Tree.Nodes.Count > 0 ? Tree.Nodes[0] : null); }
         }
 
         private TreeNode CreateIntegralNode<T, K> (string typeName)
@@ -326,10 +319,10 @@ namespace NBTExplorer.Controllers
 
         public void EditSelection ()
         {
-            if (_nodeTree.SelectedNode == null)
+            if (Tree.SelectedNode == null)
                 return;
 
-            EditNode(_nodeTree.SelectedNode);
+            EditNode(Tree.SelectedNode);
         }
 
         public void CreateWildcardNode (TreeNode node)
@@ -402,8 +395,10 @@ namespace NBTExplorer.Controllers
 
         private TreeNode CreateNode (SearchRule rule)
         {
-            TreeNode frontNode = new TreeNode(rule.NodeDisplay);
-            frontNode.ImageIndex = _iconRegistry.Lookup(rule.GetType());
+            TreeNode frontNode = new TreeNode(rule.NodeDisplay)
+            {
+                ImageIndex = _iconRegistry.Lookup(rule.GetType())
+            };
             frontNode.SelectedImageIndex = frontNode.ImageIndex;
             frontNode.Tag = rule;
 
@@ -412,8 +407,7 @@ namespace NBTExplorer.Controllers
 
         private void ExpandNode (TreeNode node, bool recurse)
         {
-            GroupRule rule = node.Tag as GroupRule;
-            if (rule == null)
+            if (!(node.Tag is GroupRule rule))
                 return;
 
             foreach (var subRule in rule.Rules) {
@@ -427,12 +421,12 @@ namespace NBTExplorer.Controllers
 
         private void RefreshTree ()
         {
-            _nodeTree.Nodes.Clear();
-            _nodeTree.Nodes.Add(CreateNode(_rootData));
+            Tree.Nodes.Clear();
+            Tree.Nodes.Add(CreateNode(Root));
 
-            ExpandNode(_nodeTree.Nodes[0], true);
+            ExpandNode(Tree.Nodes[0], true);
 
-            _nodeTree.ExpandAll();
+            Tree.ExpandAll();
         }
     }
 }

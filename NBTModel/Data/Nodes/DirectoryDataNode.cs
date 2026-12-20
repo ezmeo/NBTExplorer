@@ -6,11 +6,9 @@ namespace NBTExplorer.Model
 {
     public class DirectoryDataNode : DataNode
     {
-        private string _path;
-
         public DirectoryDataNode (string path)
         {
-            _path = path;
+            NodeDirPath = path;
         }
 
         protected override NodeCapabilities Capabilities
@@ -22,16 +20,13 @@ namespace NBTExplorer.Model
             }
         }
 
-        public string NodeDirPath
-        {
-            get { return _path; }
-        }
+        public string NodeDirPath { get; }
 
         public override string NodePathName
         {
             get
             {
-                string path = (_path.EndsWith("/") || _path.EndsWith("\\")) ? _path : _path + '/';
+                string path = (NodeDirPath.EndsWith("/") || NodeDirPath.EndsWith("\\")) ? NodeDirPath : NodeDirPath + '/';
                 
                 string name = Path.GetDirectoryName(path) ?? path.Substring(0, path.Length - 1);
                 int sepIndex = Math.Max(name.LastIndexOf('/'), name.LastIndexOf('\\'));
@@ -42,7 +37,7 @@ namespace NBTExplorer.Model
 
         public override string NodeDisplay
         {
-            get { return Path.GetFileName(_path); }
+            get { return Path.GetFileName(NodeDirPath); }
         }
 
         public override bool HasUnexpandedChildren
@@ -57,11 +52,11 @@ namespace NBTExplorer.Model
 
         protected override void ExpandCore ()
         {
-            foreach (string dirpath in Directory.GetDirectories(_path)) {
+            foreach (string dirpath in Directory.GetDirectories(NodeDirPath)) {
                 Nodes.Add(new DirectoryDataNode(dirpath));
             }
 
-            foreach (string filepath in Directory.GetFiles(_path)) {
+            foreach (string filepath in Directory.GetFiles(NodeDirPath)) {
                 DataNode node = null;
                 foreach (var item in FileTypeRegistry.RegisteredTypes) {
                     if (item.Value.NamePatternTest(filepath))

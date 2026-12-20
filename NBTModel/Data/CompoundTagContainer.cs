@@ -1,5 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using Substrate.Nbt;
 
 namespace NBTExplorer.Model
@@ -25,7 +24,7 @@ namespace NBTExplorer.Model
 
         public string GetTagName (TagNode tag)
         {
-            foreach (String name in _tag.Keys)
+            foreach (string name in _tag.Keys)
                 if (_tag[name] == tag)
                     return name;
 
@@ -34,8 +33,7 @@ namespace NBTExplorer.Model
 
         public TagNode GetTagNode (string name)
         {
-            TagNode tag;
-            if (_tag.TryGetValue(name, out tag))
+            if (_tag.TryGetValue(name, out TagNode tag))
                 return tag;
             return null;
         }
@@ -63,7 +61,7 @@ namespace NBTExplorer.Model
 
         public bool DeleteTag (TagNode tag)
         {
-            foreach (String name in _tag.Keys)
+            foreach (string name in _tag.Keys)
                 if (_tag[name] == tag)
                     return _tag.Remove(name);
 

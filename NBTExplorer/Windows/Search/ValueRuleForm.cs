@@ -1,9 +1,5 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Text;
 using System.Windows.Forms;
 using NBTExplorer.Model.Search;
 
@@ -43,12 +39,10 @@ namespace NBTExplorer.Windows.Search
         {
             get
             {
-                long lvalue;
-                if (long.TryParse(TagValue, out lvalue))
+                if (long.TryParse(TagValue, out long lvalue))
                     return lvalue;
 
-                double fvalue;
-                if (double.TryParse(TagValue, out fvalue))
+                if (double.TryParse(TagValue, out double fvalue))
                     return (long)fvalue;
 
                 return 0;
@@ -59,8 +53,7 @@ namespace NBTExplorer.Windows.Search
         {
             get
             {
-                double fvalue;
-                if (double.TryParse(TagValue, out fvalue))
+                if (double.TryParse(TagValue, out double fvalue))
                     return fvalue;
 
                 return 0;
@@ -89,9 +82,7 @@ namespace NBTExplorer.Windows.Search
             if (Operator == NumericOperator.Any)
                 return true;
 
-            long lvalue;
-            double fvalue;
-            if (long.TryParse(TagValue, out lvalue) || double.TryParse(TagValue, out fvalue))
+            if (long.TryParse(TagValue, out long lvalue) || double.TryParse(TagValue, out double fvalue))
                 return true;
 
             return false;

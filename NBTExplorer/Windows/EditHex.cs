@@ -3,7 +3,6 @@ using System.Windows.Forms;
 using Be.Windows.Forms;
 using System.IO;
 using System.Collections.Generic;
-using System.ComponentModel;
 using System.Text;
 using System.Drawing;
 
@@ -33,9 +32,7 @@ namespace NBTExplorer.Windows
 
             protected virtual void OnModified ()
             {
-                var ev = Modified;
-                if (ev != null)
-                    ev(this, EventArgs.Empty);
+                Modified?.Invoke(this, EventArgs.Empty);
             }
         }
 
@@ -291,9 +288,6 @@ namespace NBTExplorer.Windows
 
         private TabPage _previousPage;
         private int _bytesPerElem;
-        private byte[] _data;
-        private bool _modified;
-
         private Dictionary<TabPage, EditView> _views = new Dictionary<TabPage, EditView>();
 
         public HexEditor (string tagName, byte[] data, int bytesPerElem)
@@ -303,7 +297,7 @@ namespace NBTExplorer.Windows
             EditView textView = new TextView(statusStrip1, bytesPerElem);
             textView.Initialize();
             textView.SetRawData(data);
-            textView.Modified += (s, e) => { _modified = true; };
+            textView.Modified += (s, e) => { Modified = true; };
 
             _views.Add(textView.TabPage, textView);
             viewTabs.TabPages.Add(textView.TabPage);
@@ -314,7 +308,7 @@ namespace NBTExplorer.Windows
                 hexView = new HexView(statusStrip1, bytesPerElem);
                 hexView.Initialize();
                 hexView.SetRawData(data);
-                hexView.Modified += (s, e) => { _modified = true; };
+                hexView.Modified += (s, e) => { Modified = true; };
 
                 _views.Add(hexView.TabPage, hexView);
                 viewTabs.TabPages.Add(hexView.TabPage);
@@ -336,8 +330,8 @@ namespace NBTExplorer.Windows
 
             _bytesPerElem = bytesPerElem;
 
-            _data = new byte[data.Length];
-            Array.Copy(data, _data, data.Length);
+            Data = new byte[data.Length];
+            Array.Copy(data, Data, data.Length);
         }
 
         private bool IsMono ()
@@ -345,15 +339,9 @@ namespace NBTExplorer.Windows
             return Type.GetType("Mono.Runtime") != null;
         }
 
-        public byte[] Data
-        {
-            get { return _data; }
-        }
+        public byte[] Data { get; private set; }
 
-        public bool Modified
-        {
-            get { return _modified; }
-        }
+        public bool Modified { get; private set; }
 
         private void HandleTabChanged (object sender, TabControlCancelEventArgs e)
         {
@@ -375,7 +363,7 @@ namespace NBTExplorer.Windows
         private void Apply ()
         {
             EditView view = _views[viewTabs.SelectedTab];
-            _data = view.GetRawData();
+            Data = view.GetRawData();
 
             DialogResult = DialogResult.OK;
             Close();
@@ -485,13 +473,13 @@ namespace NBTExplorer.Windows
         {
             try {
                 using (FileStream fstr = File.OpenRead(path)) {
-                    _data = new byte[fstr.Length];
-                    fstr.Read(_data, 0, (int)fstr.Length);
+                    Data = new byte[fstr.Length];
+                    fstr.Read(Data, 0, (int)fstr.Length);
 
                     EditView view = _views[viewTabs.SelectedTab];
-                    view.SetRawData(_data);
+                    view.SetRawData(Data);
 
-                    _modified = true;
+                    Modified = true;
                 }
             }
             catch (Exception e) {
@@ -507,12 +495,12 @@ namespace NBTExplorer.Windows
                     fstr.Read(raw, 0, (int)fstr.Length);
 
                     string text = System.Text.Encoding.UTF8.GetString(raw, 0, raw.Length);
-                    _data = TextToRaw(text);
+                    Data = TextToRaw(text);
 
                     EditView view = _views[viewTabs.SelectedTab];
-                    view.SetRawData(_data);
+                    view.SetRawData(Data);
 
-                    _modified = true;
+                    Modified = true;
                 }
             }
             catch (Exception e) {

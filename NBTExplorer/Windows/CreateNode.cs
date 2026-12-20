@@ -7,14 +7,8 @@ namespace NBTExplorer.Windows
 {
     public partial class CreateNodeForm : Form
     {
-        private string _name;
         private int _size;
         private TagType _type;
-        private TagNode _tag;
-
-        private bool _hasName;
-
-        private List<string> _invalidNames = new List<string>();
 
         public CreateNodeForm (TagType tagType)
             : this(tagType, true)
@@ -25,7 +19,7 @@ namespace NBTExplorer.Windows
             InitializeComponent();
 
             _type = tagType;
-            _hasName = hasName;
+            HasName = hasName;
 
             SetNameBoxState();
             SetSizeBoxState();
@@ -55,30 +49,18 @@ namespace NBTExplorer.Windows
             }
         }
 
-        public string TagName
-        {
-            get { return _name; }
-        }
+        public string TagName { get; private set; }
 
-        public TagNode TagNode
-        {
-            get { return _tag; }
-        }
+        public TagNode TagNode { get; private set; }
 
-        public List<string> InvalidNames
-        {
-            get { return _invalidNames; }
-        }
+        public List<string> InvalidNames { get; } = new List<string>();
 
-        public bool HasName
-        {
-            get { return _hasName; }
-        }
+        public bool HasName { get; }
 
         private void Apply ()
         {
             if (ValidateInput()) {
-                _tag = CreateTag();
+                TagNode = CreateTag();
 
                 DialogResult = DialogResult.OK;
                 Close();
@@ -135,12 +117,12 @@ namespace NBTExplorer.Windows
                 return false;
             }
 
-            if (_invalidNames.Contains(text)) {
+            if (InvalidNames.Contains(text)) {
                 MessageBox.Show(Properties.Resources.CreateNodeErrorDuplicateName);
                 return false;
             }
 
-            _name = _nameField.Text.Trim();
+            TagName = _nameField.Text.Trim();
             return true;
         }
 

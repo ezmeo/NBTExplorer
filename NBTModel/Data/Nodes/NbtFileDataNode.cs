@@ -11,8 +11,8 @@ namespace NBTExplorer.Model
     public class NbtFileDataNode : DataNode, IMetaTagContainer
     {
         private NbtTree _tree;
-        private string _path;
-        private CompressionType _compressionType;
+        private readonly string _path;
+        private readonly CompressionType _compressionType;
 
         private CompoundTagContainer _container;
 
@@ -82,11 +82,11 @@ namespace NBTExplorer.Model
             {
                 if (_tree != null && _tree.Root != null) {
                     if (!string.IsNullOrEmpty(_tree.Name))
-                        return NodeName + " [" + _tree.Name + ": " + _tree.Root.Count + " " + ( (_tree.Root.Count == 0) ? Properties.Resources.SuffixEntryZero :
-                                                                                                (_tree.Root.Count == 1) ? Properties.Resources.SuffixEntryOne :
-                                                                                                (_tree.Root.Count == 2) ? Properties.Resources.SuffixEntryTwo :
-                                                                                                (_tree.Root.Count >=3 && _tree.Root.Count <=9) ? Properties.Resources.SuffixEntryFew :
-                                                                                                (_tree.Root.Count >= 10) ? Properties.Resources.SuffixEntryMany :
+                        return NodeName + " [" + _tree.Name + ": " + _tree.Root.Count + " " + ((_tree.Root.Count == 0) ? Properties.Resources.SuffixEntryZero :
+                                                                                               (_tree.Root.Count == 1) ? Properties.Resources.SuffixEntryOne :
+                                                                                               (_tree.Root.Count == 2) ? Properties.Resources.SuffixEntryTwo :
+                                                                                               (_tree.Root.Count >=3 && _tree.Root.Count <=9) ? Properties.Resources.SuffixEntryFew :
+                                                                                               (_tree.Root.Count >= 10) ? Properties.Resources.SuffixEntryMany :
                                                                                                     Properties.Resources.SuffixEntryOther) + "]";
                     else
                         return NodeName + " [" + _tree.Root.Count + " " + ((_tree.Root.Count == 0) ? Properties.Resources.SuffixEntryZero :

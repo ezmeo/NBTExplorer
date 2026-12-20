@@ -33,28 +33,23 @@ namespace NBTModel.Interop
 
     public class StringFormData
     {
-        public StringFormData (String value)
+        public StringFormData (string value)
         {
             Value = value;
         }
 
-        public String Value { get; set; }
+        public string Value { get; set; }
         public bool AllowEmpty { get; set; }
     }
 
     public class RestrictedStringFormData : StringFormData
     {
-        private List<String> _restricted = new List<string>();
-
-        public RestrictedStringFormData (String value)
+        public RestrictedStringFormData (string value)
             : base(value)
         {
         }
 
-        public List<String> RestrictedValues
-        {
-            get { return _restricted; }
-        }
+        public List<string> RestrictedValues { get; } = new List<string>();
     }
 
     public class CreateTagFormData
@@ -66,7 +61,7 @@ namespace NBTModel.Interop
 
         public TagType TagType { get; set; }
         public bool HasName { get; set; }
-        public List<String> RestrictedNames { get; private set; }
+        public List<string> RestrictedNames { get; private set; }
 
         public TagNode TagNode { get; set; }
         public string TagName { get; set; }

@@ -13,7 +13,7 @@ namespace NBTExplorer.Model
         }
 
         private string _pathRoot;
-        private List<string> _pathParts = new List<string>();
+        private readonly List<string> _pathParts = new List<string>();
 
         public NbtPathEnumerator (string path)
         {
@@ -89,7 +89,7 @@ namespace NBTExplorer.Model
         
         //private List<PathPart> _pathParts = new List<PathPart>();
 
-        private List<DataNode> _nodes;
+        private readonly List<DataNode> _nodes;
 
         internal NbtPath (List<DataNode> nodes)
         {

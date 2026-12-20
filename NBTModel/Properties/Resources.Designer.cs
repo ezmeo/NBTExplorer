@@ -151,7 +151,7 @@ namespace NBTExplorer.Model.Properties {
         }
         
         /// <summary>
-        ///   查找类似 Chunk [{0}, {1}]{2} 的本地化字符串。
+        ///   查找类似 Chunk [{0}, {1}] {2} 的本地化字符串。
         /// </summary>
         internal static string RegionChunkInfo {
             get {

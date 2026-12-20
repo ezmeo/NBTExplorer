@@ -15,8 +15,7 @@ namespace NBTExplorer.Model
 
         public override bool Parse (string value)
         {
-            long data;
-            if (!long.TryParse(value, out data))
+            if (!long.TryParse(value, out long data))
                 return false;
 
             Tag.Data = data;

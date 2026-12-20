@@ -1,6 +1,5 @@
 ﻿using Substrate.Nbt;
 using System.Collections.Generic;
-using System;
 
 namespace NBTExplorer.Model
 {

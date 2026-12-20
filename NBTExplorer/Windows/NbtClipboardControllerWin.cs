@@ -20,8 +20,7 @@ namespace NBTExplorer.Windows
 
         public NbtClipboardData CopyFromClipboard ()
         {
-            NbtClipboardDataWin clip = Clipboard.GetData(typeof(NbtClipboardDataWin).FullName) as NbtClipboardDataWin;
-            if (clip == null)
+            if (!(Clipboard.GetData(typeof(NbtClipboardDataWin).FullName) is NbtClipboardDataWin clip))
                 return null;
 
             TagNode node = clip.Node;

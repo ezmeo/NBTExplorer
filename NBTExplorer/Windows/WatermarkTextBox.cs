@@ -11,8 +11,8 @@ namespace NBTExplorer.Windows
             WatermarkText = Properties.Resources.WatermarkTextBoxDefaultHint;
             WatermarkActive = true;
 
-            this.Text = WatermarkText;
-            this.ForeColor = Color.Gray;
+            Text = WatermarkText;
+            ForeColor = Color.Gray;
 
             GotFocus += (source, e) => {
                 RemoveWatermak();
@@ -30,19 +30,19 @@ namespace NBTExplorer.Windows
 
         public void RemoveWatermak ()
         {
-            if (this.WatermarkActive) {
-                this.WatermarkActive = false;
-                this.Text = "";
-                this.ForeColor = Color.Black;
+            if (WatermarkActive) {
+                WatermarkActive = false;
+                Text = "";
+                ForeColor = Color.Black;
             }
         }
 
         public void ApplyWatermark ()
         {
-            if (!this.WatermarkActive && string.IsNullOrEmpty(this.Text) || ForeColor == Color.Gray) {
-                this.WatermarkActive = true;
-                this.Text = WatermarkText;
-                this.ForeColor = Color.Gray;
+            if (!WatermarkActive && string.IsNullOrEmpty(Text) || ForeColor == Color.Gray) {
+                WatermarkActive = true;
+                Text = WatermarkText;
+                ForeColor = Color.Gray;
             }
         }
 
@@ -61,8 +61,8 @@ namespace NBTExplorer.Windows
 
         private void InitializeComponent()
         {
-            this.SuspendLayout();
-            this.ResumeLayout(false);
+            SuspendLayout();
+            ResumeLayout(false);
 
         }
     }

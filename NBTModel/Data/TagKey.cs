@@ -22,7 +22,7 @@ namespace NBTExplorer.Model
             if (typeDiff != 0)
                 return typeDiff;
 
-            return String.Compare(x.Name, y.Name, false);
+            return string.Compare(x.Name, y.Name, false);
         }
 
         #endregion

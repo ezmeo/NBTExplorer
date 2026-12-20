@@ -1,7 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.IO;
-using System.Text;
+﻿using System.IO;
 using NBTExplorer.Model;
 using Substrate.Nbt;
 
@@ -31,8 +28,7 @@ namespace NBTUtil.Ops
                         TagNodeCompound root = new TagNodeCompound();
 
                         foreach (DataNode child in dataNode.Nodes) {
-                            TagDataNode childTagNode = child as TagDataNode;
-                            if (childTagNode == null)
+                            if (!(child is TagDataNode childTagNode))
                                 continue;
 
                             if (childTagNode.Tag != null)

@@ -1,6 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
+﻿using System.Collections.Generic;
 using Substrate.Nbt;
 
 namespace NBTExplorer.Model.Search
@@ -73,8 +71,7 @@ namespace NBTExplorer.Model.Search
         protected static TagDataNode GetChild (TagCompoundDataNode container, string name)
         {
             foreach (var child in container.Nodes) {
-                TagDataNode tagChild = child as TagDataNode;
-                if (tagChild != null && tagChild.NodeName == name)
+                if (child is TagDataNode tagChild && tagChild.NodeName == name)
                     return tagChild;
             }
 

@@ -130,15 +130,17 @@ namespace NBTExplorer.Windows
                     string path = (!Interop.IsWindows ? "file://" : "") + ddNode.NodeDirPath;
                     System.Diagnostics.Process.Start(path);
                 } catch (Win32Exception ex) {
-                    MessageBox.Show(ex.Message, Properties.Resources.MainFormErrorOpenFolder, MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    MessageBox.Show(ex.Message, Resources.MainFormErrorOpenFolder, MessageBoxButtons.OK, MessageBoxIcon.Error);
                 }
             }
         }
 
         private void InitializeIconRegistry ()
         {
-            _iconRegistry = new IconRegistry();
-            _iconRegistry.DefaultIcon = 15;
+            _iconRegistry = new IconRegistry
+            {
+                DefaultIcon = 15
+            };
 
             _iconRegistry.Register(typeof(TagByteDataNode), 0);
             _iconRegistry.Register(typeof(TagShortDataNode), 1);
@@ -161,13 +163,13 @@ namespace NBTExplorer.Windows
 
         private void OpenFile ()
         {
-            if (!ConfirmAction(Properties.Resources.MainFormOpenFileConfirmation))
+            if (!ConfirmAction(Resources.MainFormOpenFileConfirmation))
                 return;
 
             using (OpenFileDialog ofd = new OpenFileDialog() {
                 RestoreDirectory = true,
                 Multiselect = true,
-                Filter = Properties.Resources.MainFormOpenFileFilter,
+                Filter = Resources.MainFormOpenFileFilter,
                 FilterIndex = 0,
             }) {
                 if (ofd.ShowDialog() == DialogResult.OK) {
@@ -180,15 +182,15 @@ namespace NBTExplorer.Windows
 
         private void OpenFolder ()
         {
-            if (!ConfirmAction(Properties.Resources.MainFormOpenFolderConfirmation))
+            if (!ConfirmAction(Resources.MainFormOpenFolderConfirmation))
                 return;
 
             if ((ModifierKeys & Keys.Control) > 0 && (ModifierKeys & Keys.Shift) == 0) {
                 // If the user is holding Control, use a file open dialog and open whichever directory has the selected file.
                 // But not if the user is also holding Shift, as Ctrl+Shift+O is the keyboard shortcut for this menu item.
                 using (OpenFileDialog ofd = new OpenFileDialog()) {
-                    ofd.Title = Properties.Resources.MainFormOpenFolderWindowTitle;
-                    ofd.Filter = Properties.Resources.MainFormOpenFolderFileFilter;
+                    ofd.Title = Resources.MainFormOpenFolderWindowTitle;
+                    ofd.Filter = Resources.MainFormOpenFolderFileFilter;
 
                     if (_openFolderPath != null)
                         ofd.InitialDirectory = _openFolderPath;
@@ -229,7 +231,7 @@ namespace NBTExplorer.Windows
             UpdateOpenMenu();
 
             if (failCount > 0) {
-                MessageBox.Show(Properties.Resources.MainFormErrorOpenFile);
+                MessageBox.Show(Resources.MainFormErrorOpenFile);
             }
         }
 
@@ -255,7 +257,7 @@ namespace NBTExplorer.Windows
 
         private void OpenMinecraftDirectory ()
         {
-            if (!ConfirmAction(Properties.Resources.MainFormOpenMCFolderConfirmation))
+            if (!ConfirmAction(Resources.MainFormOpenMCFolderConfirmation))
                 return;
 
             try {
@@ -274,14 +276,14 @@ namespace NBTExplorer.Windows
                 OpenPaths(new string[] { path });
             }
             catch (Exception e) {
-                MessageBox.Show(Properties.Resources.MainFormErrorOpenMCFolder);
+                MessageBox.Show(Resources.MainFormErrorOpenMCFolder);
                 Console.WriteLine(e.Message);
 
                 try {
                     OpenPaths(new string[] { Directory.GetCurrentDirectory() });
                 }
                 catch (Exception) {
-                    MessageBox.Show(Properties.Resources.MainFormErrorOpenCurrentDirectory);
+                    MessageBox.Show(Resources.MainFormErrorOpenCurrentDirectory);
                     Console.WriteLine(e.Message);
                     Application.Exit();
                 }
@@ -292,8 +294,10 @@ namespace NBTExplorer.Windows
 
         private TreeNode CreateUnexpandedNode (DataNode node)
         {
-            TreeNode frontNode = new TreeNode(node.NodeDisplay);
-            frontNode.ImageIndex = _iconRegistry.Lookup(node.GetType());
+            TreeNode frontNode = new TreeNode(node.NodeDisplay)
+            {
+                ImageIndex = _iconRegistry.Lookup(node.GetType())
+            };
             frontNode.SelectedImageIndex = frontNode.ImageIndex;
             frontNode.Tag = node;
             //frontNode.ContextMenuStrip = BuildNodeContextMenu(node);
@@ -319,7 +323,7 @@ namespace NBTExplorer.Windows
         private bool ConfirmExit ()
         {
             if (_controller.CheckModifications()) {
-                if (MessageBox.Show(Properties.Resources.MainFormExitConfirmationMsg1, Properties.Resources.MainFormExitConfirmationTitle, MessageBoxButtons.OKCancel) != DialogResult.OK)
+                if (MessageBox.Show(Resources.MainFormExitConfirmationMsg1, Resources.MainFormExitConfirmationTitle, MessageBoxButtons.OKCancel) != DialogResult.OK)
                     return false;
             }
 
@@ -329,7 +333,7 @@ namespace NBTExplorer.Windows
         private bool ConfirmAction (string actionMessage)
         {
             if (_controller.CheckModifications()) {
-                if (MessageBox.Show(string.Format(Properties.Resources.MainFormExitConfirmationMsg, actionMessage), Properties.Resources.MainFormExitConfirmationTitle, MessageBoxButtons.OKCancel) != DialogResult.OK)
+                if (MessageBox.Show(string.Format(Resources.MainFormExitConfirmationMsg, actionMessage), Resources.MainFormExitConfirmationTitle, MessageBoxButtons.OKCancel) != DialogResult.OK)
                     return false;
             }
 
@@ -339,7 +343,7 @@ namespace NBTExplorer.Windows
         private void _controller_ConfirmAction (object sender, MessageBoxEventArgs e)
         {
             if (_controller.CheckModifications()) {
-                if (MessageBox.Show(string.Format(Properties.Resources.MainFormExitConfirmationMsg, e.Message), Properties.Resources.MainFormExitConfirmationTitle, MessageBoxButtons.OKCancel) != DialogResult.OK)
+                if (MessageBox.Show(string.Format(Resources.MainFormExitConfirmationMsg, e.Message), Resources.MainFormExitConfirmationTitle, MessageBoxButtons.OKCancel) != DialogResult.OK)
                     e.Cancel = true;
             }
         }
@@ -379,8 +383,10 @@ namespace NBTExplorer.Windows
 
             SearchWorker worker = new SearchWorker(_searchState);
 
-            Thread t = new Thread(new ThreadStart(worker.Run));
-            t.IsBackground = true;
+            Thread t = new Thread(new ThreadStart(worker.Run))
+            {
+                IsBackground = true
+            };
             t.Start();
 
             _searchForm = new CancelSearchForm();
@@ -419,7 +425,7 @@ namespace NBTExplorer.Windows
             _searchState = null;
             UpdateUI();
 
-            MessageBox.Show(Properties.Resources.MainFormMsgSearchEnd);
+            MessageBox.Show(Resources.MainFormMsgSearchEnd);
         }
 
         private void UpdateUI ()
@@ -445,6 +451,8 @@ namespace NBTExplorer.Windows
 
                 _menuItemSave.Enabled = _buttonSave.Enabled;
                 _menuItemFind.Enabled = false;
+                replaceToolStripMenuItem.Enabled = false;
+                findBlockToolStripMenuItem.Enabled = false;
                 _menuItemFindNext.Enabled = _searchState != null;
             }
         }
@@ -503,6 +511,8 @@ namespace NBTExplorer.Windows
             _menuItemMoveUp.Enabled = node.CanMoveNodeUp;
             _menuItemMoveDown.Enabled = node.CanMoveNodeDown;
             _menuItemOpenInExplorer.Enabled = node is DirectoryDataNode;
+            replaceToolStripMenuItem.Enabled = node.CanSearchNode;
+            findBlockToolStripMenuItem.Enabled = node.CanSearchNode;
 
             UpdateUI(_nodeTree.SelectedNodes);
         }
@@ -578,8 +588,10 @@ namespace NBTExplorer.Windows
 
             ToolStripDropDown menu = new ToolStripDropDown();
             foreach (string entry in list) {
-                ToolStripMenuItem item = new ToolStripMenuItem("&" + (menu.Items.Count + 1) + " " + entry);
-                item.Tag = entry;
+                ToolStripMenuItem item = new ToolStripMenuItem("&" + (menu.Items.Count + 1) + " " + entry)
+                {
+                    Tag = entry
+                };
                 item.Click += _menuItemRecentPaths_Click;
 
                 menu.Items.Add(item);
@@ -865,8 +877,7 @@ namespace NBTExplorer.Windows
 
         private void _menuItemRecentPaths_Click (object sender, EventArgs e)
         {
-            ToolStripMenuItem item = sender as ToolStripMenuItem;
-            if (item == null || !(item.Tag is string))
+            if (!(sender is ToolStripMenuItem item) || !(item.Tag is string))
                 return;
 
             OpenPaths(new string[] { item.Tag as string });
@@ -903,7 +914,7 @@ namespace NBTExplorer.Windows
                     _controller.ScrollNode(form.Result);
                 }
                 else
-                    MessageBox.Show(Properties.Resources.MainFormMsgChunkNotFound);
+                    MessageBox.Show(Resources.MainFormMsgChunkNotFound);
             }
         }
 

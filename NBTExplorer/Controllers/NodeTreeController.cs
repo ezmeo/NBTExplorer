@@ -63,10 +63,9 @@ namespace NBTExplorer.Controllers
         {
             TreeNode tx = x as TreeNode;
             TreeNode ty = y as TreeNode;
-            TagDataNode dx = tx.Tag as TagDataNode;
             TagDataNode dy = ty.Tag as TagDataNode;
 
-            if (dx == null || dy == null)
+            if (!(tx.Tag is TagDataNode dx) || dy == null)
             {
                 int nodeOrder = this.OrderForNode(tx.Tag).CompareTo(this.OrderForNode(ty.Tag));
                 if (nodeOrder != 0)
@@ -79,9 +78,8 @@ namespace NBTExplorer.Controllers
                 }
             }
 
-            TagDataNode px = dx.Parent as TagDataNode;
             TagDataNode py = dy.Parent as TagDataNode;
-            if (px != null && py != null)
+            if (dx.Parent is TagDataNode px && py != null)
             {
                 if (px.Tag.GetTagType() == TagType.TAG_LIST || py.Tag.GetTagType() == TagType.TAG_LIST)
                 {
@@ -105,17 +103,11 @@ namespace NBTExplorer.Controllers
 
     public class NodeTreeController
     {
-        private TreeView _nodeTree;
         private MultiSelectTreeView _multiTree;
-
-        private IconRegistry _iconRegistry;
-
-        //private TagCompoundDataNode _rootData;
-        private RootDataNode _rootData;
 
         public NodeTreeController (TreeView nodeTree)
         {
-            _nodeTree = nodeTree;
+            Tree = nodeTree;
             nodeTree.TreeViewNodeSorter = new NodeTreeComparer();
             _multiTree = nodeTree as MultiSelectTreeView;
 
@@ -123,24 +115,15 @@ namespace NBTExplorer.Controllers
             ShowVirtualRoot = true;
 
             //_rootData = new TagCompoundDataNode(new TagNodeCompound());
-            _rootData = new RootDataNode();
+            Root = new RootDataNode();
             RefreshRootNodes();
         }
 
-        public RootDataNode Root
-        {
-            get { return _rootData; }
-        }
+        public RootDataNode Root { get; }
 
-        public TreeView Tree
-        {
-            get { return _nodeTree; }
-        }
+        public TreeView Tree { get; }
 
-        public IconRegistry IconRegistry
-        {
-            get { return _iconRegistry; }
-        }
+        public IconRegistry IconRegistry { get; private set; }
 
         public ImageList IconList
         {
@@ -151,12 +134,12 @@ namespace NBTExplorer.Controllers
 
         public string VirtualRootDisplay
         {
-            get { return _rootData.NodeDisplay; }
+            get { return Root.NodeDisplay; }
             set
             {
-                _rootData.SetDisplayName(value);
-                if (ShowVirtualRoot && _nodeTree.Nodes.Count > 0)
-                    UpdateNodeText(_nodeTree.Nodes[0]);
+                Root.SetDisplayName(value);
+                if (ShowVirtualRoot && Tree.Nodes.Count > 0)
+                    UpdateNodeText(Tree.Nodes[0]);
             }
         }
 
@@ -194,7 +177,7 @@ namespace NBTExplorer.Controllers
                 if (_multiTree != null)
                     return _multiTree.SelectedNode;
                 else
-                    return _nodeTree.SelectedNode;
+                    return Tree.SelectedNode;
             }
         }
 
@@ -202,9 +185,8 @@ namespace NBTExplorer.Controllers
 
         public void Save ()
         {
-            foreach (TreeNode node in _nodeTree.Nodes) {
-                DataNode dataNode = node.Tag as DataNode;
-                if (dataNode != null)
+            foreach (TreeNode node in Tree.Nodes) {
+                if (node.Tag is DataNode dataNode)
                     dataNode.Save();
             }
 
@@ -213,14 +195,14 @@ namespace NBTExplorer.Controllers
 
         public int OpenPaths (string[] paths)
         {
-            _nodeTree.Nodes.Clear();
+            Tree.Nodes.Clear();
 
             int failCount = 0;
 
             foreach (string path in paths) {
                 if (Directory.Exists(path)) {
                     DirectoryDataNode node = new DirectoryDataNode(path);
-                    _nodeTree.Nodes.Add(CreateUnexpandedNode(node));
+                    Tree.Nodes.Add(CreateUnexpandedNode(node));
                 }
                 else if (File.Exists(path)) {
                     DataNode node = null;
@@ -232,14 +214,14 @@ namespace NBTExplorer.Controllers
                     if (node == null)
                         node = NbtFileDataNode.TryCreateFrom(path);
                     if (node != null)
-                        _nodeTree.Nodes.Add(CreateUnexpandedNode(node));
+                        Tree.Nodes.Add(CreateUnexpandedNode(node));
                     else
                         failCount++;
                 }
             }
 
-            if (_nodeTree.Nodes.Count > 0) {
-                _nodeTree.Nodes[0].Expand();
+            if (Tree.Nodes.Count > 0) {
+                Tree.Nodes[0].Expand();
             }
 
             OnSelectionInvalidated();
@@ -267,11 +249,11 @@ namespace NBTExplorer.Controllers
 
         public void CreateNode (TagType type)
         {
-            if (SelectedNode == null || _nodeTree.Nodes.Count == 0)
+            if (SelectedNode == null || Tree.Nodes.Count == 0)
                 return;
 
             if (SelectedNode == null)
-                CreateNode(_nodeTree.Nodes[0], type);
+                CreateNode(Tree.Nodes[0], type);
             else
                 CreateNode(SelectedNode, type);
         }
@@ -296,8 +278,7 @@ namespace NBTExplorer.Controllers
 
         private bool DeleteNode (IList<TreeNode> nodes)
         {
-            bool? elideChildren = null;
-            if (!CanOperateOnNodesEx(nodes, Predicates.DeleteNodePred, out elideChildren))
+            if (!CanOperateOnNodesEx(nodes, Predicates.DeleteNodePred, out bool? elideChildren))
                 return false;
 
             if (elideChildren == true)
@@ -337,8 +318,8 @@ namespace NBTExplorer.Controllers
                 }
             }
 
-            if (_nodeTree.SelectedNode == node) {
-                _nodeTree.SelectedNode = null;
+            if (Tree.SelectedNode == node) {
+                Tree.SelectedNode = null;
                 selectionModified = true;
             }
 
@@ -499,8 +480,7 @@ namespace NBTExplorer.Controllers
             if (node == null)
                 return;
 
-            DataNode datanode = node.Tag as DataNode;
-            if (datanode == null || !datanode.CanMoveNodeUp)
+            if (!(node.Tag is DataNode datanode) || !datanode.CanMoveNodeUp)
                 return;
 
             if (datanode.ChangeRelativePosition(-1)) {
@@ -514,8 +494,7 @@ namespace NBTExplorer.Controllers
             if (node == null)
                 return;
 
-            DataNode datanode = node.Tag as DataNode;
-            if (datanode == null || !datanode.CanMoveNodeDown)
+            if (!(node.Tag is DataNode datanode) || !datanode.CanMoveNodeDown)
                 return;
 
             if (datanode.ChangeRelativePosition(1)) {
@@ -601,7 +580,7 @@ namespace NBTExplorer.Controllers
 
             DataNode rootDataNode = hierarchy.Pop();
             TreeNode frontNode = null;
-            foreach (TreeNode child in _nodeTree.Nodes) {
+            foreach (TreeNode child in Tree.Nodes) {
                 if (child.Tag == rootDataNode)
                     frontNode = child;
             }
@@ -611,8 +590,7 @@ namespace NBTExplorer.Controllers
 
         private TreeNode FindFrontNode (DataNode node)
         {
-            Stack<DataNode> hierarchy;
-            TreeNode frontNode = GetRootFromDataNodePath(node, out hierarchy);
+            TreeNode frontNode = GetRootFromDataNodePath(node, out Stack<DataNode> hierarchy);
 
             if (frontNode == null)
                 return null;
@@ -637,8 +615,7 @@ namespace NBTExplorer.Controllers
 
         public void CollapseBelow (DataNode node)
         {
-            Stack<DataNode> hierarchy;
-            TreeNode frontNode = GetRootFromDataNodePath(node, out hierarchy);
+            TreeNode frontNode = GetRootFromDataNodePath(node, out Stack<DataNode> hierarchy);
 
             if (frontNode == null)
                 return;
@@ -666,7 +643,7 @@ namespace NBTExplorer.Controllers
                 _multiTree.SelectedNode = FindFrontNode(node);
             }
             else {
-                _nodeTree.SelectedNode = FindFrontNode(node);
+                Tree.SelectedNode = FindFrontNode(node);
             }
         }
 
@@ -680,26 +657,26 @@ namespace NBTExplorer.Controllers
         public void RefreshRootNodes ()
         {
             if (ShowVirtualRoot) {
-                _nodeTree.Nodes.Clear();
-                _nodeTree.Nodes.Add(CreateUnexpandedNode(_rootData));
+                Tree.Nodes.Clear();
+                Tree.Nodes.Add(CreateUnexpandedNode(Root));
                 return;
             }
 
-            if (_rootData.HasUnexpandedChildren)
-                _rootData.Expand();
+            if (Root.HasUnexpandedChildren)
+                Root.Expand();
 
             Dictionary<DataNode, TreeNode> currentNodes = new Dictionary<DataNode, TreeNode>();
-            foreach (TreeNode child in _nodeTree.Nodes) {
+            foreach (TreeNode child in Tree.Nodes) {
                 if (child.Tag is DataNode)
                     currentNodes.Add(child.Tag as DataNode, child);
             }
 
-            _nodeTree.Nodes.Clear();
-            foreach (DataNode child in _rootData.Nodes) {
+            Tree.Nodes.Clear();
+            foreach (DataNode child in Root.Nodes) {
                 if (!currentNodes.ContainsKey(child))
-                    _nodeTree.Nodes.Add(CreateUnexpandedNode(child));
+                    Tree.Nodes.Add(CreateUnexpandedNode(child));
                 else
-                    _nodeTree.Nodes.Add(currentNodes[child]);
+                    Tree.Nodes.Add(currentNodes[child]);
             }
 
             //if (_nodeTree.Nodes.Count == 0 && _rootData.HasUnexpandedChildren) {
@@ -741,28 +718,30 @@ namespace NBTExplorer.Controllers
 
         private void InitializeIconRegistry ()
         {
-            _iconRegistry = new IconRegistry();
-            _iconRegistry.DefaultIcon = 15;
+            IconRegistry = new IconRegistry
+            {
+                DefaultIcon = 15
+            };
 
-            _iconRegistry.Register(typeof(TagByteDataNode), 0);
-            _iconRegistry.Register(typeof(TagShortDataNode), 1);
-            _iconRegistry.Register(typeof(TagIntDataNode), 2);
-            _iconRegistry.Register(typeof(TagLongDataNode), 3);
-            _iconRegistry.Register(typeof(TagFloatDataNode), 4);
-            _iconRegistry.Register(typeof(TagDoubleDataNode), 5);
-            _iconRegistry.Register(typeof(TagByteArrayDataNode), 6);
-            _iconRegistry.Register(typeof(TagStringDataNode), 7);
-            _iconRegistry.Register(typeof(TagListDataNode), 8);
-            _iconRegistry.Register(typeof(TagCompoundDataNode), 9);
-            _iconRegistry.Register(typeof(RegionChunkDataNode), 9);
-            _iconRegistry.Register(typeof(DirectoryDataNode), 10);
-            _iconRegistry.Register(typeof(RegionFileDataNode), 11);
-            _iconRegistry.Register(typeof(CubicRegionDataNode), 11);
-            _iconRegistry.Register(typeof(NbtFileDataNode), 12);
-            _iconRegistry.Register(typeof(TagIntArrayDataNode), 14);
-            _iconRegistry.Register(typeof(TagShortArrayDataNode), 16);
-            _iconRegistry.Register(typeof(TagLongArrayDataNode), 17);
-            _iconRegistry.Register(typeof(RootDataNode), 18);
+            IconRegistry.Register(typeof(TagByteDataNode), 0);
+            IconRegistry.Register(typeof(TagShortDataNode), 1);
+            IconRegistry.Register(typeof(TagIntDataNode), 2);
+            IconRegistry.Register(typeof(TagLongDataNode), 3);
+            IconRegistry.Register(typeof(TagFloatDataNode), 4);
+            IconRegistry.Register(typeof(TagDoubleDataNode), 5);
+            IconRegistry.Register(typeof(TagByteArrayDataNode), 6);
+            IconRegistry.Register(typeof(TagStringDataNode), 7);
+            IconRegistry.Register(typeof(TagListDataNode), 8);
+            IconRegistry.Register(typeof(TagCompoundDataNode), 9);
+            IconRegistry.Register(typeof(RegionChunkDataNode), 9);
+            IconRegistry.Register(typeof(DirectoryDataNode), 10);
+            IconRegistry.Register(typeof(RegionFileDataNode), 11);
+            IconRegistry.Register(typeof(CubicRegionDataNode), 11);
+            IconRegistry.Register(typeof(NbtFileDataNode), 12);
+            IconRegistry.Register(typeof(TagIntArrayDataNode), 14);
+            IconRegistry.Register(typeof(TagShortArrayDataNode), 16);
+            IconRegistry.Register(typeof(TagLongArrayDataNode), 17);
+            IconRegistry.Register(typeof(RootDataNode), 18);
         }
 
         private void UpdateNodeText (TreeNode node)
@@ -776,9 +755,8 @@ namespace NBTExplorer.Controllers
 
         public bool CheckModifications ()
         {
-            foreach (TreeNode node in _nodeTree.Nodes) {
-                DataNode dataNode = node.Tag as DataNode;
-                if (dataNode != null && dataNode.IsModified)
+            foreach (TreeNode node in Tree.Nodes) {
+                if (node.Tag is DataNode dataNode && dataNode.IsModified)
                     return true;
             }
 
@@ -787,8 +765,10 @@ namespace NBTExplorer.Controllers
 
         private TreeNode CreateUnexpandedNode (DataNode node)
         {
-            TreeNode frontNode = new TreeNode(node.NodeDisplay);
-            frontNode.ImageIndex = _iconRegistry.Lookup(node.GetType());
+            TreeNode frontNode = new TreeNode(node.NodeDisplay)
+            {
+                ImageIndex = IconRegistry.Lookup(node.GetType())
+            };
             frontNode.SelectedImageIndex = frontNode.ImageIndex;
             frontNode.Tag = node;
             //frontNode.ContextMenuStrip = BuildNodeContextMenu(node);
@@ -1053,13 +1033,12 @@ namespace NBTExplorer.Controllers
             if (_multiTree != null)
                 return CanOperateOnNodes(_multiTree.SelectedNodes, pred);
             else
-                return CanOperateOnNodes(new List<TreeNode>() { _nodeTree.SelectedNode }, pred);
+                return CanOperateOnNodes(new List<TreeNode>() { Tree.SelectedNode }, pred);
         }
 
         private bool CanOperateOnNodes (IList<TreeNode> nodes, DataNodePredicate pred)
         {
-            bool? elideChildren = null;
-            return CanOperateOnNodesEx(nodes, pred, out elideChildren);
+            return CanOperateOnNodesEx(nodes, pred, out bool? elideChildren);
         }
 
         private bool CanOperateOnNodesEx (IList<TreeNode> nodes, DataNodePredicate pred, out bool? elideChildren)
@@ -1072,8 +1051,7 @@ namespace NBTExplorer.Controllers
                     return false;
 
                 DataNode dataNode = node.Tag as DataNode;
-                GroupCapabilities dataCaps;
-                if (!pred(dataNode, out dataCaps))
+                if (!pred(dataNode, out GroupCapabilities dataCaps))
                     return false;
 
                 caps &= dataCaps;

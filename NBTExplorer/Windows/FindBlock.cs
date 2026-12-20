@@ -1,9 +1,4 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Text;
 using System.Windows.Forms;
 using NBTExplorer.Model;
 
@@ -85,8 +80,7 @@ namespace NBTExplorer.Windows
             else if (node is RegionFileDataNode) {
                 RegionFileDataNode regionNode = node as RegionFileDataNode;
 
-                int rx, rz;
-                if (!RegionFileDataNode.RegionCoordinates(regionNode.NodePathName, out rx, out rz))
+                if (!RegionFileDataNode.RegionCoordinates(regionNode.NodePathName, out int rx, out int rz))
                     return null;
                 if (rx != _groupX.Region.Value || rz != _groupZ.Region.Value)
                     return null;
@@ -264,8 +258,7 @@ namespace NBTExplorer.Windows
 
         private int? ParseInt (string value)
         {
-            int parsedValue;
-            if (int.TryParse(value, out parsedValue))
+            if (int.TryParse(value, out int parsedValue))
                 return parsedValue;
             else
                 return null;

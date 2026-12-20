@@ -9,7 +9,7 @@ namespace NBTExplorer.Model
 {
     public class RegionFileDataNode : DataNode
     {
-        private string _path;
+        private readonly string _path;
         private RegionFile _region;
         private List<RegionKey> _deleteQueue = new List<RegionKey>();
 

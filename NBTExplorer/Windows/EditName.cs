@@ -7,35 +7,26 @@ namespace NBTExplorer.Windows
     public partial class EditName : Form
     {
         private string _originalName;
-        private string _name;
 
-        private List<string> _invalidNames = new List<string>();
-
-        public EditName (String name)
+        public EditName (string name)
         {
             InitializeComponent();
 
             _originalName = name;
-            _name = name;
+            TagName = name;
 
-            _nameField.Text = _name;
+            _nameField.Text = TagName;
         }
 
-        public String TagName
-        {
-            get { return _name; }
-        }
+        public string TagName { get; private set; }
 
-        public List<string> InvalidNames
-        {
-            get { return _invalidNames; }
-        }
+        public List<string> InvalidNames { get; } = new List<string>();
 
         public bool AllowEmpty { get; set; }
 
         public bool IsModified
         {
-            get { return _name != _originalName; }
+            get { return TagName != _originalName; }
         }
 
         private void Apply ()
@@ -54,17 +45,17 @@ namespace NBTExplorer.Windows
         private bool ValidateNameInput ()
         {
             string text = _nameField.Text.Trim();
-            if (String.IsNullOrEmpty(text) && !AllowEmpty) {
+            if (string.IsNullOrEmpty(text) && !AllowEmpty) {
                 MessageBox.Show(Properties.Resources.EditNameErrorEmptyName);
                 return false;
             }
 
-            if (text != _originalName && _invalidNames.Contains(text)) {
+            if (text != _originalName && InvalidNames.Contains(text)) {
                 MessageBox.Show(Properties.Resources.EditNameErrorDuplicateName);
                 return false;
             }
 
-            _name = _nameField.Text.Trim();
+            TagName = _nameField.Text.Trim();
             return true;
         }
 
