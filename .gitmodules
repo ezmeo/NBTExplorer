@@ -1,3 +1,4 @@
 [submodule "Substrate"]
 	path = Substrate
 	url = https://github.com/ezmeo/Substrate.git
+    branch = netfx
