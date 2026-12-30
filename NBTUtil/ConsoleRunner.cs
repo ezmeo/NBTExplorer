@@ -28,11 +28,10 @@ namespace NBTUtil
 
             if (_options.Command == ConsoleCommand.Help)
                 return PrintHelp();
-
-            if (_options.Path == null)
-                return PrintUsage(Properties.Resources.ErrorNoPath);
             if (!_commandTable.ContainsKey(_options.Command))
                 return PrintUsage(Properties.Resources.ErrorNoCommand);
+            if (_options.Path == null)
+                return PrintUsage(Properties.Resources.ErrorNoPath);
 
             ConsoleOperation op = _commandTable[_options.Command];
             if (!op.OptionsValid(_options))
