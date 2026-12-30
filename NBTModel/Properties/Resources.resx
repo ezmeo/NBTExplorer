@@ -135,17 +135,32 @@
   <data name="NumericOperatorAny" xml:space="preserve">
     <value>ANY</value>
   </data>
+  <data name="NumericOperatorAnyDisp" xml:space="preserve">
+    <value>Any</value>
+  </data>
   <data name="NumericOperatorEqual" xml:space="preserve">
     <value>=</value>
+  </data>
+  <data name="NumericOperatorEqualDisp" xml:space="preserve">
+    <value>Equals</value>
   </data>
   <data name="NumericOperatorGreaterThan" xml:space="preserve">
     <value>&gt;</value>
   </data>
+  <data name="NumericOperatorGreaterThanDisp" xml:space="preserve">
+    <value>Is Greater Than</value>
+  </data>
   <data name="NumericOperatorLessThan" xml:space="preserve">
     <value>&lt;</value>
   </data>
+  <data name="NumericOperatorLessThanDisp" xml:space="preserve">
+    <value>Is Less Than</value>
+  </data>
   <data name="NumericOperatorNotEqual" xml:space="preserve">
     <value>!=</value>
+  </data>
+  <data name="NumericOperatorNotEqualDisp" xml:space="preserve">
+    <value>Does not Equal</value>
   </data>
   <data name="RegionChunkInfo" xml:space="preserve">
     <value>Chunk [{0}, {1}] {2}</value>
@@ -159,22 +174,43 @@
   <data name="StringOperatorAny" xml:space="preserve">
     <value>ANY</value>
   </data>
+  <data name="StringOperatorAnyDisp" xml:space="preserve">
+    <value>Any</value>
+  </data>
   <data name="StringOperatorContain" xml:space="preserve">
+    <value>Contains</value>
+  </data>
+  <data name="StringOperatorContainDisp" xml:space="preserve">
     <value>Contains</value>
   </data>
   <data name="StringOperatorEndWith" xml:space="preserve">
     <value>Ends with</value>
   </data>
+  <data name="StringOperatorEndWithDisp" xml:space="preserve">
+    <value>Ends with</value>
+  </data>
   <data name="StringOperatorEqual" xml:space="preserve">
     <value>=</value>
   </data>
+  <data name="StringOperatorEqualDisp" xml:space="preserve">
+    <value>Equals</value>
+  </data>
   <data name="StringOperatorNotContain" xml:space="preserve">
+    <value>Does not Contain</value>
+  </data>
+  <data name="StringOperatorNotContainDisp" xml:space="preserve">
     <value>Does not Contain</value>
   </data>
   <data name="StringOperatorNotEqual" xml:space="preserve">
     <value>!=</value>
   </data>
+  <data name="StringOperatorNotEqualDisp" xml:space="preserve">
+    <value>Does not Equal</value>
+  </data>
   <data name="StringOperatorStartWith" xml:space="preserve">
+    <value>Begins with</value>
+  </data>
+  <data name="StringOperatorStartWithDisp" xml:space="preserve">
     <value>Begins with</value>
   </data>
   <data name="SuffixByteFew" xml:space="preserve">
@@ -276,10 +312,19 @@
   <data name="WildcardOperatorAny" xml:space="preserve">
     <value>ANY</value>
   </data>
+  <data name="WildcardOperatorAnyDisp" xml:space="preserve">
+    <value>Any</value>
+  </data>
   <data name="WildcardOperatorEqual" xml:space="preserve">
     <value>=</value>
   </data>
+  <data name="WildcardOperatorEqualDisp" xml:space="preserve">
+    <value>Equals</value>
+  </data>
   <data name="WildcardOperatorNotEqual" xml:space="preserve">
     <value>!=</value>
+  </data>
+  <data name="WildcardOperatorNotEqualDisp" xml:space="preserve">
+    <value>Does not Equal</value>
   </data>
 </root>

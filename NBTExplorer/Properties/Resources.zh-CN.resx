@@ -227,7 +227,7 @@
     <value>错误：输入的名称与现有的重复。</value>
   </data>
   <data name="EditNameErrorEmptyName" xml:space="preserve">
-    <value>你必须输入一个非空的名称。</value>
+    <value>错误：你必须输入一个非空的名称。</value>
   </data>
   <data name="EditValueErrorFormat" xml:space="preserve">
     <value>对于给定的类型，输入的值格式错误。</value>
@@ -245,7 +245,7 @@
     <value>搜索完毕</value>
   </data>
   <data name="FindReplaceReplacementRoot" xml:space="preserve">
-    <value>更换的标签</value>
+    <value>新标签</value>
   </data>
   <data name="StringRuleFormErrorEmptyName" xml:space="preserve">
     <value>规则缺少名称</value>

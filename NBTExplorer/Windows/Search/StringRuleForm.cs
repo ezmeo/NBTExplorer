@@ -1,22 +1,18 @@
-﻿using System;
+﻿using NBTExplorer.Model.Search;
+using System;
 using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Text;
 using System.Windows.Forms;
-using NBTExplorer.Model.Search;
 
 namespace NBTExplorer.Windows.Search
 {
     public partial class StringRuleForm : Form
     {
-        public StringRuleForm (Dictionary<StringOperator, string> operators)
+        public StringRuleForm (Dictionary<StringOperator, string[]> operators)
         {
             InitializeComponent();
 
             foreach (var op in operators)
-                _selectOperator.Items.Add(op.Key);
+                _selectOperator.Items.Add(op.Value[1]);
 
             _selectOperator.SelectedIndex = 0;
         }
@@ -41,8 +37,8 @@ namespace NBTExplorer.Windows.Search
 
         public StringOperator Operator
         {
-            get { return (StringOperator)_selectOperator.SelectedItem; }
-            set { _selectOperator.SelectedItem = value; }
+            get { return (StringOperator)_selectOperator.SelectedIndex; }
+            set { _selectOperator.SelectedIndex = (int)value; }
         }
 
         private void _buttonOK_Click (object sender, EventArgs e)

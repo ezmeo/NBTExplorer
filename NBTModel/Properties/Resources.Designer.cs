@@ -115,11 +115,29 @@ namespace NBTExplorer.Model.Properties {
         }
         
         /// <summary>
+        ///   查找类似 Any 的本地化字符串。
+        /// </summary>
+        internal static string NumericOperatorAnyDisp {
+            get {
+                return ResourceManager.GetString("NumericOperatorAnyDisp", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   查找类似 = 的本地化字符串。
         /// </summary>
         internal static string NumericOperatorEqual {
             get {
                 return ResourceManager.GetString("NumericOperatorEqual", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Equals 的本地化字符串。
+        /// </summary>
+        internal static string NumericOperatorEqualDisp {
+            get {
+                return ResourceManager.GetString("NumericOperatorEqualDisp", resourceCulture);
             }
         }
         
@@ -133,6 +151,15 @@ namespace NBTExplorer.Model.Properties {
         }
         
         /// <summary>
+        ///   查找类似 Is Greater Than 的本地化字符串。
+        /// </summary>
+        internal static string NumericOperatorGreaterThanDisp {
+            get {
+                return ResourceManager.GetString("NumericOperatorGreaterThanDisp", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   查找类似 &lt; 的本地化字符串。
         /// </summary>
         internal static string NumericOperatorLessThan {
@@ -142,11 +169,29 @@ namespace NBTExplorer.Model.Properties {
         }
         
         /// <summary>
+        ///   查找类似 Is Less Than 的本地化字符串。
+        /// </summary>
+        internal static string NumericOperatorLessThanDisp {
+            get {
+                return ResourceManager.GetString("NumericOperatorLessThanDisp", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   查找类似 != 的本地化字符串。
         /// </summary>
         internal static string NumericOperatorNotEqual {
             get {
                 return ResourceManager.GetString("NumericOperatorNotEqual", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Does not Equal 的本地化字符串。
+        /// </summary>
+        internal static string NumericOperatorNotEqualDisp {
+            get {
+                return ResourceManager.GetString("NumericOperatorNotEqualDisp", resourceCulture);
             }
         }
         
@@ -187,11 +232,29 @@ namespace NBTExplorer.Model.Properties {
         }
         
         /// <summary>
+        ///   查找类似 Any 的本地化字符串。
+        /// </summary>
+        internal static string StringOperatorAnyDisp {
+            get {
+                return ResourceManager.GetString("StringOperatorAnyDisp", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   查找类似 Contains 的本地化字符串。
         /// </summary>
         internal static string StringOperatorContain {
             get {
                 return ResourceManager.GetString("StringOperatorContain", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Contains 的本地化字符串。
+        /// </summary>
+        internal static string StringOperatorContainDisp {
+            get {
+                return ResourceManager.GetString("StringOperatorContainDisp", resourceCulture);
             }
         }
         
@@ -205,11 +268,29 @@ namespace NBTExplorer.Model.Properties {
         }
         
         /// <summary>
+        ///   查找类似 Ends with 的本地化字符串。
+        /// </summary>
+        internal static string StringOperatorEndWithDisp {
+            get {
+                return ResourceManager.GetString("StringOperatorEndWithDisp", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   查找类似 = 的本地化字符串。
         /// </summary>
         internal static string StringOperatorEqual {
             get {
                 return ResourceManager.GetString("StringOperatorEqual", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Equals 的本地化字符串。
+        /// </summary>
+        internal static string StringOperatorEqualDisp {
+            get {
+                return ResourceManager.GetString("StringOperatorEqualDisp", resourceCulture);
             }
         }
         
@@ -223,6 +304,15 @@ namespace NBTExplorer.Model.Properties {
         }
         
         /// <summary>
+        ///   查找类似 Does not Contain 的本地化字符串。
+        /// </summary>
+        internal static string StringOperatorNotContainDisp {
+            get {
+                return ResourceManager.GetString("StringOperatorNotContainDisp", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   查找类似 != 的本地化字符串。
         /// </summary>
         internal static string StringOperatorNotEqual {
@@ -232,11 +322,29 @@ namespace NBTExplorer.Model.Properties {
         }
         
         /// <summary>
+        ///   查找类似 Does not Equal 的本地化字符串。
+        /// </summary>
+        internal static string StringOperatorNotEqualDisp {
+            get {
+                return ResourceManager.GetString("StringOperatorNotEqualDisp", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   查找类似 Begins with 的本地化字符串。
         /// </summary>
         internal static string StringOperatorStartWith {
             get {
                 return ResourceManager.GetString("StringOperatorStartWith", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Begins with 的本地化字符串。
+        /// </summary>
+        internal static string StringOperatorStartWithDisp {
+            get {
+                return ResourceManager.GetString("StringOperatorStartWithDisp", resourceCulture);
             }
         }
         
@@ -538,6 +646,15 @@ namespace NBTExplorer.Model.Properties {
         }
         
         /// <summary>
+        ///   查找类似 Any 的本地化字符串。
+        /// </summary>
+        internal static string WildcardOperatorAnyDisp {
+            get {
+                return ResourceManager.GetString("WildcardOperatorAnyDisp", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   查找类似 = 的本地化字符串。
         /// </summary>
         internal static string WildcardOperatorEqual {
@@ -547,11 +664,29 @@ namespace NBTExplorer.Model.Properties {
         }
         
         /// <summary>
+        ///   查找类似 Equals 的本地化字符串。
+        /// </summary>
+        internal static string WildcardOperatorEqualDisp {
+            get {
+                return ResourceManager.GetString("WildcardOperatorEqualDisp", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   查找类似 != 的本地化字符串。
         /// </summary>
         internal static string WildcardOperatorNotEqual {
             get {
                 return ResourceManager.GetString("WildcardOperatorNotEqual", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Does not Equal 的本地化字符串。
+        /// </summary>
+        internal static string WildcardOperatorNotEqualDisp {
+            get {
+                return ResourceManager.GetString("WildcardOperatorNotEqualDisp", resourceCulture);
             }
         }
     }

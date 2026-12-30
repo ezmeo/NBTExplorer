@@ -32,28 +32,28 @@ namespace NBTExplorer.Model.Search
 
     public abstract class SearchRule
     {
-        public static readonly Dictionary<NumericOperator, string> NumericOpStrings = new Dictionary<NumericOperator, string>() {
-            { NumericOperator.Equals, Properties.Resources.NumericOperatorEqual },
-            { NumericOperator.NotEquals, Properties.Resources.NumericOperatorNotEqual },
-            { NumericOperator.GreaterThan, Properties.Resources.NumericOperatorGreaterThan },
-            { NumericOperator.LessThan, Properties.Resources.NumericOperatorLessThan },
-            { NumericOperator.Any, Properties.Resources.NumericOperatorAny },
+        public static readonly Dictionary<NumericOperator, string[]> NumericOpStrings = new Dictionary<NumericOperator, string[]>() {
+            { NumericOperator.Equals, new string[]{Properties.Resources.NumericOperatorEqual, Properties.Resources.NumericOperatorEqualDisp } },
+            { NumericOperator.NotEquals, new string[]{Properties.Resources.NumericOperatorNotEqual, Properties.Resources.NumericOperatorNotEqualDisp } },
+            { NumericOperator.GreaterThan, new string[]{Properties.Resources.NumericOperatorGreaterThan, Properties.Resources.NumericOperatorGreaterThanDisp } },
+            { NumericOperator.LessThan, new string[]{Properties.Resources.NumericOperatorLessThan, Properties.Resources.NumericOperatorLessThanDisp } },
+            { NumericOperator.Any, new string[]{Properties.Resources.NumericOperatorAny, Properties.Resources.NumericOperatorAnyDisp } },
         };
 
-        public static readonly Dictionary<StringOperator, string> StringOpStrings = new Dictionary<StringOperator, string>() {
-            { StringOperator.Equals, Properties.Resources.StringOperatorEqual },
-            { StringOperator.NotEquals, Properties.Resources.StringOperatorNotEqual },
-            { StringOperator.Contains, Properties.Resources.StringOperatorContain },
-            { StringOperator.NotContains, Properties.Resources.StringOperatorNotContain },
-            { StringOperator.StartsWith, Properties.Resources.StringOperatorStartWith },
-            { StringOperator.EndsWith, Properties.Resources.StringOperatorEndWith },
-            { StringOperator.Any, Properties.Resources.StringOperatorAny },
+        public static readonly Dictionary<StringOperator, string[]> StringOpStrings = new Dictionary<StringOperator, string[]>() {
+            { StringOperator.Equals, new string[]{Properties.Resources.StringOperatorEqual, Properties.Resources.StringOperatorEqualDisp } },
+            { StringOperator.NotEquals, new string[]{Properties.Resources.StringOperatorNotEqual, Properties.Resources.StringOperatorNotEqualDisp } },
+            { StringOperator.Contains, new string[]{Properties.Resources.StringOperatorContain, Properties.Resources.StringOperatorContainDisp } },
+            { StringOperator.NotContains, new string[]{Properties.Resources.StringOperatorNotContain, Properties.Resources.StringOperatorNotContainDisp } },
+            { StringOperator.StartsWith, new string[]{Properties.Resources.StringOperatorStartWith, Properties.Resources.StringOperatorStartWithDisp } },
+            { StringOperator.EndsWith, new string[]{Properties.Resources.StringOperatorEndWith, Properties.Resources.StringOperatorEndWithDisp } },
+            { StringOperator.Any, new string[]{Properties.Resources.StringOperatorAny, Properties.Resources.StringOperatorAnyDisp } },
         };
 
-        public static readonly Dictionary<WildcardOperator, string> WildcardOpStrings = new Dictionary<WildcardOperator, string>() {
-            { WildcardOperator.Equals, Properties.Resources.WildcardOperatorEqual },
-            { WildcardOperator.NotEquals, Properties.Resources.WildcardOperatorNotEqual },
-            { WildcardOperator.Any, Properties.Resources.WildcardOperatorAny },
+        public static readonly Dictionary<WildcardOperator, string[]> WildcardOpStrings = new Dictionary<WildcardOperator, string[]>() {
+            { WildcardOperator.Equals, new string[]{ Properties.Resources.WildcardOperatorEqual, Properties.Resources.WildcardOperatorEqualDisp } },
+            { WildcardOperator.NotEquals, new string[]{ Properties.Resources.WildcardOperatorNotEqual, Properties.Resources.WildcardOperatorNotEqualDisp } },
+            { WildcardOperator.Any, new string[]{ Properties.Resources.WildcardOperatorAny, Properties.Resources.WildcardOperatorAnyDisp } },
         };
 
         public abstract string NodeDisplay { get; }
@@ -159,7 +159,7 @@ namespace NBTExplorer.Model.Search
 
         public override string NodeDisplay
         {
-            get { return string.Format("{0} {1} {2}", Name, NumericOpStrings[Operator], Operator != NumericOperator.Any ? Value.ToString() : ""); }
+            get { return string.Format("{0}: {1} {2}", Name, NumericOpStrings[Operator][0], Operator != NumericOperator.Any ? Value.ToString() : ""); }
         }
 
         public override bool Matches (TagCompoundDataNode container, List<TagDataNode> matchedNodes)
@@ -220,7 +220,7 @@ namespace NBTExplorer.Model.Search
 
         public override string NodeDisplay
         {
-            get { return string.Format("{0} {1} {2}", Name, NumericOpStrings[Operator], Operator != NumericOperator.Any ? Value.ToString() : ""); }
+            get { return string.Format("{0}: {1} {2}", Name, NumericOpStrings[Operator][0], Operator != NumericOperator.Any ? Value.ToString() : ""); }
         }
 
         public override bool Matches (TagCompoundDataNode container, List<TagDataNode> matchedNodes)
@@ -274,7 +274,7 @@ namespace NBTExplorer.Model.Search
 
         public override string NodeDisplay
         {
-            get { return string.Format("{0} {1} {2}", Name, StringOpStrings[Operator], Operator != StringOperator.Any ? '"' + Value + '"' : ""); }
+            get { return string.Format("{0}: {1} {2}", Name, StringOpStrings[Operator][0], Operator != StringOperator.Any ? '"' + Value + '"' : ""); }
         }
 
         public override bool Matches (TagCompoundDataNode container, List<TagDataNode> matchedNodes)
@@ -331,7 +331,7 @@ namespace NBTExplorer.Model.Search
 
         public override string NodeDisplay
         {
-            get { return string.Format("{0} {1} {2}", Name, WildcardOpStrings[Operator], Operator != WildcardOperator.Any ? Value : ""); }
+            get { return string.Format("{0}: {1} {2}", Name, WildcardOpStrings[Operator][0], Operator != WildcardOperator.Any ? Value : ""); }
         }
 
         public override bool Matches (TagCompoundDataNode container, List<TagDataNode> matchedNodes)

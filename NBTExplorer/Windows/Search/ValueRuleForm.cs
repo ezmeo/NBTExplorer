@@ -1,18 +1,18 @@
-﻿using System;
+﻿using NBTExplorer.Model.Search;
+using System;
 using System.Collections.Generic;
 using System.Windows.Forms;
-using NBTExplorer.Model.Search;
 
 namespace NBTExplorer.Windows.Search
 {
     public partial class ValueRuleForm : Form
     {
-        public ValueRuleForm (Dictionary<NumericOperator, string> operators)
+        public ValueRuleForm (Dictionary<NumericOperator, string[]> operators)
         {
             InitializeComponent();
 
             foreach (var op in operators)
-                _selectOperator.Items.Add(op.Key);
+                _selectOperator.Items.Add(op.Value[1]);
 
             _selectOperator.SelectedIndex = 0;
         }
@@ -62,8 +62,8 @@ namespace NBTExplorer.Windows.Search
 
         public NumericOperator Operator
         {
-            get { return (NumericOperator)_selectOperator.SelectedItem; }
-            set { _selectOperator.SelectedItem = value; }
+            get { return (NumericOperator)_selectOperator.SelectedIndex; }
+            set { _selectOperator.SelectedIndex = (int)value; }
         }
 
         private void _buttonOK_Click (object sender, EventArgs e)
