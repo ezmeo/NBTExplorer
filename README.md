@@ -16,7 +16,7 @@ NBTExplorer is an open-source NBT editor for all common sources of NBT data. It 
 NBTExplorer supports reading and writing the following formats:
 
 * Standard NBT files (e.g. level.dat)
-* Schematic files (\*.schematic, \*.nbt)
+* Schematic files (\*.schematic, \*.litematic, \*.nbt)
 * Uncompressed NBT files (e.g. idcounts.dat)
 * Minecraft MCRegion region files (\*.mcr)
 * Minecraft Anvil region files (\*.mca)

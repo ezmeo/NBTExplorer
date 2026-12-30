@@ -16,7 +16,7 @@ NBTExplorer 是一个可用于所有常规 NBT 数据源的开源 NBT 编辑器�
 NBTExplorer 支持读写下列格式：
 
 * 标准 NBT 文件（如 level.dat）
-* 投影文件（\*.schematic、\*.nbt）
+* 投影文件（\*.schematic、\*.litematic、\*.nbt）
 * 未压缩的 NBT 文件（如 idcounts.dat）
 * Minecraft MCRegion 区域文件（\*.mcr）
 * Minecraft Anvil 区域文件（\*.mca）
