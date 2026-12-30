@@ -1,6 +1,6 @@
-﻿using System;
+﻿using NBTExplorer.Model;
+using System;
 using System.Windows.Forms;
-using NBTExplorer.Model;
 
 namespace NBTExplorer.Windows
 {

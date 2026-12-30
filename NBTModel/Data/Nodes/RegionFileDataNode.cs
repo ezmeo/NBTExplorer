@@ -1,9 +1,8 @@
-﻿using System.IO;
-using System.Text.RegularExpressions;
+﻿using NBTModel.Interop;
 using Substrate.Core;
 using System.Collections.Generic;
-using NBTModel.Interop;
-using System;
+using System.IO;
+using System.Text.RegularExpressions;
 
 namespace NBTExplorer.Model
 {
@@ -88,7 +87,7 @@ namespace NBTExplorer.Model
                     }
                 }
             }
-            catch (Exception e) {
+            catch {
                 FormRegistry.MessageBox?.Invoke(Properties.Resources.ErrorInvalidRegionFile);
             }
         }

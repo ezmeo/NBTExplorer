@@ -1,9 +1,9 @@
-﻿using System;
+﻿using NBTExplorer.Model;
+using NBTExplorer.Windows;
+using System;
 using System.Collections.Generic;
 using System.Drawing;
 using System.Windows.Forms;
-using NBTExplorer.Model;
-using NBTExplorer.Windows;
 
 namespace NBTExplorer.Controllers
 {

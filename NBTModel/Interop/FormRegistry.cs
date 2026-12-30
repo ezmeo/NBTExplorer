@@ -1,6 +1,6 @@
-﻿using System;
+﻿using Substrate.Nbt;
+using System;
 using System.Collections.Generic;
-using Substrate.Nbt;
 
 namespace NBTModel.Interop
 {

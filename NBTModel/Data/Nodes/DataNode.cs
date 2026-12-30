@@ -45,34 +45,22 @@ namespace NBTExplorer.Model
 
     public class DataNode
     {
-        private DataNode _parent;
-        private DataNodeCollection _children;
-
-        private bool _expanded;
-
         private bool _dataModified;
         private bool _childModified;
 
         public DataNode ()
         {
-            _children = new DataNodeCollection(this);
+            Nodes = new DataNodeCollection(this);
         }
 
-        public DataNode Parent
-        {
-            get { return _parent; }
-            internal set { _parent = value; }
-        }
+        public DataNode Parent { get; internal set; }
 
         public DataNode Root
         {
-            get { return (_parent == null) ? this : _parent.Root; }
+            get { return (Parent == null) ? this : Parent.Root; }
         }
 
-        public DataNodeCollection Nodes
-        {
-            get { return _children; }
-        }
+        public DataNodeCollection Nodes { get; }
 
         public bool IsModified
         {
@@ -120,11 +108,7 @@ namespace NBTExplorer.Model
                 Parent.CalculateChildModifiedState();
         }
 
-        public bool IsExpanded
-        {
-            get { return _expanded; }
-            private set { _expanded = value; }
-        }
+        public bool IsExpanded { get; private set; }
 
         public void Expand ()
         {

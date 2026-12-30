@@ -1,13 +1,13 @@
 using System;
-using System.IO;
 using System.Collections;
+using System.IO;
 
 namespace Be.Windows.Forms
 {
-	/// <summary>
-	/// Byte provider for (big) files.
-	/// </summary>
-	public class FileByteProvider : IByteProvider, IDisposable
+    /// <summary>
+    /// Byte provider for (big) files.
+    /// </summary>
+    public class FileByteProvider : IByteProvider, IDisposable
 	{
 		#region WriteCollection class
 		/// <summary>
@@ -20,7 +20,7 @@ namespace Be.Windows.Forms
 			/// </summary>
 			public byte this[long index]
 			{
-				get { return (byte)this.Dictionary[index]; }
+				get { return (byte)Dictionary[index]; }
 				set { Dictionary[index] = value; }
 			}
 
@@ -53,18 +53,15 @@ namespace Be.Windows.Forms
 		/// </summary>
 		WriteCollection _writes = new WriteCollection();
 
-		/// <summary>
-		/// Contains the file name.
-		/// </summary>
-		string _fileName;
-		/// <summary>
-		/// Contains the file stream.
-		/// </summary>
-		FileStream _fileStream;
+        /// <summary>
+        /// Contains the file stream.
+        /// </summary>
+        FileStream _fileStream;
+
         /// <summary>
         /// Read-only access.
         /// </summary>
-        bool _readOnly;
+        readonly bool _readOnly;
 
 		/// <summary>
 		/// Initializes a new instance of the FileByteProvider class.
@@ -72,7 +69,7 @@ namespace Be.Windows.Forms
 		/// <param name="fileName"></param>
 		public FileByteProvider(string fileName)
 		{
-			_fileName = fileName;
+			FileName = fileName;
 
             try
             {
@@ -108,23 +105,19 @@ namespace Be.Windows.Forms
 		/// <remarks>Never used.</remarks>
 		void OnChanged(EventArgs e)
 		{
-			if(Changed != null)
-				Changed(this, e);
-		}
+            Changed?.Invoke(this, e);
+        }
 
-		/// <summary>
-		/// Gets the name of the file the byte provider is using.
-		/// </summary>
-		public string FileName
-		{
-			get { return _fileName; }
-		}
+        /// <summary>
+        /// Gets the name of the file the byte provider is using.
+        /// </summary>
+        public string FileName { get; private set; }
 
-		/// <summary>
-		/// Returns a value if there are some changes.
-		/// </summary>
-		/// <returns>true, if there are some changes</returns>
-		public bool HasChanges()
+        /// <summary>
+        /// Returns a value if there are some changes.
+        /// </summary>
+        /// <returns>true, if there are some changes</returns>
+        public bool HasChanges()
 		{ 
 			return (_writes.Count > 0); 
 		}
@@ -134,7 +127,7 @@ namespace Be.Windows.Forms
 		/// </summary>
 		public void ApplyChanges()
 		{
-            if (this._readOnly)
+            if (_readOnly)
             {
                 throw new Exception("File is in read-only mode.");
             }
@@ -174,8 +167,7 @@ namespace Be.Windows.Forms
         /// <param name="e">Event Args</param>
         protected virtual void OnLengthChanged (EventArgs e)
         {
-            if (LengthChanged != null)
-                LengthChanged(this, e);
+            LengthChanged?.Invoke(this, e);
         }
 
 		/// <summary>
@@ -268,7 +260,7 @@ namespace Be.Windows.Forms
 		{
 			if(_fileStream != null)
 			{
-				_fileName = null;
+				FileName = null;
 
 				_fileStream.Close();
 				_fileStream = null;

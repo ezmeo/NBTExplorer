@@ -1,10 +1,10 @@
-﻿using System.IO;
-using System.Text.RegularExpressions;
+﻿using NBTModel.Interop;
 using Substrate.Core;
 using Substrate.Nbt;
-using System.Collections.Generic;
 using System;
-using NBTModel.Interop;
+using System.Collections.Generic;
+using System.IO;
+using System.Text.RegularExpressions;
 
 namespace NBTExplorer.Model
 {
@@ -223,7 +223,7 @@ namespace NBTExplorer.Model
                 return false;
 
             string name = clipboard.Name;
-            if (String.IsNullOrEmpty(name))
+            if (string.IsNullOrEmpty(name))
                 name = "UNNAMED";
 
             AddTag(clipboard.Node, MakeUniqueName(name));

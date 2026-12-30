@@ -1,19 +1,18 @@
 using System;
-using System.Drawing;
-using System.Windows.Forms;
-using System.Runtime.InteropServices;
-using System.ComponentModel;
-using System.Security.Permissions;
-using System.Windows.Forms.VisualStyles;
-using System.Text;
 using System.Collections.Generic;
+using System.ComponentModel;
+using System.Drawing;
+using System.Security.Permissions;
+using System.Text;
+using System.Windows.Forms;
+using System.Windows.Forms.VisualStyles;
 
 namespace Be.Windows.Forms
 {
-	/// <summary>
-	/// Represents a hex box control.
-	/// </summary>
-	[ToolboxBitmap(typeof(HexBox), "HexBox.bmp")]
+    /// <summary>
+    /// Represents a hex box control.
+    /// </summary>
+    [ToolboxBitmap(typeof(HexBox), "HexBox.bmp")]
 	public class HexBox : Control
 	{
 		#region IKeyInterpreter interface
@@ -222,15 +221,15 @@ namespace Be.Windows.Forms
 
                 Keys vc = (Keys)m.WParam.ToInt32();
 
-                Keys keyData = vc | Control.ModifierKeys;
+                Keys keyData = vc | ModifierKeys;
 
                 // detect whether key down event should be raised
-                var hasMessageHandler = this.MessageHandlers.ContainsKey(keyData);
+                var hasMessageHandler = MessageHandlers.ContainsKey(keyData);
                 if (hasMessageHandler && RaiseKeyDown(keyData))
                     return true;
 
                 MessageDelegate messageHandler = hasMessageHandler 
-                    ? this.MessageHandlers[keyData] 
+                    ? MessageHandlers[keyData] 
                     : messageHandler = new MessageDelegate(PreProcessWmKeyDown_Default);
 
                 return messageHandler(ref m);
@@ -261,7 +260,7 @@ namespace Be.Windows.Forms
 
 				if( !(pos == 0 && cp == 0) )
 				{
-					pos = Math.Max(-1, pos-_hexBox._iHexMaxHBytes);
+					pos = Math.Max(-1, pos-_hexBox.HorizontalByteCount);
 					if(pos == -1)
 						return true;
 
@@ -295,7 +294,7 @@ namespace Be.Windows.Forms
 				if(pos == _hexBox._byteProvider.Length && cp == 0)
 					return true;
 
-				pos = Math.Min(_hexBox._byteProvider.Length, pos+_hexBox._iHexMaxHBytes);
+				pos = Math.Min(_hexBox._byteProvider.Length, pos+_hexBox.HorizontalByteCount);
 
 				if(pos == _hexBox._byteProvider.Length)
 					cp = 0;
@@ -399,19 +398,19 @@ namespace Be.Windows.Forms
 				long pos = _hexBox._bytePos;
 				long sel = _hexBox._selectionLength;
 
-				if(pos-_hexBox._iHexMaxHBytes < 0 && pos <= _bpiStart.Index)
+				if(pos-_hexBox.HorizontalByteCount < 0 && pos <= _bpiStart.Index)
 					return true;
 
 				if(_bpiStart.Index >= pos+sel)
 				{
-					pos = pos - _hexBox._iHexMaxHBytes;
-					sel += _hexBox._iHexMaxHBytes;
+					pos = pos - _hexBox.HorizontalByteCount;
+					sel += _hexBox.HorizontalByteCount;
 					_hexBox.InternalSelect(pos, sel);
 					_hexBox.ScrollByteIntoView();
 				}
 				else
 				{
-					sel -= _hexBox._iHexMaxHBytes;
+					sel -= _hexBox.HorizontalByteCount;
 					if(sel < 0)
 					{
 						pos = _bpiStart.Index + sel;
@@ -421,7 +420,7 @@ namespace Be.Windows.Forms
 					}
 					else
 					{
-						sel -= _hexBox._iHexMaxHBytes;
+						sel -= _hexBox.HorizontalByteCount;
 						_hexBox.InternalSelect(pos, sel);
 						_hexBox.ScrollByteIntoView(pos+sel);
 					}
@@ -462,18 +461,18 @@ namespace Be.Windows.Forms
 
 				long max = _hexBox._byteProvider.Length;
 
-				if(pos+sel+_hexBox._iHexMaxHBytes > max)
+				if(pos+sel+_hexBox.HorizontalByteCount > max)
 					return true;
 
 				if(_bpiStart.Index <= pos)
 				{
-					sel += _hexBox._iHexMaxHBytes;
+					sel += _hexBox.HorizontalByteCount;
 					_hexBox.InternalSelect(pos, sel);
 					_hexBox.ScrollByteIntoView(pos+sel);
 				}
 				else
 				{
-					sel -= _hexBox._iHexMaxHBytes;
+					sel -= _hexBox.HorizontalByteCount;
                     if (sel < 0)
                     {
 						pos = _bpiStart.Index;
@@ -481,7 +480,7 @@ namespace Be.Windows.Forms
                     }
                     else
                     {
-                        pos += _hexBox._iHexMaxHBytes;
+                        pos += _hexBox.HorizontalByteCount;
                         //sel -= _hexBox._iHexMaxHBytes;
                     }
 
@@ -658,7 +657,7 @@ namespace Be.Windows.Forms
 			#region PreProcessWmChar methods
 			public virtual bool PreProcessWmChar(ref Message m)
 			{
-				if(Control.ModifierKeys == Keys.Control)
+				if(ModifierKeys == Keys.Control)
 				{
 					return _hexBox.BasePreProcessMessage(ref m);
 				}
@@ -752,7 +751,7 @@ namespace Be.Windows.Forms
 
 				Keys vc = (Keys)m.WParam.ToInt32();
 
-				Keys keyData = vc | Control.ModifierKeys;
+				Keys keyData = vc | ModifierKeys;
 
 				switch(keyData)
 				{
@@ -796,26 +795,28 @@ namespace Be.Windows.Forms
                 {
                     if (_messageHandlers == null)
                     {
-                        _messageHandlers = new Dictionary<Keys, MessageDelegate>();
-                        _messageHandlers.Add(Keys.Left, new MessageDelegate(PreProcessWmKeyDown_Left)); // move left
-                        _messageHandlers.Add(Keys.Up, new MessageDelegate(PreProcessWmKeyDown_Up)); // move up
-                        _messageHandlers.Add(Keys.Right, new MessageDelegate(PreProcessWmKeyDown_Right)); // move right
-                        _messageHandlers.Add(Keys.Down, new MessageDelegate(PreProcessWmKeyDown_Down)); // move down
-                        _messageHandlers.Add(Keys.PageUp, new MessageDelegate(PreProcessWmKeyDown_PageUp)); // move pageup
-                        _messageHandlers.Add(Keys.PageDown, new MessageDelegate(PreProcessWmKeyDown_PageDown)); // move page down
-                        _messageHandlers.Add(Keys.Left | Keys.Shift, new MessageDelegate(PreProcessWmKeyDown_ShiftLeft)); // move left with selection
-                        _messageHandlers.Add(Keys.Up | Keys.Shift, new MessageDelegate(PreProcessWmKeyDown_ShiftUp)); // move up with selection
-                        _messageHandlers.Add(Keys.Right | Keys.Shift, new MessageDelegate(PreProcessWmKeyDown_ShiftRight)); // move right with selection
-                        _messageHandlers.Add(Keys.Down | Keys.Shift, new MessageDelegate(PreProcessWmKeyDown_ShiftDown)); // move down with selection
-                        _messageHandlers.Add(Keys.Tab, new MessageDelegate(PreProcessWmKeyDown_Tab)); // switch to string view
-                        _messageHandlers.Add(Keys.Back, new MessageDelegate(PreProcessWmKeyDown_Back)); // back
-                        _messageHandlers.Add(Keys.Delete, new MessageDelegate(PreProcessWmKeyDown_Delete)); // delete
-                        _messageHandlers.Add(Keys.Home, new MessageDelegate(PreProcessWmKeyDown_Home)); // move to home
-                        _messageHandlers.Add(Keys.End, new MessageDelegate(PreProcessWmKeyDown_End)); // move to end
-                        _messageHandlers.Add(Keys.ShiftKey | Keys.Shift, new MessageDelegate(PreProcessWmKeyDown_ShiftShiftKey)); // begin selection process
-                        _messageHandlers.Add(Keys.C | Keys.Control, new MessageDelegate(PreProcessWmKeyDown_ControlC)); // copy 
-                        _messageHandlers.Add(Keys.X | Keys.Control, new MessageDelegate(PreProcessWmKeyDown_ControlX)); // cut
-                        _messageHandlers.Add(Keys.V | Keys.Control, new MessageDelegate(PreProcessWmKeyDown_ControlV)); // paste
+                        _messageHandlers = new Dictionary<Keys, MessageDelegate>
+                        {
+                            { Keys.Left, new MessageDelegate(PreProcessWmKeyDown_Left) }, // move left
+                            { Keys.Up, new MessageDelegate(PreProcessWmKeyDown_Up) }, // move up
+                            { Keys.Right, new MessageDelegate(PreProcessWmKeyDown_Right) }, // move right
+                            { Keys.Down, new MessageDelegate(PreProcessWmKeyDown_Down) }, // move down
+                            { Keys.PageUp, new MessageDelegate(PreProcessWmKeyDown_PageUp) }, // move pageup
+                            { Keys.PageDown, new MessageDelegate(PreProcessWmKeyDown_PageDown) }, // move page down
+                            { Keys.Left | Keys.Shift, new MessageDelegate(PreProcessWmKeyDown_ShiftLeft) }, // move left with selection
+                            { Keys.Up | Keys.Shift, new MessageDelegate(PreProcessWmKeyDown_ShiftUp) }, // move up with selection
+                            { Keys.Right | Keys.Shift, new MessageDelegate(PreProcessWmKeyDown_ShiftRight) }, // move right with selection
+                            { Keys.Down | Keys.Shift, new MessageDelegate(PreProcessWmKeyDown_ShiftDown) }, // move down with selection
+                            { Keys.Tab, new MessageDelegate(PreProcessWmKeyDown_Tab) }, // switch to string view
+                            { Keys.Back, new MessageDelegate(PreProcessWmKeyDown_Back) }, // back
+                            { Keys.Delete, new MessageDelegate(PreProcessWmKeyDown_Delete) }, // delete
+                            { Keys.Home, new MessageDelegate(PreProcessWmKeyDown_Home) }, // move to home
+                            { Keys.End, new MessageDelegate(PreProcessWmKeyDown_End) }, // move to end
+                            { Keys.ShiftKey | Keys.Shift, new MessageDelegate(PreProcessWmKeyDown_ShiftShiftKey) }, // begin selection process
+                            { Keys.C | Keys.Control, new MessageDelegate(PreProcessWmKeyDown_ControlC) }, // copy 
+                            { Keys.X | Keys.Control, new MessageDelegate(PreProcessWmKeyDown_ControlX) }, // cut
+                            { Keys.V | Keys.Control, new MessageDelegate(PreProcessWmKeyDown_ControlV) } // paste
+                        };
                     }
                     return _messageHandlers;
                 }
@@ -985,7 +986,7 @@ namespace Be.Windows.Forms
 			{
 				Keys vc = (Keys)m.WParam.ToInt32();
 
-				Keys keyData = vc | Control.ModifierKeys; 
+				Keys keyData = vc | ModifierKeys; 
 
 				switch(keyData)
 				{
@@ -1022,7 +1023,7 @@ namespace Be.Windows.Forms
 			#region PreProcessWmChar methods
 			public override bool PreProcessWmChar(ref Message m)
 			{
-				if(Control.ModifierKeys == Keys.Control)
+				if(ModifierKeys == Keys.Control)
 				{
 					return _hexBox.BasePreProcessMessage(ref m);
 				}
@@ -1114,27 +1115,19 @@ namespace Be.Windows.Forms
 		/// </summary>
 		Rectangle _recStringView;
 
-		/// <summary>
-		/// Contains string format information for text drawing
-		/// </summary>
-		StringFormat _stringFormat;
+        /// <summary>
+        /// Contains string format information for text drawing
+        /// </summary>
+        readonly StringFormat _stringFormat;
 		/// <summary>
 		/// Contains the width and height of a single char
 		/// </summary>
 		SizeF _charSize;
 
-		/// <summary>
-		/// Contains the maximum of visible horizontal bytes
-		/// </summary>
-		int _iHexMaxHBytes;
-		/// <summary>
-		/// Contains the maximum of visible vertical bytes
-		/// </summary>
-		int _iHexMaxVBytes;
-		/// <summary>
-		/// Contains the maximum of visible bytes.
-		/// </summary>
-		int _iHexMaxBytes;
+        /// <summary>
+        /// Contains the maximum of visible bytes.
+        /// </summary>
+        int _iHexMaxBytes;
 
 		/// <summary>
 		/// Contains the scroll bars minimum value
@@ -1169,19 +1162,19 @@ namespace Be.Windows.Forms
         /// </summary>
         int _lastThumbtrack; 
 		/// <summary>
-		/// Contains the border´s left shift
+		/// Contains the border's left shift
 		/// </summary>
 		int _recBorderLeft = SystemInformation.Border3DSize.Width;
 		/// <summary>
-		/// Contains the border´s right shift
+		/// Contains the border's right shift
 		/// </summary>
 		int _recBorderRight = SystemInformation.Border3DSize.Width;
 		/// <summary>
-		/// Contains the border´s top shift
+		/// Contains the border's top shift
 		/// </summary>
 		int _recBorderTop = SystemInformation.Border3DSize.Height;
 		/// <summary>
-		/// Contains the border bottom shift
+		/// Contains the border's bottom shift
 		/// </summary>
 		int _recBorderBottom = SystemInformation.Border3DSize.Height;
 
@@ -1240,15 +1233,11 @@ namespace Be.Windows.Forms
 		/// Contains true, if the find (Find method) should be aborted.
 		/// </summary>
 		bool _abortFind;
-		/// <summary>
-		/// Contains a value of the current finding position.
-		/// </summary>
-		long _findingPos;
 
-		/// <summary>
-		/// Contains a state value about Insert or Write mode. When this value is true and the ByteProvider SupportsInsert is true bytes are inserted instead of overridden.
-		/// </summary>
-		bool _insertActive;
+        /// <summary>
+        /// Contains a state value about Insert or Write mode. When this value is true and the ByteProvider SupportsInsert is true bytes are inserted instead of overridden.
+        /// </summary>
+        bool _insertActive;
 		#endregion
 
 		#region Events
@@ -1351,15 +1340,17 @@ namespace Be.Windows.Forms
 		/// </summary>
 		public HexBox()
 		{
-            this._vScrollBar = new VScrollBar();
-            this._vScrollBar.Scroll += new ScrollEventHandler(_vScrollBar_Scroll);
+            _vScrollBar = new VScrollBar();
+            _vScrollBar.Scroll += new ScrollEventHandler(_vScrollBar_Scroll);
 
-            this._builtInContextMenu = new BuiltInContextMenu(this);
+            BuiltInContextMenu = new BuiltInContextMenu(this);
 
             BackColor = Color.White;
-            Font = new Font("Courier New", 9F, FontStyle.Regular, GraphicsUnit.Point, ((byte)(0)));
-            _stringFormat = new StringFormat(StringFormat.GenericTypographic);
-            _stringFormat.FormatFlags = StringFormatFlags.MeasureTrailingSpaces;
+            Font = new Font("Courier New", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            _stringFormat = new StringFormat(StringFormat.GenericTypographic)
+            {
+                FormatFlags = StringFormatFlags.MeasureTrailingSpaces
+            };
 
             ActivateEmptyKeyInterpreter();
 
@@ -1441,12 +1432,12 @@ namespace Be.Windows.Forms
             System.Diagnostics.Debug.WriteLine("UpdateScrollSize()", "HexBox");
 
             // calc scroll bar info
-            if (VScrollBarVisible && _byteProvider != null && _byteProvider.Length > 0 && _iHexMaxHBytes != 0)
+            if (VScrollBarVisible && _byteProvider != null && _byteProvider.Length > 0 && HorizontalByteCount != 0)
             {
-                long scrollmax = (long)Math.Ceiling((double)(_byteProvider.Length + 1) / (double)_iHexMaxHBytes - (double)_iHexMaxVBytes);
+                long scrollmax = (long)Math.Ceiling((double)(_byteProvider.Length + 1) / HorizontalByteCount - VerticalByteCount);
                 scrollmax = Math.Max(0, scrollmax);
 
-                long scrollpos = _startByte / _iHexMaxHBytes;
+                long scrollpos = _startByte / HorizontalByteCount;
 
                 if (scrollmax < _scrollVmax)
                 {
@@ -1501,8 +1492,8 @@ namespace Be.Windows.Forms
 				return (int)value;
 			else
 			{
-				double valperc = (double)value / (double)_scrollVmax * (double)100;
-				int res = (int)Math.Floor((double)max / (double)100 * valperc);
+				double valperc = (double)value / _scrollVmax * 100;
+				int res = (int)Math.Floor((double)max / 100 * valperc);
 				res = (int)Math.Max(_scrollVmin, res);
 				res = (int)Math.Min(_scrollVmax, res);
 				return res;
@@ -1514,12 +1505,12 @@ namespace Be.Windows.Forms
 			int max = 65535;
 			if(_scrollVmax < max)
 			{
-				return (long)value;
+				return value;
 			}
 			else
 			{
-				double valperc = (double)value / (double)max * (double)100;
-				long res = (int)Math.Floor((double)_scrollVmax / (double)100 * valperc);
+				double valperc = (double)value / max * 100;
+				long res = (int)Math.Floor((double)_scrollVmax / 100 * valperc);
 				return res;
 			}
 		}
@@ -1567,22 +1558,22 @@ namespace Be.Windows.Forms
 
 		void PerformScrollLineDown()
 		{
-			this.PerformScrollLines(1);
+			PerformScrollLines(1);
 		}
 
 		void PerformScrollLineUp()
 		{
-			this.PerformScrollLines(-1);
+			PerformScrollLines(-1);
 		}
 
 		void PerformScrollPageDown()
 		{
-			this.PerformScrollLines(_iHexMaxVBytes);
+			PerformScrollLines(VerticalByteCount);
 		}
 
 		void PerformScrollPageUp()
 		{
-			this.PerformScrollLines(-_iHexMaxVBytes);
+			PerformScrollLines(-VerticalByteCount);
 		}
 
 		void PerformScrollThumpPosition(long pos)
@@ -1621,13 +1612,13 @@ namespace Be.Windows.Forms
 
 			if(index < _startByte)
 			{
-				long line = (long)Math.Floor((double)index / (double)_iHexMaxHBytes);
+				long line = (long)Math.Floor((double)index / HorizontalByteCount);
 				PerformScrollThumpPosition(line);
 			}
 			else if(index > _endByte)
 			{
-				long line = (long)Math.Floor((double)index / (double)_iHexMaxHBytes);
-				line -= _iHexMaxVBytes-1;
+				long line = (long)Math.Floor((double)index / HorizontalByteCount);
+				line -= VerticalByteCount-1;
 				PerformScrollThumpPosition(line);
 			}
 		}
@@ -1656,7 +1647,7 @@ namespace Be.Windows.Forms
         /// </summary>
         public bool CanSelectAll()
         {
-            if (!this.Enabled)
+            if (!Enabled)
                 return false;
             if (_byteProvider == null)
                 return false;
@@ -1669,9 +1660,9 @@ namespace Be.Windows.Forms
         /// </summary>
         public void SelectAll()
         {
-            if (this.ByteProvider == null)
+            if (ByteProvider == null)
                 return;
-            this.Select(0, this.ByteProvider.Length);
+            Select(0, ByteProvider.Length);
         }
 
 		/// <summary>
@@ -1681,9 +1672,9 @@ namespace Be.Windows.Forms
 		/// <param name="length">the length of the selection</param>
 		public void Select(long start, long length)
 		{
-            if (this.ByteProvider == null)
+            if (ByteProvider == null)
                 return;
-            if (!this.Enabled)
+            if (!Enabled)
                 return;
 
 			InternalSelect(start, length);
@@ -1759,13 +1750,13 @@ namespace Be.Windows.Forms
 		#region Caret methods
 		void CreateCaret()
 		{
-			if(_byteProvider == null || _keyInterpreter == null || _caretVisible || !this.Focused)
+			if(_byteProvider == null || _keyInterpreter == null || _caretVisible || !Focused)
 				return;
 
 			System.Diagnostics.Debug.WriteLine("CreateCaret()", "HexBox");
 
             // define the caret width depending on InsertActive mode
-            int caretWidth = (this.InsertActive) ? 1 : (int)_charSize.Width;
+            int caretWidth = InsertActive ? 1 : (int)_charSize.Width;
             int caretHeight = (int)_charSize.Height;
 			NativeMethods.CreateCaret(Handle, IntPtr.Zero, caretWidth, caretHeight);
 
@@ -1843,15 +1834,15 @@ namespace Be.Windows.Forms
 			long bytePos;
 			int byteCharaterPos;
 
-			float x = ((float)(p.X - _recHex.X) / _charSize.Width);
-			float y = ((float)(p.Y - _recHex.Y) / _charSize.Height);
+			float x = (p.X - _recHex.X) / _charSize.Width;
+			float y = (p.Y - _recHex.Y) / _charSize.Height;
 			int iX = (int)x;
 			int iY = (int)y;
 
 			int hPos = (iX / 3 + 1);
 
 			bytePos = Math.Min(_byteProvider.Length,  
-				_startByte + (_iHexMaxHBytes * (iY+1) - _iHexMaxHBytes) + hPos - 1);
+				_startByte + (HorizontalByteCount * (iY+1) - HorizontalByteCount) + hPos - 1);
 			byteCharaterPos = (iX % 3);
 			if(byteCharaterPos > 1)
 				byteCharaterPos = 1;
@@ -1879,7 +1870,7 @@ namespace Be.Windows.Forms
 			int hPos = iX+1;
 
 			bytePos = Math.Min(_byteProvider.Length,  
-				_startByte + (_iHexMaxHBytes * (iY+1) - _iHexMaxHBytes) + hPos - 1);
+				_startByte + (HorizontalByteCount * (iY+1) - HorizontalByteCount) + hPos - 1);
 			byteCharacterPos = 0;
 
 			if(bytePos < 0)
@@ -1944,7 +1935,7 @@ namespace Be.Windows.Forms
 				{
 					pos -= match;
 					match = 0;
-					_findingPos = pos;
+					CurrentFindingPosition = pos;
 					continue;
 				}
 
@@ -1972,20 +1963,14 @@ namespace Be.Windows.Forms
 			_abortFind = true;
 		}
 
-		/// <summary>
-		/// Gets a value that indicates the current position during Find method execution.
-		/// </summary>
-		[Browsable(false), DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
-		public long CurrentFindingPosition
-		{
-			get 
-			{
-				return _findingPos;
-			}
-		}
-		#endregion
+        /// <summary>
+        /// Gets a value that indicates the current position during Find method execution.
+        /// </summary>
+        [Browsable(false), DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
+        public long CurrentFindingPosition { get; private set; }
+        #endregion
 
-		#region Copy, Cut and Paste methods
+        #region Copy, Cut and Paste methods
         byte[] GetCopyData()
         {
             if (!CanCopy()) return new byte[0];
@@ -2063,7 +2048,7 @@ namespace Be.Windows.Forms
 		/// </summary>
 		public bool CanCut()
 		{
-			if (ReadOnly || !this.Enabled) 
+			if (ReadOnly || !Enabled) 
 				return false;
 			if(_byteProvider == null)
 				return false;
@@ -2094,7 +2079,7 @@ namespace Be.Windows.Forms
 			else if(da.GetDataPresent(typeof(string)))
 			{
 				string sBuffer = (string)da.GetData(typeof(string));
-				buffer = System.Text.Encoding.ASCII.GetBytes(sBuffer);
+				buffer = Encoding.ASCII.GetBytes(sBuffer);
 			}
 			else
 			{
@@ -2116,7 +2101,7 @@ namespace Be.Windows.Forms
 		/// </summary>
 		public bool CanPaste()
 		{
-			if (ReadOnly || !this.Enabled) return false;
+			if (ReadOnly || !Enabled) return false;
 
 			if(_byteProvider == null || !_byteProvider.SupportsInsertBytes())
 				return false;
@@ -2229,25 +2214,25 @@ namespace Be.Windows.Forms
 					if(TextBoxRenderer.IsSupported)
 					{
                         VisualStyleElement state = VisualStyleElement.TextBox.TextEdit.Normal;
-                        Color backColor = this.BackColor;
+                        Color backColor = BackColor;
 
-                        if (this.Enabled)
+                        if (Enabled)
                         {
-                            if (this.ReadOnly)
+                            if (ReadOnly)
                                 state = VisualStyleElement.TextBox.TextEdit.ReadOnly;
-                            else if (this.Focused)
+                            else if (Focused)
                                 state = VisualStyleElement.TextBox.TextEdit.Focused;
                         }
                         else
                         {
                             state = VisualStyleElement.TextBox.TextEdit.Disabled;
-                            backColor = this.BackColorDisabled;
+                            backColor = BackColorDisabled;
                         }
 
                         VisualStyleRenderer vsr = new VisualStyleRenderer(state);
-                        vsr.DrawBackground(e.Graphics, this.ClientRectangle);
+                        vsr.DrawBackground(e.Graphics, ClientRectangle);
 
-                        Rectangle rectContent = vsr.GetBackgroundContentRectangle(e.Graphics, this.ClientRectangle);
+                        Rectangle rectContent = vsr.GetBackgroundContentRectangle(e.Graphics, ClientRectangle);
                         e.Graphics.FillRectangle(new SolidBrush(backColor), rectContent);
 					}
 					else
@@ -2321,14 +2306,14 @@ namespace Be.Windows.Forms
 			// Ensure endByte isn't > length of array.
 			endByte = Math.Min(_byteProvider.Length-1, endByte);
 
-			Color lineInfoColor = (this.LineInfoForeColor != Color.Empty) ? this.LineInfoForeColor : this.ForeColor;
+			Color lineInfoColor = (LineInfoForeColor != Color.Empty) ? LineInfoForeColor : ForeColor;
 			Brush brush = new SolidBrush(lineInfoColor); 
 			
 			int maxLine = GetGridBytePoint(endByte-startByte).Y+1;
 
 			for(int i = 0; i < maxLine; i++)
 			{
-				long firstLineByte = (startByte + (_iHexMaxHBytes)*i) + _lineInfoOffset;
+				long firstLineByte = (startByte + (HorizontalByteCount)*i) + _lineInfoOffset;
 
 				PointF bytePointF = GetBytePointF(new Point(0, 0+i));
 				string info = firstLineByte.ToString(_hexStringFormat, System.Threading.Thread.CurrentThread.CurrentCulture);
@@ -2354,7 +2339,7 @@ namespace Be.Windows.Forms
 			Brush selBrushBack = new SolidBrush(_selectionBackColor);
 
 			int counter = -1;
-			long intern_endByte = Math.Min(_byteProvider.Length-1, endByte+_iHexMaxHBytes);
+			long intern_endByte = Math.Min(_byteProvider.Length-1, endByte+HorizontalByteCount);
 
 			bool isKeyInterpreterActive = _keyInterpreter == null || _keyInterpreter.GetType() == typeof(KeyInterpreter);
 
@@ -2396,7 +2381,7 @@ namespace Be.Windows.Forms
 
 			PointF bytePointF = GetBytePointF(gridPoint);
 
-			bool isLastLineChar = (gridPoint.X+1 == _iHexMaxHBytes);
+			bool isLastLineChar = (gridPoint.X+1 == HorizontalByteCount);
 			float bcWidth = (isLastLineChar) ? _charSize.Width*2 : _charSize.Width*3;
 
 			g.FillRectangle(brushBack, bytePointF.X, bytePointF.Y, bcWidth, _charSize.Height);
@@ -2412,7 +2397,7 @@ namespace Be.Windows.Forms
 			Brush selBrushBack = new SolidBrush(_selectionBackColor);
 
 			int counter = -1;
-			long intern_endByte = Math.Min(_byteProvider.Length-1, endByte+_iHexMaxHBytes);
+			long intern_endByte = Math.Min(_byteProvider.Length-1, endByte+HorizontalByteCount);
 
 			bool isKeyInterpreterActive = _keyInterpreter == null || _keyInterpreter.GetType() == typeof(KeyInterpreter);
 			bool isStringKeyInterpreterActive = _keyInterpreter != null && _keyInterpreter.GetType() == typeof(StringKeyInterpreter);
@@ -2435,7 +2420,7 @@ namespace Be.Windows.Forms
 					PaintHexString(g, b, brush, gridPoint);
 				}
 
-                string s = new String(ByteCharConverter.ToChar(b), 1);
+                string s = new string(ByteCharConverter.ToChar(b), 1);
 
 				if(isSelectedByte && isStringKeyInterpreterActive)
 				{
@@ -2509,7 +2494,7 @@ namespace Be.Windows.Forms
 								Rectangle betweenLines = new Rectangle(
 									_recStringView.X,
 									(int)(startSelPointF.Y+_charSize.Height),
-									(int)(_recStringView.Width),
+                                    _recStringView.Width,
 									(int)(_charSize.Height*(multiLine-1)));
 								if(betweenLines.IntersectsWith(_recStringView))
 								{
@@ -2641,8 +2626,8 @@ namespace Be.Windows.Forms
 			if(_byteProvider == null || _byteProvider.Length == 0)
 				return;
 
-			_startByte = (_scrollVpos+1) * _iHexMaxHBytes - _iHexMaxHBytes;
-			_endByte = (long)Math.Min(_byteProvider.Length - 1, _startByte + _iHexMaxBytes);
+			_startByte = (_scrollVpos+1) * HorizontalByteCount - HorizontalByteCount;
+			_endByte = Math.Min(_byteProvider.Length - 1, _startByte + _iHexMaxBytes);
 		}
 		#endregion
 
@@ -2650,7 +2635,7 @@ namespace Be.Windows.Forms
 		void UpdateRectanglePositioning()
 		{
 			// calc char size
-			SizeF charSize = this.CreateGraphics().MeasureString("A", Font, 100, _stringFormat);
+			SizeF charSize = CreateGraphics().MeasureString("A", Font, 100, _stringFormat);
 			_charSize = new SizeF((float)Math.Ceiling(charSize.Width), (float)Math.Ceiling(charSize.Height));
 
 			// calc content bounds
@@ -2693,11 +2678,11 @@ namespace Be.Windows.Forms
 			if(UseFixedBytesPerLine)
 			{
 				SetHorizontalByteCount(_bytesPerLine);
-				_recHex.Width = (int)Math.Floor(((double)_iHexMaxHBytes)*_charSize.Width*3+(2*_charSize.Width));
+				_recHex.Width = (int)Math.Floor(((double)HorizontalByteCount)*_charSize.Width*3+(2*_charSize.Width));
 			}
 			else
 			{
-				int hmax  = (int)Math.Floor((double)_recHex.Width/(double)_charSize.Width);
+				int hmax  = (int)Math.Floor((double)_recHex.Width/ _charSize.Width);
 				if(hmax > 1)
 					SetHorizontalByteCount((int)Math.Floor((double)hmax/3));
 				else
@@ -2708,7 +2693,7 @@ namespace Be.Windows.Forms
 			{
 				_recStringView = new Rectangle(_recHex.X + _recHex.Width,
 					_recHex.Y,
-					(int)(_charSize.Width*_iHexMaxHBytes), 
+					(int)(_charSize.Width*HorizontalByteCount), 
 					_recHex.Height);
 			}
 			else
@@ -2716,10 +2701,10 @@ namespace Be.Windows.Forms
 				_recStringView = Rectangle.Empty;
 			}
 
-			int vmax = (int)Math.Floor((double)_recHex.Height/(double)_charSize.Height);
+			int vmax = (int)Math.Floor((double)_recHex.Height/ _charSize.Height);
 			SetVerticalByteCount(vmax);
 
-			_iHexMaxBytes = _iHexMaxHBytes * _iHexMaxVBytes;
+			_iHexMaxBytes = HorizontalByteCount * VerticalByteCount;
 
 			UpdateScrollSize();
 		}
@@ -2749,8 +2734,8 @@ namespace Be.Windows.Forms
 
 		Point GetGridBytePoint(long byteIndex)
 		{
-			int row = (int)Math.Floor((double)byteIndex/(double)_iHexMaxHBytes);
-			int column = (int)(byteIndex+_iHexMaxHBytes-_iHexMaxHBytes*(row+1));
+			int row = (int)Math.Floor((double)byteIndex/ HorizontalByteCount);
+			int column = (int)(byteIndex+HorizontalByteCount-HorizontalByteCount*(row+1));
 
 			Point res = new Point(column, row);
 			return res;
@@ -2820,32 +2805,22 @@ namespace Be.Windows.Forms
 				base.RightToLeft = value;
 			}
 		}
-		#endregion
+        #endregion
 
-		#region Properties
+        #region Properties
         /// <summary>
         /// Gets or sets the background color for the disabled control.
         /// </summary>
         [Category("Appearance"), DefaultValue(typeof(Color), "WhiteSmoke")]
-        public Color BackColorDisabled
-        {
-            get
-            {
-                return _backColorDisabled;
-            }
-            set
-            {
-                _backColorDisabled = value;
-            }
-        } Color _backColorDisabled = Color.FromName("WhiteSmoke");
+        public Color BackColorDisabled { get; set; } = Color.FromName("WhiteSmoke");
 
-		/// <summary>
-		/// Gets or sets if the count of bytes in one line is fix.
-		/// </summary>
-		/// <remarks>
-		/// When set to True, BytesPerLine property determine the maximum count of bytes in one line.
-		/// </remarks>
-		[DefaultValue(false), Category("Hex"), Description("Gets or sets if the count of bytes in one line is fix.")]
+        /// <summary>
+        /// Gets or sets if the count of bytes in one line is fix.
+        /// </summary>
+        /// <remarks>
+        /// When set to True, BytesPerLine property determine the maximum count of bytes in one line.
+        /// </remarks>
+        [DefaultValue(false), Category("Hex"), Description("Gets or sets if the count of bytes in one line is fix.")]
 		public bool ReadOnly
 		{
 			get { return _readOnly; }
@@ -2912,7 +2887,7 @@ namespace Be.Windows.Forms
 		[DefaultValue(false), Category("Hex"), Description("Gets or sets the visibility of a vertical scroll bar.")]
 		public bool VScrollBarVisible
 		{
-			get { return this._vScrollBarVisible; }
+			get { return _vScrollBarVisible; }
 			set 
 			{ 
 				if(_vScrollBarVisible == value)
@@ -3205,28 +3180,22 @@ namespace Be.Windows.Forms
 			set { _shadowSelectionColor = value; Invalidate(); }
 		} Color _shadowSelectionColor = Color.FromArgb(100, 60, 188, 255);
 
-		/// <summary>
-		/// Gets the number bytes drawn horizontally.
-		/// </summary>
-		[Browsable(false), DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
-		public int HorizontalByteCount
-		{
-			get { return _iHexMaxHBytes; }
-		}
+        /// <summary>
+        /// Gets the number bytes drawn horizontally.
+        /// </summary>
+        [Browsable(false), DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
+        public int HorizontalByteCount { get; private set; }
 
-		/// <summary>
-		/// Gets the number bytes drawn vertically.
-		/// </summary>
-		[Browsable(false), DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
-		public int VerticalByteCount
-		{
-			get { return _iHexMaxVBytes; }
-		}
+        /// <summary>
+        /// Gets the number bytes drawn vertically.
+        /// </summary>
+        [Browsable(false), DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
+        public int VerticalByteCount { get; private set; }
 
-		/// <summary>
-		/// Gets the current line
-		/// </summary>
-		[Browsable(false), DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
+        /// <summary>
+        /// Gets the current line
+        /// </summary>
+        [Browsable(false), DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
 		public long CurrentLine
 		{
 			get  { return _currentLine; }
@@ -3268,10 +3237,7 @@ namespace Be.Windows.Forms
         /// Gets or sets the built-in context menu.
         /// </summary>
         [DesignerSerializationVisibility(DesignerSerializationVisibility.Content)]
-        public BuiltInContextMenu BuiltInContextMenu
-        {
-            get { return _builtInContextMenu; }
-        } BuiltInContextMenu _builtInContextMenu;
+        public BuiltInContextMenu BuiltInContextMenu { get; }
 
 
         /// <summary>
@@ -3347,8 +3313,7 @@ namespace Be.Windows.Forms
             {
                 var hexValue = hexArray[i];
 
-                byte b;
-                var isByte = ConvertHexToByte(hexValue, out b);
+                var isByte = ConvertHexToByte(hexValue, out byte b);
                 if (!isByte)
                     return null;
                 byteArray[i] = b;
@@ -3396,25 +3361,25 @@ namespace Be.Windows.Forms
 
 		void SetHorizontalByteCount(int value)
 		{
-			if(_iHexMaxHBytes == value)
+			if(HorizontalByteCount == value)
 				return;
 			
-			_iHexMaxHBytes = value;
+			HorizontalByteCount = value;
 			OnHorizontalByteCountChanged(EventArgs.Empty);
 		}
 
 		void SetVerticalByteCount(int value)
 		{
-			if(_iHexMaxVBytes == value)
+			if(VerticalByteCount == value)
 				return;
 			
-			_iHexMaxVBytes = value;
+			VerticalByteCount = value;
 			OnVerticalByteCountChanged(EventArgs.Empty);
 		}
 
 		void CheckCurrentLineChanged()
 		{
-			long currentLine = (long)Math.Floor((double)_bytePos / (double)_iHexMaxHBytes) + 1;
+			long currentLine = (long)Math.Floor((double)_bytePos / (double)HorizontalByteCount) + 1;
 
 			if(_byteProvider == null && _currentLine != 0)
 			{
@@ -3451,9 +3416,8 @@ namespace Be.Windows.Forms
 		/// <param name="e">An EventArgs that contains the event data.</param>
 		protected virtual void OnInsertActiveChanged(EventArgs e)
 		{
-			if(InsertActiveChanged != null)
-				InsertActiveChanged(this, e);
-		}
+            InsertActiveChanged?.Invoke(this, e);
+        }
 
 		/// <summary>
 		/// Raises the ReadOnlyChanged event.
@@ -3461,9 +3425,8 @@ namespace Be.Windows.Forms
 		/// <param name="e">An EventArgs that contains the event data.</param>
 		protected virtual void OnReadOnlyChanged(EventArgs e)
 		{
-			if(ReadOnlyChanged != null)
-				ReadOnlyChanged(this, e);
-		}
+            ReadOnlyChanged?.Invoke(this, e);
+        }
 
 		/// <summary>
 		/// Raises the ByteProviderChanged event.
@@ -3471,9 +3434,8 @@ namespace Be.Windows.Forms
 		/// <param name="e">An EventArgs that contains the event data.</param>
 		protected virtual void OnByteProviderChanged(EventArgs e)
 		{
-			if(ByteProviderChanged != null)
-				ByteProviderChanged(this, e);
-		}
+            ByteProviderChanged?.Invoke(this, e);
+        }
 
 		/// <summary>
 		/// Raises the SelectionStartChanged event.
@@ -3481,9 +3443,8 @@ namespace Be.Windows.Forms
 		/// <param name="e">An EventArgs that contains the event data.</param>
 		protected virtual void OnSelectionStartChanged(EventArgs e)
 		{
-			if(SelectionStartChanged != null)
-				SelectionStartChanged(this, e);
-		}
+            SelectionStartChanged?.Invoke(this, e);
+        }
 
 		/// <summary>
 		/// Raises the SelectionLengthChanged event.
@@ -3491,9 +3452,8 @@ namespace Be.Windows.Forms
 		/// <param name="e">An EventArgs that contains the event data.</param>
 		protected virtual void OnSelectionLengthChanged(EventArgs e)
 		{
-			if(SelectionLengthChanged != null)
-				SelectionLengthChanged(this, e);
-		}
+            SelectionLengthChanged?.Invoke(this, e);
+        }
 
 		/// <summary>
 		/// Raises the LineInfoVisibleChanged event.
@@ -3501,9 +3461,8 @@ namespace Be.Windows.Forms
 		/// <param name="e">An EventArgs that contains the event data.</param>
 		protected virtual void OnLineInfoVisibleChanged(EventArgs e)
 		{
-			if(LineInfoVisibleChanged != null)
-				LineInfoVisibleChanged(this, e);
-		}
+            LineInfoVisibleChanged?.Invoke(this, e);
+        }
 
 		/// <summary>
 		/// Raises the StringViewVisibleChanged event.
@@ -3511,9 +3470,8 @@ namespace Be.Windows.Forms
 		/// <param name="e">An EventArgs that contains the event data.</param>
 		protected virtual void OnStringViewVisibleChanged(EventArgs e)
 		{
-			if(StringViewVisibleChanged != null)
-				StringViewVisibleChanged(this, e);
-		}
+            StringViewVisibleChanged?.Invoke(this, e);
+        }
 
 		/// <summary>
 		/// Raises the BorderStyleChanged event.
@@ -3521,9 +3479,8 @@ namespace Be.Windows.Forms
 		/// <param name="e">An EventArgs that contains the event data.</param>
 		protected virtual void OnBorderStyleChanged(EventArgs e)
 		{
-			if(BorderStyleChanged != null)
-				BorderStyleChanged(this, e);
-		}
+            BorderStyleChanged?.Invoke(this, e);
+        }
 
 		/// <summary>
 		/// Raises the UseFixedBytesPerLineChanged event.
@@ -3531,9 +3488,8 @@ namespace Be.Windows.Forms
 		/// <param name="e">An EventArgs that contains the event data.</param>
 		protected virtual void OnUseFixedBytesPerLineChanged(EventArgs e)
 		{
-			if(UseFixedBytesPerLineChanged != null)
-				UseFixedBytesPerLineChanged(this, e);
-		}
+            UseFixedBytesPerLineChanged?.Invoke(this, e);
+        }
 
 		/// <summary>
 		/// Raises the BytesPerLineChanged event.
@@ -3541,9 +3497,8 @@ namespace Be.Windows.Forms
 		/// <param name="e">An EventArgs that contains the event data.</param>
 		protected virtual void OnBytesPerLineChanged(EventArgs e)
 		{
-			if(BytesPerLineChanged != null)
-				BytesPerLineChanged(this, e);
-		}
+            BytesPerLineChanged?.Invoke(this, e);
+        }
 
 		/// <summary>
 		/// Raises the VScrollBarVisibleChanged event.
@@ -3551,9 +3506,8 @@ namespace Be.Windows.Forms
 		/// <param name="e">An EventArgs that contains the event data.</param>
 		protected virtual void OnVScrollBarVisibleChanged(EventArgs e)
 		{
-			if(VScrollBarVisibleChanged != null)
-				VScrollBarVisibleChanged(this, e);
-		}
+            VScrollBarVisibleChanged?.Invoke(this, e);
+        }
 
 		/// <summary>
 		/// Raises the HexCasingChanged event.
@@ -3561,9 +3515,8 @@ namespace Be.Windows.Forms
 		/// <param name="e">An EventArgs that contains the event data.</param>
 		protected virtual void OnHexCasingChanged(EventArgs e)
 		{
-			if(HexCasingChanged != null)
-				HexCasingChanged(this, e);
-		}
+            HexCasingChanged?.Invoke(this, e);
+        }
 
 		/// <summary>
 		/// Raises the HorizontalByteCountChanged event.
@@ -3571,9 +3524,8 @@ namespace Be.Windows.Forms
 		/// <param name="e">An EventArgs that contains the event data.</param>
 		protected virtual void OnHorizontalByteCountChanged(EventArgs e)
 		{
-			if(HorizontalByteCountChanged != null)
-				HorizontalByteCountChanged(this, e);
-		}
+            HorizontalByteCountChanged?.Invoke(this, e);
+        }
 
 		/// <summary>
 		/// Raises the VerticalByteCountChanged event.
@@ -3581,9 +3533,8 @@ namespace Be.Windows.Forms
 		/// <param name="e">An EventArgs that contains the event data.</param>
 		protected virtual void OnVerticalByteCountChanged(EventArgs e)
 		{
-			if(VerticalByteCountChanged != null)
-				VerticalByteCountChanged(this, e);
-		}
+            VerticalByteCountChanged?.Invoke(this, e);
+        }
 
 		/// <summary>
 		/// Raises the CurrentLineChanged event.
@@ -3591,9 +3542,8 @@ namespace Be.Windows.Forms
 		/// <param name="e">An EventArgs that contains the event data.</param>
 		protected virtual void OnCurrentLineChanged(EventArgs e)
 		{
-			if(CurrentLineChanged != null)
-				CurrentLineChanged(this, e);
-		}
+            CurrentLineChanged?.Invoke(this, e);
+        }
 
 		/// <summary>
 		/// Raises the CurrentPositionInLineChanged event.
@@ -3601,9 +3551,8 @@ namespace Be.Windows.Forms
 		/// <param name="e">An EventArgs that contains the event data.</param>
 		protected virtual void OnCurrentPositionInLineChanged(EventArgs e)
 		{
-			if(CurrentPositionInLineChanged != null)
-				CurrentPositionInLineChanged(this, e);
-		}
+            CurrentPositionInLineChanged?.Invoke(this, e);
+        }
 
 
         /// <summary>
@@ -3612,8 +3561,7 @@ namespace Be.Windows.Forms
         /// <param name="e">An EventArgs that contains the event data.</param>
         protected virtual void OnCopied(EventArgs e)
         {
-            if (Copied != null)
-                Copied(this, e);
+            Copied?.Invoke(this, e);
         }
 
         /// <summary>
@@ -3622,8 +3570,7 @@ namespace Be.Windows.Forms
         /// <param name="e">An EventArgs that contains the event data.</param>
         protected virtual void OnCopiedHex(EventArgs e)
         {
-            if (CopiedHex != null)
-                CopiedHex(this, e);
+            CopiedHex?.Invoke(this, e);
         }
 
 		/// <summary>
@@ -3650,7 +3597,7 @@ namespace Be.Windows.Forms
 		protected override void OnMouseWheel(MouseEventArgs e)
 		{
 			int linesToScroll = -(e.Delta * SystemInformation.MouseWheelScrollLines / 120);
-			this.PerformScrollLines(linesToScroll);
+			PerformScrollLines(linesToScroll);
 
 			base.OnMouseWheel (e);
 		}

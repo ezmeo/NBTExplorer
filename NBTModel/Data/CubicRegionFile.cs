@@ -1,6 +1,6 @@
-﻿using System;
+﻿using Substrate.Core;
+using System;
 using System.Text.RegularExpressions;
-using Substrate.Core;
 
 namespace NBTExplorer.Model
 {
@@ -9,7 +9,7 @@ namespace NBTExplorer.Model
         private static Regex _namePattern = new Regex("r2\\.(-?[0-9]+)\\.(-?[0-9]+)\\.(-?[0-9]+)\\.mc[ar]$");
 
         private const int _sectorBytes = 256;
-        private static byte[] _emptySector = new byte[_sectorBytes];
+        private static readonly byte[] _emptySector = new byte[_sectorBytes];
 
         public CubicRegionFile (string path)
             : base(path)

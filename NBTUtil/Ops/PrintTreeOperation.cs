@@ -1,5 +1,5 @@
-﻿using System;
-using NBTExplorer.Model;
+﻿using NBTExplorer.Model;
+using System;
 
 namespace NBTUtil.Ops
 {

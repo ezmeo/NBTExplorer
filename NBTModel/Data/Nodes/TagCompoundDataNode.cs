@@ -1,7 +1,7 @@
-﻿using System;
-using System.Collections.Generic;
-using NBTModel.Interop;
+﻿using NBTModel.Interop;
 using Substrate.Nbt;
+using System;
+using System.Collections.Generic;
 
 namespace NBTExplorer.Model
 {
@@ -119,7 +119,7 @@ namespace NBTExplorer.Model
 
             foreach (TagNode tag in Tag.Values) {
                 if (!lookup.ContainsKey(tag)) {
-                    TagDataNode newnode = TagDataNode.CreateFromTag(tag);
+                    TagDataNode newnode = CreateFromTag(tag);
                     if (newnode != null) {
                         Nodes.Add(newnode);
                         newnode.Expand();

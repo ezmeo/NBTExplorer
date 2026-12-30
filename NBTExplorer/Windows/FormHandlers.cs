@@ -1,6 +1,6 @@
-﻿using System;
+﻿using NBTModel.Interop;
+using System;
 using System.Windows.Forms;
-using NBTModel.Interop;
 
 namespace NBTExplorer.Windows
 {

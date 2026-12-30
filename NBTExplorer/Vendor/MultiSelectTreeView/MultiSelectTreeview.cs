@@ -97,9 +97,9 @@ namespace NBTExplorer.Vendor.MultiSelectTreeView
 			// keyboard to select nodes
 			try
 			{
-				if( m_SelectedNode == null && this.TopNode != null )
+				if( m_SelectedNode == null && TopNode != null )
 				{
-					ToggleNode( this.TopNode, true );
+					ToggleNode( TopNode, true );
 				}
 
 				base.OnGotFocus( e );
@@ -119,7 +119,7 @@ namespace NBTExplorer.Vendor.MultiSelectTreeView
 			{
 				base.SelectedNode = null;
 
-				TreeNode node = this.GetNodeAt( e.Location );
+				TreeNode node = GetNodeAt( e.Location );
 				if( node != null )
 				{
 					int leftBound = node.Bounds.X; // - 20; // Allow user to click on image
@@ -157,7 +157,7 @@ namespace NBTExplorer.Vendor.MultiSelectTreeView
 			try
 			{
 				// Check to see if a node was clicked on 
-				TreeNode node = this.GetNodeAt( e.Location );
+				TreeNode node = GetNodeAt( e.Location );
 				if( node != null )
 				{
 					if( ModifierKeys == Keys.None && m_SelectedNodes.Contains( node ) )
@@ -188,18 +188,17 @@ namespace NBTExplorer.Vendor.MultiSelectTreeView
 			// dragged is selected, drag the entire selection.
 			try
 			{
-				TreeNode node = e.Item as TreeNode;
 
-				if( node != null )
-				{
-					if( !m_SelectedNodes.Contains( node ) )
-					{
-						SelectSingleNode( node );
-						ToggleNode( node, true );
-					}
-				}
+                if (e.Item is TreeNode node)
+                {
+                    if (!m_SelectedNodes.Contains(node))
+                    {
+                        SelectSingleNode(node);
+                        ToggleNode(node, true);
+                    }
+                }
 
-				base.OnItemDrag( e );
+                base.OnItemDrag( e );
 			}
 			catch( Exception ex )
 			{
@@ -253,9 +252,9 @@ namespace NBTExplorer.Vendor.MultiSelectTreeView
 			{
 				// Nothing is selected in the tree, this isn't a good state
 				// select the top node
-				if( m_SelectedNode == null && this.TopNode != null )
+				if( m_SelectedNode == null && TopNode != null )
 				{
-					ToggleNode( this.TopNode, true );
+					ToggleNode( TopNode, true );
 				}
 
 				// Nothing is still selected in the tree, this isn't a good state, leave.
@@ -310,9 +309,9 @@ namespace NBTExplorer.Vendor.MultiSelectTreeView
 						if( m_SelectedNode.Parent == null )
 						{
 							// Select all of the root nodes up to this point 
-							if( this.Nodes.Count > 0 )
+							if( Nodes.Count > 0 )
 							{
-								SelectNode( this.Nodes[0] );
+								SelectNode( Nodes[0] );
 							}
 						}
 						else
@@ -324,9 +323,9 @@ namespace NBTExplorer.Vendor.MultiSelectTreeView
 					else
 					{
 						// Select this first node in the tree
-						if( this.Nodes.Count > 0 )
+						if( Nodes.Count > 0 )
 						{
-							SelectSingleNode( this.Nodes[0] );
+							SelectSingleNode( Nodes[0] );
 						}
 					}
 				}
@@ -337,9 +336,9 @@ namespace NBTExplorer.Vendor.MultiSelectTreeView
 						if( m_SelectedNode.Parent == null )
 						{
 							// Select the last ROOT node in the tree
-							if( this.Nodes.Count > 0 )
+							if( Nodes.Count > 0 )
 							{
-								SelectNode( this.Nodes[this.Nodes.Count - 1] );
+								SelectNode( Nodes[Nodes.Count - 1] );
 							}
 						}
 						else
@@ -350,11 +349,11 @@ namespace NBTExplorer.Vendor.MultiSelectTreeView
 					}
 					else
 					{
-						if( this.Nodes.Count > 0 )
+						if( Nodes.Count > 0 )
 						{
 							// Select the last node visible node in the tree.
 							// Don't expand branches incase the tree is virtual
-							TreeNode ndLast = this.Nodes[0].LastNode;
+							TreeNode ndLast = Nodes[0].LastNode;
 							while( ndLast.IsExpanded && ( ndLast.LastNode != null ) )
 							{
 								ndLast = ndLast.LastNode;
@@ -366,7 +365,7 @@ namespace NBTExplorer.Vendor.MultiSelectTreeView
 				else if( e.KeyCode == Keys.PageUp )
 				{
 					// Select the highest node in the display
-					int nCount = this.VisibleCount;
+					int nCount = VisibleCount;
 					TreeNode ndCurrent = m_SelectedNode;
 					while( ( nCount ) > 0 && ( ndCurrent.PrevVisibleNode != null ) )
 					{
@@ -378,7 +377,7 @@ namespace NBTExplorer.Vendor.MultiSelectTreeView
 				else if( e.KeyCode == Keys.PageDown )
 				{
 					// Select the lowest node in the display
-					int nCount = this.VisibleCount;
+					int nCount = VisibleCount;
 					TreeNode ndCurrent = m_SelectedNode;
 					while( ( nCount ) > 0 && ( ndCurrent.NextVisibleNode != null ) )
 					{
@@ -412,7 +411,7 @@ namespace NBTExplorer.Vendor.MultiSelectTreeView
 			}
 			finally
 			{
-				this.EndUpdate();
+				EndUpdate();
 			}
 		}
 
@@ -424,7 +423,7 @@ namespace NBTExplorer.Vendor.MultiSelectTreeView
 		{
 			try
 			{
-				this.BeginUpdate();
+				BeginUpdate();
 
 				if( m_SelectedNode == null || ModifierKeys == Keys.Control )
 				{
@@ -553,7 +552,7 @@ namespace NBTExplorer.Vendor.MultiSelectTreeView
 			}
 			finally
 			{
-				this.EndUpdate();
+				EndUpdate();
 			}
 		}
 
@@ -563,8 +562,8 @@ namespace NBTExplorer.Vendor.MultiSelectTreeView
 			{
 				foreach( TreeNode node in m_SelectedNodes )
 				{
-					node.BackColor = this.BackColor;
-					node.ForeColor = this.ForeColor;
+					node.BackColor = BackColor;
+					node.ForeColor = ForeColor;
 				}
 			}
 			finally
@@ -601,8 +600,8 @@ namespace NBTExplorer.Vendor.MultiSelectTreeView
 			else
 			{
 				m_SelectedNodes.Remove( node );
-				node.BackColor = this.BackColor;
-				node.ForeColor = this.ForeColor;
+				node.BackColor = BackColor;
+				node.ForeColor = ForeColor;
 			}
 		}
 

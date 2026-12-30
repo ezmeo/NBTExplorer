@@ -1,7 +1,7 @@
-﻿using System;
-using System.Collections.Generic;
-using NBTExplorer.Model;
+﻿using NBTExplorer.Model;
 using NBTUtil.Ops;
+using System;
+using System.Collections.Generic;
 
 namespace NBTUtil
 {

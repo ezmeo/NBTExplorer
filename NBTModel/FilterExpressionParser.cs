@@ -3,11 +3,11 @@ using System.Collections.Generic;
 
 namespace NBTExplorer.Model
 {
-    class FilterExpressionParser
+    /*class FilterExpressionParser
     {
         private Stack<string> argStack = new Stack<string>();
 
-        /*public bool Parse (DataNode targetNode, List<string> tokens)
+        public bool Parse (DataNode targetNode, List<string> tokens)
         {
             Queue<string> tokenQueue = new Queue<string>(FilterExpressionConverter.Convert(tokens));
 
@@ -19,8 +19,8 @@ namespace NBTExplorer.Model
 
                 }
             }
-        }*/
-    }
+        }
+    }*/
 
     static class FilterExpressionConverter
     {

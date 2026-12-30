@@ -1,6 +1,6 @@
-﻿using System;
+﻿using NBTExplorer.Model;
+using System;
 using System.Collections.Generic;
-using NBTExplorer.Model;
 
 namespace NBTUtil
 {

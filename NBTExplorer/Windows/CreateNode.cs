@@ -1,7 +1,7 @@
-﻿using System;
+﻿using Substrate.Nbt;
+using System;
 using System.Collections.Generic;
 using System.Windows.Forms;
-using Substrate.Nbt;
 
 namespace NBTExplorer.Windows
 {
@@ -131,7 +131,7 @@ namespace NBTExplorer.Windows
             if (!IsTagSizedType)
                 return true;
 
-            if (!Int32.TryParse(_sizeField.Text.Trim(), out _size)) {
+            if (!int.TryParse(_sizeField.Text.Trim(), out _size)) {
                 MessageBox.Show(Properties.Resources.CreateNodeErrorInvalidSize);
                 return false;
             }

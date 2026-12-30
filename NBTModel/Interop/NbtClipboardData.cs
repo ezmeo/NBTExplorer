@@ -1,6 +1,6 @@
-﻿using System;
+﻿using Substrate.Nbt;
+using System;
 using System.IO;
-using Substrate.Nbt;
 
 namespace NBTModel.Interop
 {
@@ -18,8 +18,10 @@ namespace NBTModel.Interop
 
         public static byte[] SerializeNode (TagNode node)
         {
-            TagNodeCompound root = new TagNodeCompound();
-            root.Add("root", node);
+            TagNodeCompound root = new TagNodeCompound
+            {
+                { "root", node }
+            };
             NbtTree tree = new NbtTree(root);
 
             using (MemoryStream ms = new MemoryStream()) {

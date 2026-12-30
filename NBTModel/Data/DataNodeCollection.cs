@@ -1,6 +1,6 @@
-﻿using System;
+﻿using NBTExplorer.Utility;
+using System;
 using System.Collections.Generic;
-using NBTExplorer.Utility;
 
 namespace NBTExplorer.Model
 {
@@ -30,7 +30,7 @@ namespace NBTExplorer.Model
         public void Insert (int index, DataNode item)
         {
             if (item == null)
-                throw new ArgumentNullException("item");
+                throw new ArgumentNullException(nameof(item));
             if (item.Parent != null)
                 throw new ArgumentException(Properties.Resources.ErrorAssignItem);
 
@@ -43,7 +43,7 @@ namespace NBTExplorer.Model
         public void RemoveAt (int index)
         {
             if (index < 0 || index >= _nodes.Count)
-                throw new ArgumentOutOfRangeException("index");
+                throw new ArgumentOutOfRangeException(nameof(index));
 
             DataNode node = _nodes[index];
             node.Parent = null;
@@ -58,7 +58,7 @@ namespace NBTExplorer.Model
             set
             {
                 if (index < 0 || index > _nodes.Count)
-                    throw new ArgumentOutOfRangeException("index");
+                    throw new ArgumentOutOfRangeException(nameof(index));
                 if (value == null)
                     throw new ArgumentNullException("item");
                 if (value.Parent != null)
@@ -74,7 +74,7 @@ namespace NBTExplorer.Model
         public void Add (DataNode item)
         {
             if (item == null)
-                throw new ArgumentNullException("item");
+                throw new ArgumentNullException(nameof(item));
             if (item.Parent != null)
                 throw new ArgumentException(Properties.Resources.ErrorAssignItem);
 

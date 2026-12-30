@@ -1,7 +1,7 @@
-﻿using System.Collections.Generic;
+﻿using NBTExplorer.Model;
+using System.Collections.Generic;
 using System.Diagnostics;
 using System.Globalization;
-using NBTExplorer.Model;
 
 namespace NBTExplorer
 {

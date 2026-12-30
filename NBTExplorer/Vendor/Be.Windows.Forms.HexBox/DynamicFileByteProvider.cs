@@ -1,5 +1,4 @@
 using System;
-using System.Text;
 using System.IO;
 
 namespace Be.Windows.Forms
@@ -18,8 +17,6 @@ namespace Be.Windows.Forms
         string _fileName;
         Stream _stream;
         DataMap _dataMap;
-        long _totalLength;
-        bool _readOnly;
 
         /// <summary>
         /// Constructs a new <see cref="DynamicFileByteProvider" /> instance.
@@ -45,7 +42,7 @@ namespace Be.Windows.Forms
                 _stream = File.Open(fileName, FileMode.Open, FileAccess.Read, FileShare.ReadWrite);
             }
 
-            _readOnly = readOnly;
+            ReadOnly = readOnly;
 
             ReInitialize();
         }
@@ -65,7 +62,7 @@ namespace Be.Windows.Forms
                 throw new ArgumentException("stream must supported seek operations(CanSeek)");
 
             _stream = stream;
-            _readOnly = !stream.CanWrite;
+            ReadOnly = !stream.CanWrite;
             ReInitialize();
         }
 
@@ -85,10 +82,8 @@ namespace Be.Windows.Forms
         /// </summary>
         public byte ReadByte(long index)
         {
-            long blockOffset;
-            DataBlock block = GetDataBlock(index, out blockOffset);
-            FileDataBlock fileBlock = block as FileDataBlock;
-            if (fileBlock != null)
+            DataBlock block = GetDataBlock(index, out long blockOffset);
+            if (block is FileDataBlock fileBlock)
             {
                 return ReadByteFromFile(fileBlock.FileOffset + index - blockOffset);
             }
@@ -107,12 +102,10 @@ namespace Be.Windows.Forms
             try
             {
                 // Find the block affected.
-                long blockOffset;
-                DataBlock block = GetDataBlock(index, out blockOffset);
+                DataBlock block = GetDataBlock(index, out long blockOffset);
 
                 // If the byte is already in a memory block, modify it.
-                MemoryDataBlock memoryBlock = block as MemoryDataBlock;
-                if (memoryBlock != null)
+                if (block is MemoryDataBlock memoryBlock)
                 {
                     memoryBlock.Data[index - blockOffset] = value;
                     return;
@@ -123,8 +116,7 @@ namespace Be.Windows.Forms
                 // If the byte changing is the first byte in the block and the previous block is a memory block, extend that.
                 if (blockOffset == index && block.PreviousBlock != null)
                 {
-                    MemoryDataBlock previousMemoryBlock = block.PreviousBlock as MemoryDataBlock;
-                    if (previousMemoryBlock != null)
+                    if (block.PreviousBlock is MemoryDataBlock previousMemoryBlock)
                     {
                         previousMemoryBlock.AddByteToEnd(value);
                         fileBlock.RemoveBytesFromStart(1);
@@ -139,8 +131,7 @@ namespace Be.Windows.Forms
                 // If the byte changing is the last byte in the block and the next block is a memory block, extend that.
                 if (blockOffset + fileBlock.Length - 1 == index && block.NextBlock != null)
                 {
-                    MemoryDataBlock nextMemoryBlock = block.NextBlock as MemoryDataBlock;
-                    if (nextMemoryBlock != null)
+                    if (block.NextBlock is MemoryDataBlock nextMemoryBlock)
                     {
                         nextMemoryBlock.AddByteToStart(value);
                         fileBlock.RemoveBytesFromEnd(1);
@@ -193,12 +184,10 @@ namespace Be.Windows.Forms
             try
             {
                 // Find the block affected.
-                long blockOffset;
-                DataBlock block = GetDataBlock(index, out blockOffset);
+                DataBlock block = GetDataBlock(index, out long blockOffset);
 
                 // If the insertion point is in a memory block, just insert it.
-                MemoryDataBlock memoryBlock = block as MemoryDataBlock;
-                if (memoryBlock != null)
+                if (block is MemoryDataBlock memoryBlock)
                 {
                     memoryBlock.InsertBytes(index - blockOffset, bs);
                     return;
@@ -209,8 +198,7 @@ namespace Be.Windows.Forms
                 // If the insertion point is at the start of a file block, and the previous block is a memory block, append it to that block.
                 if (blockOffset == index && block.PreviousBlock != null)
                 {
-                    MemoryDataBlock previousMemoryBlock = block.PreviousBlock as MemoryDataBlock;
-                    if (previousMemoryBlock != null)
+                    if (block.PreviousBlock is MemoryDataBlock previousMemoryBlock)
                     {
                         previousMemoryBlock.InsertBytes(previousMemoryBlock.Length, bs);
                         return;
@@ -246,7 +234,7 @@ namespace Be.Windows.Forms
             }
             finally
             {
-                _totalLength += bs.Length;
+                Length += bs.Length;
                 OnLengthChanged(EventArgs.Empty);
                 OnChanged(EventArgs.Empty);
             }
@@ -262,8 +250,7 @@ namespace Be.Windows.Forms
                 long bytesToDelete = length;
 
                 // Find the first block affected.
-                long blockOffset;
-                DataBlock block = GetDataBlock(index, out blockOffset);
+                DataBlock block = GetDataBlock(index, out long blockOffset);
 
                 // Truncate or remove each block as necessary.
                 while ((bytesToDelete > 0) && (block != null))
@@ -291,7 +278,7 @@ namespace Be.Windows.Forms
             }
             finally
             {
-                _totalLength -= length;
+                Length -= length;
                 OnLengthChanged(EventArgs.Empty);
                 OnChanged(EventArgs.Empty);
             }
@@ -300,23 +287,17 @@ namespace Be.Windows.Forms
         /// <summary>
         /// See <see cref="IByteProvider.Length" /> for more information.
         /// </summary>
-        public long Length
-        {
-            get
-            {
-                return _totalLength;
-            }
-        }
+        public long Length { get; private set; }
 
         /// <summary>
         /// See <see cref="IByteProvider.HasChanges" /> for more information.
         /// </summary>
         public bool HasChanges()
         {
-            if (_readOnly)
+            if (ReadOnly)
                 return false;
 
-            if (_totalLength != _stream.Length)
+            if (Length != _stream.Length)
             {
                 return true;
             }
@@ -324,8 +305,7 @@ namespace Be.Windows.Forms
             long offset = 0;
             for (DataBlock block = _dataMap.FirstBlock; block != null; block = block.NextBlock)
             {
-                FileDataBlock fileBlock = block as FileDataBlock;
-                if (fileBlock == null)
+                if (!(block is FileDataBlock fileBlock))
                 {
                     return true;
                 }
@@ -345,24 +325,23 @@ namespace Be.Windows.Forms
         /// </summary>
         public void ApplyChanges()
         {
-            if (_readOnly)
+            if (ReadOnly)
                 throw new OperationCanceledException("File is in read-only mode");
 
             // This method is implemented to efficiently save the changes to the same file stream opened for reading.
             // Saving to a separate file would be a much simpler implementation.
 
             // Firstly, extend the file length (if necessary) to ensure that there is enough disk space.
-            if (_totalLength > _stream.Length)
+            if (Length > _stream.Length)
             {
-                _stream.SetLength(_totalLength);
+                _stream.SetLength(Length);
             }
 
             // Secondly, shift around any file sections that have moved.
             long dataOffset = 0;
             for (DataBlock block = _dataMap.FirstBlock; block != null; block = block.NextBlock)
             {
-                FileDataBlock fileBlock = block as FileDataBlock;
-                if (fileBlock != null && fileBlock.FileOffset != dataOffset)
+                if (block is FileDataBlock fileBlock && fileBlock.FileOffset != dataOffset)
                 {
                     MoveFileBlock(fileBlock, dataOffset);
                 }
@@ -373,8 +352,7 @@ namespace Be.Windows.Forms
             dataOffset = 0;
             for (DataBlock block = _dataMap.FirstBlock; block != null; block = block.NextBlock)
             {
-                MemoryDataBlock memoryBlock = block as MemoryDataBlock;
-                if (memoryBlock != null)
+                if (block is MemoryDataBlock memoryBlock)
                 {
                     _stream.Position = dataOffset;
                     for (int memoryOffset = 0; memoryOffset < memoryBlock.Length; memoryOffset += COPY_BLOCK_SIZE)
@@ -386,7 +364,7 @@ namespace Be.Windows.Forms
             }
 
             // Finally, if the file has shortened, truncate the stream.
-            _stream.SetLength(_totalLength);
+            _stream.SetLength(Length);
             ReInitialize();
         }
 
@@ -395,7 +373,7 @@ namespace Be.Windows.Forms
         /// </summary>
         public bool SupportsWriteByte()
         {
-            return !_readOnly;
+            return !ReadOnly;
         }
 
         /// <summary>
@@ -403,7 +381,7 @@ namespace Be.Windows.Forms
         /// </summary>
         public bool SupportsInsertBytes()
         {
-            return !_readOnly;
+            return !ReadOnly;
         }
 
         /// <summary>
@@ -411,7 +389,7 @@ namespace Be.Windows.Forms
         /// </summary>
         public bool SupportsDeleteBytes()
         {
-            return !_readOnly;
+            return !ReadOnly;
         }
         #endregion
 
@@ -443,28 +421,21 @@ namespace Be.Windows.Forms
         /// <summary>
         /// Gets a value, if the file is opened in read-only mode.
         /// </summary>
-        public bool ReadOnly
-        {
-            get { return _readOnly; }
-        }
+        public bool ReadOnly { get; }
 
         void OnLengthChanged(EventArgs e)
         {
-            if (LengthChanged != null)
-                LengthChanged(this, e);
+            LengthChanged?.Invoke(this, e);
         }
 
         void OnChanged(EventArgs e)
         {
-            if (Changed != null)
-            {
-                Changed(this, e);
-            }
+            Changed?.Invoke(this, e);
         }
 
         DataBlock GetDataBlock(long findOffset, out long blockOffset)
         {
-            if (findOffset < 0 || findOffset > _totalLength)
+            if (findOffset < 0 || findOffset > Length)
             {
                 throw new ArgumentOutOfRangeException("findOffset");
             }
@@ -489,8 +460,7 @@ namespace Be.Windows.Forms
             block = block.NextBlock;
             while (block != null)
             {
-                FileDataBlock fileBlock = block as FileDataBlock;
-                if (fileBlock != null)
+                if (block is FileDataBlock fileBlock)
                 {
                     return fileBlock;
                 }
@@ -513,8 +483,7 @@ namespace Be.Windows.Forms
         void MoveFileBlock(FileDataBlock fileBlock, long dataOffset)
         {
             // First, determine whether the next file block needs to move before this one.
-            long nextDataOffset;
-			FileDataBlock nextFileBlock = GetNextFileDataBlock(fileBlock, dataOffset, out nextDataOffset);
+            FileDataBlock nextFileBlock = GetNextFileDataBlock(fileBlock, dataOffset, out long nextDataOffset);
             if (nextFileBlock != null && dataOffset + fileBlock.Length > nextFileBlock.FileOffset)
             {
                 // The next block needs to move first, so do that now.
@@ -563,7 +532,7 @@ namespace Be.Windows.Forms
         {
             _dataMap = new DataMap();
             _dataMap.AddFirst(new FileDataBlock(0, _stream.Length));
-            _totalLength = _stream.Length;
+            Length = _stream.Length;
         }
     }
 }

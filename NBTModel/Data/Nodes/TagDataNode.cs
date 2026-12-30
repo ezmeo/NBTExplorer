@@ -1,7 +1,7 @@
-﻿using System;
-using System.Collections.Generic;
-using NBTModel.Interop;
+﻿using NBTModel.Interop;
 using Substrate.Nbt;
+using System;
+using System.Collections.Generic;
 
 namespace NBTExplorer.Model
 {
@@ -92,20 +92,22 @@ namespace NBTExplorer.Model
 
         static TagDataNode ()
         {
-            _tagRegistry = new Dictionary<TagType, Type>();
-            _tagRegistry[TagType.TAG_BYTE] = typeof(TagByteDataNode);
-            _tagRegistry[TagType.TAG_BYTE_ARRAY] = typeof(TagByteArrayDataNode);
-            _tagRegistry[TagType.TAG_COMPOUND] = typeof(TagCompoundDataNode);
-            _tagRegistry[TagType.TAG_DOUBLE] = typeof(TagDoubleDataNode);
-            _tagRegistry[TagType.TAG_FLOAT] = typeof(TagFloatDataNode);
-            _tagRegistry[TagType.TAG_INT] = typeof(TagIntDataNode);
-            _tagRegistry[TagType.TAG_INT_ARRAY] = typeof(TagIntArrayDataNode);
-            _tagRegistry[TagType.TAG_LIST] = typeof(TagListDataNode);
-            _tagRegistry[TagType.TAG_LONG] = typeof(TagLongDataNode);
-            _tagRegistry[TagType.TAG_LONG_ARRAY] = typeof(TagLongArrayDataNode);
-            _tagRegistry[TagType.TAG_SHORT] = typeof(TagShortDataNode);
-            _tagRegistry[TagType.TAG_SHORT_ARRAY] = typeof(TagShortArrayDataNode);
-            _tagRegistry[TagType.TAG_STRING] = typeof(TagStringDataNode);
+            _tagRegistry = new Dictionary<TagType, Type>
+            {
+                [TagType.TAG_BYTE] = typeof(TagByteDataNode),
+                [TagType.TAG_BYTE_ARRAY] = typeof(TagByteArrayDataNode),
+                [TagType.TAG_COMPOUND] = typeof(TagCompoundDataNode),
+                [TagType.TAG_DOUBLE] = typeof(TagDoubleDataNode),
+                [TagType.TAG_FLOAT] = typeof(TagFloatDataNode),
+                [TagType.TAG_INT] = typeof(TagIntDataNode),
+                [TagType.TAG_INT_ARRAY] = typeof(TagIntArrayDataNode),
+                [TagType.TAG_LIST] = typeof(TagListDataNode),
+                [TagType.TAG_LONG] = typeof(TagLongDataNode),
+                [TagType.TAG_LONG_ARRAY] = typeof(TagLongArrayDataNode),
+                [TagType.TAG_SHORT] = typeof(TagShortDataNode),
+                [TagType.TAG_SHORT_ARRAY] = typeof(TagShortArrayDataNode),
+                [TagType.TAG_STRING] = typeof(TagStringDataNode)
+            };
         }
 
         static public TagDataNode CreateFromTag (TagNode tag)

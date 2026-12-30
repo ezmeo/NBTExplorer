@@ -1,13 +1,13 @@
-﻿using System;
-using System.Collections.Generic;
-using System.IO;
-using System.Windows.Forms;
-using NBTExplorer.Model;
+﻿using NBTExplorer.Model;
+using NBTExplorer.Utility;
 using NBTExplorer.Vendor.MultiSelectTreeView;
 using NBTExplorer.Windows;
 using Substrate.Nbt;
+using System;
 using System.Collections;
-using NBTExplorer.Utility;
+using System.Collections.Generic;
+using System.IO;
+using System.Windows.Forms;
 
 namespace NBTExplorer.Controllers
 {

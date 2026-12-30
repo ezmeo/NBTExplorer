@@ -1,10 +1,10 @@
-﻿using System;
-using System.Windows.Forms;
-using Be.Windows.Forms;
-using System.IO;
+﻿using Be.Windows.Forms;
+using System;
 using System.Collections.Generic;
-using System.Text;
 using System.Drawing;
+using System.IO;
+using System.Text;
+using System.Windows.Forms;
 
 namespace NBTExplorer.Windows
 {
@@ -111,12 +111,12 @@ namespace NBTExplorer.Windows
 
             public override byte[] GetRawData ()
             {
-                return HexEditor.TextToRaw(_textBox.Text, BytesPerElem);
+                return TextToRaw(_textBox.Text, BytesPerElem);
             }
 
             public override void SetRawData (byte[] data)
             {
-                _textBox.Text = HexEditor.RawToText(data, BytesPerElem);
+                _textBox.Text = RawToText(data, BytesPerElem);
                 RebuildElementIndex();
             }
 
@@ -125,7 +125,7 @@ namespace NBTExplorer.Windows
                 _elemIndex.Clear();
 
                 int element = 0;
-                String text = _textBox.Text;
+                string text = _textBox.Text;
                 bool lcw = true;
 
                 for (int i = 0; i < text.Length; i++) {
@@ -326,7 +326,7 @@ namespace NBTExplorer.Windows
             viewTabs.Deselected += (o, e) => { _previousPage = e.TabPage; };
             viewTabs.Selecting += HandleTabChanged;
 
-            this.Text = string.Format(Properties.Resources.EditHexWindowTitle, tagName);
+            Text = string.Format(Properties.Resources.EditHexWindowTitle, tagName);
 
             _bytesPerElem = bytesPerElem;
 
@@ -369,12 +369,12 @@ namespace NBTExplorer.Windows
             Close();
         }
 
-        private String RawToText (byte[] data)
+        private string RawToText (byte[] data)
         {
             return RawToText(data, _bytesPerElem);
         }
 
-        private static String RawToText (byte[] data, int bytesPerElem)
+        private static string RawToText (byte[] data, int bytesPerElem)
         {
             switch (bytesPerElem) {
                 case 1: return RawToText(data, bytesPerElem, 16);
@@ -385,7 +385,7 @@ namespace NBTExplorer.Windows
             }
         }
 
-        private static String RawToText (byte[] data, int bytesPerElem, int elementsPerLine)
+        private static string RawToText (byte[] data, int bytesPerElem, int elementsPerLine)
         {
             StringBuilder builder = new StringBuilder();
 
@@ -494,7 +494,7 @@ namespace NBTExplorer.Windows
                     byte[] raw = new byte[fstr.Length];
                     fstr.Read(raw, 0, (int)fstr.Length);
 
-                    string text = System.Text.Encoding.UTF8.GetString(raw, 0, raw.Length);
+                    string text = Encoding.UTF8.GetString(raw, 0, raw.Length);
                     Data = TextToRaw(text);
 
                     EditView view = _views[viewTabs.SelectedTab];
@@ -530,7 +530,7 @@ namespace NBTExplorer.Windows
                     EditView view = _views[viewTabs.SelectedTab];
                     string text = RawToText(view.GetRawData());
 
-                    byte[] data = System.Text.Encoding.UTF8.GetBytes(text);
+                    byte[] data = Encoding.UTF8.GetBytes(text);
                     fstr.Write(data, 0, data.Length);
                 }
             }

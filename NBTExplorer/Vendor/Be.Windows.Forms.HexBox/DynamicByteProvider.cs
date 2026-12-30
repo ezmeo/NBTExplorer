@@ -12,16 +12,12 @@ namespace Be.Windows.Forms
 		/// Contains information about changes.
 		/// </summary>
 		bool _hasChanges;
-		/// <summary>
-		/// Contains a byte collection.
-		/// </summary>
-		List<byte> _bytes;
 
-		/// <summary>
-		/// Initializes a new instance of the DynamicByteProvider class.
-		/// </summary>
-		/// <param name="data"></param>
-		public DynamicByteProvider(byte[] data) : this(new List<Byte>(data)) 
+        /// <summary>
+        /// Initializes a new instance of the DynamicByteProvider class.
+        /// </summary>
+        /// <param name="data"></param>
+        public DynamicByteProvider(byte[] data) : this(new List<byte>(data)) 
 		{
 		}
 
@@ -29,9 +25,9 @@ namespace Be.Windows.Forms
 		/// Initializes a new instance of the DynamicByteProvider class.
 		/// </summary>
 		/// <param name="bytes"></param>
-		public DynamicByteProvider(List<Byte> bytes)
+		public DynamicByteProvider(List<byte> bytes)
 		{
-			_bytes = bytes;
+			Bytes = bytes;
 		}
 
 		/// <summary>
@@ -41,32 +37,27 @@ namespace Be.Windows.Forms
 		{
 			_hasChanges = true;
 
-			if(Changed != null)
-				Changed(this, e);
-		}
+            Changed?.Invoke(this, e);
+        }
 
 		/// <summary>
 		/// Raises the LengthChanged event.
 		/// </summary>
 		void OnLengthChanged(EventArgs e)
 		{
-			if(LengthChanged != null)
-				LengthChanged(this, e);
-		}
+            LengthChanged?.Invoke(this, e);
+        }
 
-		/// <summary>
-		/// Gets the byte collection.
-		/// </summary>
-		public List<Byte> Bytes
-		{
-			get { return _bytes; }
-		}
+        /// <summary>
+        /// Gets the byte collection.
+        /// </summary>
+        public List<Byte> Bytes { get; }
 
-		#region IByteProvider Members
-		/// <summary>
-		/// True, when changes are done.
-		/// </summary>
-		public bool HasChanges()
+        #region IByteProvider Members
+        /// <summary>
+        /// True, when changes are done.
+        /// </summary>
+        public bool HasChanges()
 		{
 			return _hasChanges;
 		}
@@ -96,7 +87,7 @@ namespace Be.Windows.Forms
 		/// <param name="index">the index of the byte to read</param>
 		/// <returns>the byte</returns>
 		public byte ReadByte(long index)
-		{ return _bytes[(int)index]; }
+		{ return Bytes[(int)index]; }
 
 		/// <summary>
 		/// Write a byte into the byte collection.
@@ -105,7 +96,7 @@ namespace Be.Windows.Forms
 		/// <param name="value">the byte</param>
 		public void WriteByte(long index, byte value)
 		{
-			_bytes[(int)index] = value;
+			Bytes[(int)index] = value;
 			OnChanged(EventArgs.Empty);
 		}
 
@@ -118,7 +109,7 @@ namespace Be.Windows.Forms
 		{ 
 			int internal_index = (int)Math.Max(0, index);
 			int internal_length = (int)Math.Min((int)Length, length);
-			_bytes.RemoveRange(internal_index, internal_length); 
+			Bytes.RemoveRange(internal_index, internal_length); 
 
 			OnLengthChanged(EventArgs.Empty);
 			OnChanged(EventArgs.Empty);
@@ -131,7 +122,7 @@ namespace Be.Windows.Forms
 		/// <param name="bs">the byte array to insert</param>
 		public void InsertBytes(long index, byte[] bs)
 		{ 
-			_bytes.InsertRange((int)index, bs); 
+			Bytes.InsertRange((int)index, bs); 
 
 			OnLengthChanged(EventArgs.Empty);
 			OnChanged(EventArgs.Empty);
@@ -144,7 +135,7 @@ namespace Be.Windows.Forms
 		{
 			get
 			{
-				return _bytes.Count;
+				return Bytes.Count;
 			}
 		}
 

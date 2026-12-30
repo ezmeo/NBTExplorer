@@ -1,13 +1,13 @@
-﻿using System.IO;
-using System.Text.RegularExpressions;
+﻿using NBTModel.Interop;
 using System.Collections.Generic;
-using NBTModel.Interop;
+using System.IO;
+using System.Text.RegularExpressions;
 
 namespace NBTExplorer.Model
 {
     public class CubicRegionDataNode : DataNode
     {
-        private string _path;
+        private readonly string _path;
         private CubicRegionFile _region;
 
         private static Regex _namePattern = new Regex(@"^r2(\.-?\d+){3}\.(mcr|mca)$");

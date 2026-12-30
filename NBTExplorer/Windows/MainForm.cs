@@ -1,19 +1,19 @@
-﻿using System;
+﻿using NBTExplorer.Controllers;
+using NBTExplorer.Model;
+using NBTExplorer.Properties;
+using Substrate.Nbt;
+using System;
 using System.Collections.Generic;
 using System.Collections.Specialized;
 using System.ComponentModel;
 using System.IO;
 using System.Threading;
 using System.Windows.Forms;
-using NBTExplorer.Model;
-using NBTExplorer.Properties;
-using Substrate.Nbt;
-using NBTExplorer.Controllers;
 
 namespace NBTExplorer.Windows
 {
-    using Predicates = NodeTreeController.Predicates;
     using NBTModel.Interop;
+    using Predicates = NodeTreeController.Predicates;
 
     public partial class MainForm : Form
     {

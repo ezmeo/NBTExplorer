@@ -1,8 +1,8 @@
-﻿using System.Windows.Forms;
-using NBTExplorer.Model.Search;
+﻿using NBTExplorer.Model.Search;
 using NBTExplorer.Windows;
 using NBTExplorer.Windows.Search;
 using Substrate.Nbt;
+using System.Windows.Forms;
 
 namespace NBTExplorer.Controllers
 {

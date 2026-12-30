@@ -128,7 +128,6 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
-using System.Globalization;
 using System.IO;
 using System.Runtime.Serialization;
 using System.Security.Permissions;
@@ -241,45 +240,21 @@ namespace NDesk.Options
 
     public class OptionContext
     {
-        private Option option;
-        private string name;
-        private int index;
-        private OptionSet set;
-        private OptionValueCollection c;
-
         public OptionContext (OptionSet set)
         {
-            this.set = set;
-            this.c = new OptionValueCollection(this);
+            OptionSet = set;
+            OptionValues = new OptionValueCollection(this);
         }
 
-        public Option Option
-        {
-            get { return option; }
-            set { option = value; }
-        }
+        public Option Option { get; set; }
 
-        public string OptionName
-        {
-            get { return name; }
-            set { name = value; }
-        }
+        public string OptionName { get; set; }
 
-        public int OptionIndex
-        {
-            get { return index; }
-            set { index = value; }
-        }
+        public int OptionIndex { get; set; }
 
-        public OptionSet OptionSet
-        {
-            get { return set; }
-        }
+        public OptionSet OptionSet { get; }
 
-        public OptionValueCollection OptionValues
-        {
-            get { return c; }
-        }
+        public OptionValueCollection OptionValues { get; }
     }
 
     public enum OptionValueType
@@ -291,12 +266,6 @@ namespace NDesk.Options
 
     public abstract class Option
     {
-        string prototype, description;
-        string[] names;
-        OptionValueType type;
-        int count;
-        string[] separators;
-
         protected Option (string prototype, string description)
             : this(prototype, description, 1)
         {
@@ -311,47 +280,47 @@ namespace NDesk.Options
             if (maxValueCount < 0)
                 throw new ArgumentOutOfRangeException("maxValueCount");
 
-            this.prototype = prototype;
-            this.names = prototype.Split('|');
-            this.description = description;
-            this.count = maxValueCount;
-            this.type = ParsePrototype();
+            Prototype = prototype;
+            Names = prototype.Split('|');
+            Description = description;
+            MaxValueCount = maxValueCount;
+            OptionValueType = ParsePrototype();
 
-            if (this.count == 0 && type != OptionValueType.None)
+            if (MaxValueCount == 0 && OptionValueType != OptionValueType.None)
                 throw new ArgumentException(
                         "Cannot provide maxValueCount of 0 for OptionValueType.Required or " +
                             "OptionValueType.Optional.",
                         "maxValueCount");
-            if (this.type == OptionValueType.None && maxValueCount > 1)
+            if (OptionValueType == OptionValueType.None && maxValueCount > 1)
                 throw new ArgumentException(
                         string.Format("Cannot provide maxValueCount of {0} for OptionValueType.None.", maxValueCount),
                         "maxValueCount");
-            if (Array.IndexOf(names, "<>") >= 0 &&
-                    ((names.Length == 1 && this.type != OptionValueType.None) ||
-                     (names.Length > 1 && this.MaxValueCount > 1)))
+            if (Array.IndexOf(Names, "<>") >= 0 &&
+                    ((Names.Length == 1 && this.OptionValueType != OptionValueType.None) ||
+                     (Names.Length > 1 && this.MaxValueCount > 1)))
                 throw new ArgumentException(
                         "The default option handler '<>' cannot require values.",
                         "prototype");
 
-            for (int i = 0; i < names.Length; i++)
-                names[i] = names[i].ToLower();
+            for (int i = 0; i < Names.Length; i++)
+                Names[i] = Names[i].ToLower();
         }
 
-        public string Prototype { get { return prototype; } }
-        public string Description { get { return description; } }
-        public OptionValueType OptionValueType { get { return type; } }
-        public int MaxValueCount { get { return count; } }
+        public string Prototype { get; }
+        public string Description { get; }
+        public OptionValueType OptionValueType { get; }
+        public int MaxValueCount { get; }
 
         public string[] GetNames ()
         {
-            return (string[])names.Clone();
+            return (string[])Names.Clone();
         }
 
         public string[] GetValueSeparators ()
         {
-            if (separators == null)
+            if (ValueSeparators == null)
                 return new string[0];
-            return (string[])separators.Clone();
+            return (string[])ValueSeparators.Clone();
         }
 
         protected static T Parse<T> (string value, OptionContext c)
@@ -372,8 +341,8 @@ namespace NDesk.Options
             return t;
         }
 
-        internal string[] Names { get { return names; } }
-        internal string[] ValueSeparators { get { return separators; } }
+        internal string[] Names { get; }
+        internal string[] ValueSeparators { get; private set; }
 
         static readonly char[] NameTerminator = new char[] { '=', ':' };
 
@@ -381,15 +350,15 @@ namespace NDesk.Options
         {
             char type = '\0';
             List<string> seps = new List<string>();
-            for (int i = 0; i < names.Length; ++i) {
-                string name = names[i];
+            for (int i = 0; i < Names.Length; ++i) {
+                string name = Names[i];
                 if (name.Length == 0)
                     throw new ArgumentException("Empty option names are not supported.", "prototype");
 
                 int end = name.IndexOfAny(NameTerminator);
                 if (end == -1)
                     continue;
-                names[i] = name.Substring(0, end);
+                Names[i] = name.Substring(0, end);
                 if (type == '\0' || type == name[end])
                     type = name[end];
                 else
@@ -402,17 +371,17 @@ namespace NDesk.Options
             if (type == '\0')
                 return OptionValueType.None;
 
-            if (count <= 1 && seps.Count != 0)
+            if (MaxValueCount <= 1 && seps.Count != 0)
                 throw new ArgumentException(
-                        string.Format("Cannot provide key/value separators for Options taking {0} value(s).", count),
+                        string.Format("Cannot provide key/value separators for Options taking {0} value(s).", MaxValueCount),
                         "prototype");
-            if (count > 1) {
+            if (MaxValueCount > 1) {
                 if (seps.Count == 0)
-                    this.separators = new string[] { ":", "=" };
+                    ValueSeparators = new string[] { ":", "=" };
                 else if (seps.Count == 1 && seps[0].Length == 0)
-                    this.separators = null;
+                    ValueSeparators = null;
                 else
-                    this.separators = seps.ToArray();
+                    ValueSeparators = seps.ToArray();
             }
 
             return type == '=' ? OptionValueType.Required : OptionValueType.Optional;
@@ -469,8 +438,6 @@ namespace NDesk.Options
     [Serializable]
     public class OptionException : Exception
     {
-        private string option;
-
         public OptionException ()
         {
         }
@@ -478,31 +445,28 @@ namespace NDesk.Options
         public OptionException (string message, string optionName)
             : base(message)
         {
-            this.option = optionName;
+            this.OptionName = optionName;
         }
 
         public OptionException (string message, string optionName, Exception innerException)
             : base(message, innerException)
         {
-            this.option = optionName;
+            this.OptionName = optionName;
         }
 
         protected OptionException (SerializationInfo info, StreamingContext context)
             : base(info, context)
         {
-            this.option = info.GetString("OptionName");
+            this.OptionName = info.GetString("OptionName");
         }
 
-        public string OptionName
-        {
-            get { return this.option; }
-        }
+        public string OptionName { get; }
 
         [SecurityPermission(SecurityAction.LinkDemand, SerializationFormatter = true)]
         public override void GetObjectData (SerializationInfo info, StreamingContext context)
         {
             base.GetObjectData(info, context);
-            info.AddValue("OptionName", option);
+            info.AddValue("OptionName", OptionName);
         }
     }
 
@@ -517,15 +481,10 @@ namespace NDesk.Options
 
         public OptionSet (Converter<string, string> localizer)
         {
-            this.localizer = localizer;
+            MessageLocalizer = localizer;
         }
 
-        Converter<string, string> localizer;
-
-        public Converter<string, string> MessageLocalizer
-        {
-            get { return localizer; }
-        }
+        public Converter<string, string> MessageLocalizer { get; }
 
         protected override string GetKeyForItem (Option item)
         {
@@ -601,14 +560,12 @@ namespace NDesk.Options
 
         sealed class ActionOption : Option
         {
-            Action<OptionValueCollection> action;
+            readonly Action<OptionValueCollection> action;
 
             public ActionOption (string prototype, string description, int count, Action<OptionValueCollection> action)
                 : base(prototype, description, count)
             {
-                if (action == null)
-                    throw new ArgumentNullException("action");
-                this.action = action;
+                this.action = action ?? throw new ArgumentNullException("action");
             }
 
             protected override void OnParseComplete (OptionContext c)
@@ -649,14 +606,12 @@ namespace NDesk.Options
 
         sealed class ActionOption<T> : Option
         {
-            Action<T> action;
+            readonly Action<T> action;
 
             public ActionOption (string prototype, string description, Action<T> action)
                 : base(prototype, description, 1)
             {
-                if (action == null)
-                    throw new ArgumentNullException("action");
-                this.action = action;
+                this.action = action ?? throw new ArgumentNullException("action");
             }
 
             protected override void OnParseComplete (OptionContext c)
@@ -667,14 +622,12 @@ namespace NDesk.Options
 
         sealed class ActionOption<TKey, TValue> : Option
         {
-            OptionAction<TKey, TValue> action;
+            readonly OptionAction<TKey, TValue> action;
 
             public ActionOption (string prototype, string description, OptionAction<TKey, TValue> action)
                 : base(prototype, description, 2)
             {
-                if (action == null)
-                    throw new ArgumentNullException("action");
-                this.action = action;
+                this.action = action ?? throw new ArgumentNullException("action");
             }
 
             protected override void OnParseComplete (OptionContext c)
@@ -806,8 +759,7 @@ namespace NDesk.Options
                 return true;
             }
 
-            string f, n, s, v;
-            if (!GetOptionParts(argument, out f, out n, out s, out v))
+            if (!GetOptionParts(argument, out string f, out string n, out string s, out string v))
                 return false;
 
             Option p;
@@ -849,7 +801,7 @@ namespace NDesk.Options
                     c.Option.OptionValueType == OptionValueType.Optional)
                 c.Option.Invoke(c);
             else if (c.OptionValues.Count > c.Option.MaxValueCount) {
-                throw new OptionException(localizer(string.Format(
+                throw new OptionException(MessageLocalizer(string.Format(
                                 "Error: Found {0} option values when expecting {1}.",
                                 c.OptionValues.Count, c.Option.MaxValueCount)),
                         c.OptionName);
@@ -884,7 +836,7 @@ namespace NDesk.Options
                 if (!Contains(rn)) {
                     if (i == 0)
                         return false;
-                    throw new OptionException(string.Format(localizer(
+                    throw new OptionException(string.Format(MessageLocalizer(
                                     "Cannot bundle unregistered option '{0}'."), opt), opt);
                 }
                 p = this[rn];
@@ -931,7 +883,7 @@ namespace NDesk.Options
                     o.Write(new string(' ', OptionWidth));
                 }
 
-                List<string> lines = GetLines(localizer(GetDescription(p.Description)));
+                List<string> lines = GetLines(MessageLocalizer(GetDescription(p.Description)));
                 o.WriteLine(lines[0]);
                 string prefix = new string(' ', OptionWidth + 2);
                 for (int i = 1; i < lines.Count; ++i) {
@@ -968,17 +920,17 @@ namespace NDesk.Options
             if (p.OptionValueType == OptionValueType.Optional ||
                     p.OptionValueType == OptionValueType.Required) {
                 if (p.OptionValueType == OptionValueType.Optional) {
-                    Write(o, ref written, localizer("["));
+                    Write(o, ref written, MessageLocalizer("["));
                 }
-                Write(o, ref written, localizer("=" + GetArgumentName(0, p.MaxValueCount, p.Description)));
+                Write(o, ref written, MessageLocalizer("=" + GetArgumentName(0, p.MaxValueCount, p.Description)));
                 string sep = p.ValueSeparators != null && p.ValueSeparators.Length > 0
                     ? p.ValueSeparators[0]
                     : " ";
                 for (int c = 1; c < p.MaxValueCount; ++c) {
-                    Write(o, ref written, localizer(sep + GetArgumentName(c, p.MaxValueCount, p.Description)));
+                    Write(o, ref written, MessageLocalizer(sep + GetArgumentName(c, p.MaxValueCount, p.Description)));
                 }
                 if (p.OptionValueType == OptionValueType.Optional) {
-                    Write(o, ref written, localizer("]"));
+                    Write(o, ref written, MessageLocalizer("]"));
                 }
             }
             return true;

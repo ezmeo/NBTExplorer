@@ -1,6 +1,6 @@
-﻿using System;
+﻿using NBTExplorer.Model;
+using System;
 using System.Windows.Forms;
-using NBTExplorer.Model;
 
 namespace NBTExplorer.Windows
 {
@@ -27,7 +27,6 @@ namespace NBTExplorer.Windows
         private CoordinateGroup _groupZ;
 
         private DataNode _searchRoot;
-        private DataNode _searchResult;
 
         public FindBlock (DataNode searchRoot)
         {
@@ -57,10 +56,7 @@ namespace NBTExplorer.Windows
             Validate();
         }
 
-        public DataNode Result
-        {
-            get { return _searchResult; }
-        }
+        public DataNode Result { get; private set; }
 
         private DataNode Search (DataNode node)
         {
@@ -378,8 +374,7 @@ namespace NBTExplorer.Windows
 
         private void _regionXTextBox_TextChanged (object sender, EventArgs e)
         {
-            int region = 0;
-            if (_inUpdate || !int.TryParse(_regionXTextBox.Text, out region))
+            if (_inUpdate || !int.TryParse(_regionXTextBox.Text, out int region))
                 return;
 
             _inUpdate = true;
@@ -391,8 +386,7 @@ namespace NBTExplorer.Windows
 
         private void _regionZTextBox_TextChanged (object sender, EventArgs e)
         {
-            int region = 0;
-            if (_inUpdate || !int.TryParse(_regionZTextBox.Text, out region))
+            if (_inUpdate || !int.TryParse(_regionZTextBox.Text, out int region))
                 return;
 
             _inUpdate = true;
@@ -404,8 +398,7 @@ namespace NBTExplorer.Windows
 
         private void _chunkXTextBox_TextChanged (object sender, EventArgs e)
         {
-            int chunk = 0;
-            if (_inUpdate || !int.TryParse(_chunkXTextBox.Text, out chunk))
+            if (_inUpdate || !int.TryParse(_chunkXTextBox.Text, out int chunk))
                 return;
 
             _inUpdate = true;
@@ -417,8 +410,7 @@ namespace NBTExplorer.Windows
 
         private void _chunkZTextBox_TextChanged (object sender, EventArgs e)
         {
-            int chunk = 0;
-            if (_inUpdate || !int.TryParse(_chunkZTextBox.Text, out chunk))
+            if (_inUpdate || !int.TryParse(_chunkZTextBox.Text, out int chunk))
                 return;
 
             _inUpdate = true;
@@ -430,8 +422,7 @@ namespace NBTExplorer.Windows
 
         private void _blockXTextBox_TextChanged (object sender, EventArgs e)
         {
-            int block = 0;
-            if (_inUpdate || !int.TryParse(_blockXTextBox.Text, out block))
+            if (_inUpdate || !int.TryParse(_blockXTextBox.Text, out int block))
                 return;
 
             _inUpdate = true;
@@ -443,8 +434,7 @@ namespace NBTExplorer.Windows
 
         private void _blockZTextBox_TextChanged (object sender, EventArgs e)
         {
-            int block = 0;
-            if (_inUpdate || !int.TryParse(_blockZTextBox.Text, out block))
+            if (_inUpdate || !int.TryParse(_blockZTextBox.Text, out int block))
                 return;
 
             _inUpdate = true;
@@ -456,8 +446,7 @@ namespace NBTExplorer.Windows
 
         private void _localChunkXTextBox_TextChanged (object sender, EventArgs e)
         {
-            int localChunk = 0;
-            if (_inUpdate || !int.TryParse(_localChunkXTextBox.Text, out localChunk))
+            if (_inUpdate || !int.TryParse(_localChunkXTextBox.Text, out int localChunk))
                 return;
 
             _inUpdate = true;
@@ -469,8 +458,7 @@ namespace NBTExplorer.Windows
 
         private void _localChunkZTextBox_TextChanged (object sender, EventArgs e)
         {
-            int localChunk = 0;
-            if (_inUpdate || !int.TryParse(_localChunkZTextBox.Text, out localChunk))
+            if (_inUpdate || !int.TryParse(_localChunkZTextBox.Text, out int localChunk))
                 return;
 
             _inUpdate = true;
@@ -482,8 +470,7 @@ namespace NBTExplorer.Windows
 
         private void _localBlockXTextBox_TextChanged (object sender, EventArgs e)
         {
-            int localBlock = 0;
-            if (_inUpdate || !int.TryParse(_localBlockXTextBox.Text, out localBlock))
+            if (_inUpdate || !int.TryParse(_localBlockXTextBox.Text, out int localBlock))
                 return;
 
             _inUpdate = true;
@@ -495,8 +482,7 @@ namespace NBTExplorer.Windows
 
         private void _localBlockZTextBox_TextChanged (object sender, EventArgs e)
         {
-            int localBlock = 0;
-            if (_inUpdate || !int.TryParse(_localBlockZTextBox.Text, out localBlock))
+            if (_inUpdate || !int.TryParse(_localBlockZTextBox.Text, out int localBlock))
                 return;
 
             _inUpdate = true;
@@ -508,7 +494,7 @@ namespace NBTExplorer.Windows
 
         private void _findButton_Click (object sender, EventArgs e)
         {
-            _searchResult = Search(_searchRoot);
+            Result = Search(_searchRoot);
 
             DialogResult = DialogResult.OK;
             Close();

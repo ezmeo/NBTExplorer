@@ -1,9 +1,9 @@
-﻿using System;
+﻿using NBTExplorer.Windows;
+using System;
 using System.IO;
 using System.Text;
 using System.Threading;
 using System.Windows.Forms;
-using NBTExplorer.Windows;
 
 namespace NBTExplorer
 {

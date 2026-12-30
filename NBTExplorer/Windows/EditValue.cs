@@ -1,6 +1,6 @@
-﻿using System;
+﻿using Substrate.Nbt;
+using System;
 using System.Windows.Forms;
-using Substrate.Nbt;
 
 namespace NBTExplorer.Windows
 {

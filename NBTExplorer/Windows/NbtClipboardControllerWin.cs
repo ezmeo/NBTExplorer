@@ -1,7 +1,7 @@
-﻿using System;
-using System.Windows.Forms;
-using NBTModel.Interop;
+﻿using NBTModel.Interop;
 using Substrate.Nbt;
+using System;
+using System.Windows.Forms;
 
 namespace NBTExplorer.Windows
 {
@@ -34,7 +34,6 @@ namespace NBTExplorer.Windows
     [Serializable]
     public class NbtClipboardDataWin
     {
-        private string _name;
         private byte[] _data;
 
         public NbtClipboardDataWin (NbtClipboardData data)
@@ -43,11 +42,7 @@ namespace NBTExplorer.Windows
             Node = data.Node;
         }
 
-        public string Name
-        {
-            get { return _name; }
-            set { _name = value; }
-        }
+        public string Name { get; set; }
 
         public TagNode Node
         {

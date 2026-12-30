@@ -1,6 +1,6 @@
-﻿using System.IO;
-using NBTExplorer.Model;
+﻿using NBTExplorer.Model;
 using Substrate.Nbt;
+using System.IO;
 
 namespace NBTUtil.Ops
 {

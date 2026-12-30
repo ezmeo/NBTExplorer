@@ -1,11 +1,11 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Windows.Forms;
-using NBTExplorer.Controllers;
-using Substrate.Nbt;
+﻿using NBTExplorer.Controllers;
 using NBTExplorer.Model;
-using System.Threading;
 using NBTExplorer.Model.Search;
+using Substrate.Nbt;
+using System;
+using System.Collections.Generic;
+using System.Threading;
+using System.Windows.Forms;
 
 namespace NBTExplorer.Windows
 {

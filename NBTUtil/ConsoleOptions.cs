@@ -1,6 +1,6 @@
-﻿using System;
+﻿using NDesk.Options;
+using System;
 using System.Collections.Generic;
-using NDesk.Options;
 
 namespace NBTUtil
 {
