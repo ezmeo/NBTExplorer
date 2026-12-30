@@ -9,7 +9,7 @@
 
 </div>
 
-NBTExplorer is an open-source NBT editor for all common sources of NBT data. It's mainly intended for editing Minecraft Java Edition game data.
+NBTExplorer is an open-source NBT editor for all common sources of NBT data. It is mainly intended for editing Minecraft: Java Edition game data.
 
 ## Supported Formats
 
@@ -46,13 +46,13 @@ Clone and SubModule update.
 git clone --recursive https://github.com/ezmeo/NBTExplorer.git
 ```
 
-Requirements: Visual Studio 2015, 2017 or 2019 (2022 or later does not support legacy .NET Framework 4.0) .NET Desktop Development, with .NET Framework 4 - 4.6 Development Tools installed.
+Requirements: Visual Studio 2015, 2017 or 2019 (2022 or later does not support legacy .NET Framework 4.0), with `.NET Desktop Development` workload and `.NET Framework 4 - 4.6 Development Tools` optional component installed.
 
-Open NBTExplorer.sln and build `NBTExplorer` project.
+Open `NBTExplorer.sln` and build `NBTExplorer` project.
 
 Or run `msbuild *path\to\ProjectDir*` in Developer Command Prompt for VS.
 
-Additional Requirements for building NBTExplorer.Installer project: [WiX Toolset 3.x](https://github.com/wixtoolset/wix3/releases).
+Additional Requirements for building `NBTExplorer.Installer` project: [WiX Toolset 3.x](https://github.com/wixtoolset/wix3/releases).
 
 ## License
 

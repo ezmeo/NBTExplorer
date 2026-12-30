@@ -9,7 +9,7 @@
 
 </div>
 
-NBTExplorer 是一个可用于所有常规 NBT 数据源的开源 NBT 编辑器，主要用来编辑 Minecraft Java 版游戏数据。
+NBTExplorer 是一个可用于所有常规 NBT 数据源的开源 NBT 编辑器，主要用来编辑我的世界 Java 版的游戏数据。
 
 ## 支持的格式
 
@@ -46,13 +46,13 @@ NBTExplorer 兼容 Mono 运行框架，版本至少为 2.6。
 git clone --recursive https://github.com/ezmeo/NBTExplorer.git
 ```
 
-要求：Visual Studio 2015, 2017 或 2019（2022 及以后的版本不支持旧版 .NET Framework 4.0）.NET 桌面开发，并安装 .NET Framework 4 - 4.6 开发工具。
+要求：Visual Studio 2015, 2017 或 2019（2022 及以后的版本不支持旧版 .NET Framework 4.0），并安装 `.NET 桌面开发` 工作负荷和 `.NET Framework 4 - 4.6 开发工具` 可选组件。
 
-打开 NBTExplorer.sln 并生成 `NBTExplorer` 项目。
+打开 `NBTExplorer.sln` 并生成 `NBTExplorer` 项目。
 
 或者在 VS 的开发人员命令提示符运行 `msbuild *path\to\ProjectDir*`。
 
-构建 NBTExplorer.Installer 项目的额外需求：[WiX Toolset 3.x](https://github.com/wixtoolset/wix3/releases)。
+构建 `NBTExplorer.Installer` 项目的额外需求：[WiX Toolset 3.x](https://github.com/wixtoolset/wix3/releases)。
 
 ## 许可证
 
