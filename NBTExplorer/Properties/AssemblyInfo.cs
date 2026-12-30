@@ -7,11 +7,11 @@ using System.Runtime.InteropServices;
 // set of attributes. Change these attribute values to modify the information
 // associated with an assembly.
 [assembly: AssemblyTitle("NBTExplorer")]
-[assembly: AssemblyDescription("Graphical editor for most Minecraft NBT data sources")]
+[assembly: AssemblyDescription("Graphical editor for common Minecraft NBT data sources")]
 [assembly: AssemblyConfiguration("")]
 [assembly: AssemblyCompany("")]
 [assembly: AssemblyProduct("NBTExplorer")]
-[assembly: AssemblyCopyright("Copyright © Justin Aquadro 2011-2017")]
+[assembly: AssemblyCopyright("© 2011-present")]
 [assembly: AssemblyTrademark("")]
 [assembly: AssemblyCulture("")]
 
