@@ -46,7 +46,7 @@ Clone and SubModule update.
 git clone --recursive https://github.com/ezmeo/NBTExplorer.git
 ```
 
-Requirements: Visual Studio 2015, 2017 or 2019 (2022 or later does not support legacy .NET Framework 4.0), with `.NET Desktop Development` workload and `.NET Framework 4 - 4.6 Development Tools` optional component installed.
+Requirements: Visual Studio 2017 or 2019 (2022 or later does not support legacy .NET Framework 4.0), with `.NET Desktop Development` workload and `.NET Framework 4 - 4.6 Development Tools` optional component installed.
 
 Open `NBTExplorer.sln` and build `NBTExplorer` project.
 

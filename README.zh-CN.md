@@ -46,7 +46,7 @@ NBTExplorer 兼容 Mono 运行框架，版本至少为 2.6。
 git clone --recursive https://github.com/ezmeo/NBTExplorer.git
 ```
 
-要求：Visual Studio 2015, 2017 或 2019（2022 及以后的版本不支持旧版 .NET Framework 4.0），并安装 `.NET 桌面开发` 工作负荷和 `.NET Framework 4 - 4.6 开发工具` 可选组件。
+要求：Visual Studio 2017 或 2019（2022 及以后的版本不支持旧版 .NET Framework 4.0），并安装 `.NET 桌面开发` 工作负荷和 `.NET Framework 4 - 4.6 开发工具` 可选组件。
 
 打开 `NBTExplorer.sln` 并生成 `NBTExplorer` 项目。
 
